@@ -1,0 +1,302 @@
+{
+  "angle_halving_law": {
+    "dims": [
+      3,
+      4,
+      8,
+      16,
+      64
+    ],
+    "err_le_1e16": true,
+    "exact_qsqrt2_all_ok": true,
+    "exact_qsqrt2_witnesses_verified": 5,
+    "max_abs_err": 5.551115123125783e-17,
+    "max_depth": 4,
+    "max_diam_drift": 1.1102230246251565e-16,
+    "max_rel_err": 1.7973359923750137e-15,
+    "tol": 1e-16
+  },
+  "farkas_and_elastic_sos": {
+    "c11_over_c12_exact": {
+      "n=16": 225,
+      "n=3": 4,
+      "n=4": 9,
+      "n=64": 3969,
+      "n=8": 49
+    },
+    "c44_shear_modulus_exact": 0,
+    "cab6_volume_exact": true,
+    "cab6_volume_exact_qsqrt2": "-41/6 + 5*sqrt(2)",
+    "elastic_opt_attained_all_dims": true,
+    "elastic_sos_all_exact": true,
+    "elastic_sos_dims_verified": [
+      3,
+      4,
+      8,
+      16,
+      64
+    ],
+    "farkas_all_non_opt_strict": true,
+    "farkas_opt_attained": true,
+    "farkas_test_points_verified": 6,
+    "fcc_window_exact": true,
+    "fcc_window_exact_qsqrt2": "sqrt(2)",
+    "n2_kappa_flex_verified": true,
+    "silver_inv_exact": true
+  },
+  "pell_lucas_parity": {
+    "even_lucas_count": 8,
+    "four_witnesses": [
+      {
+        "d": 1,
+        "lambda_q": "1/2"
+      },
+      {
+        "d": 8,
+        "lambda_q": "3/7"
+      },
+      {
+        "d": 49,
+        "lambda_q": "5/12"
+      },
+      {
+        "d": 288,
+        "lambda_q": "17/41"
+      }
+    ],
+    "max_r": 8,
+    "odd_cf_count": 9,
+    "parity_dichotomy_verified": true
+  },
+  "schema_version": "silver_polytope.exact_oracle.v1",
+  "sd_incenter_census": {
+    "bruteforce_d3_l3_cells": 64,
+    "bruteforce_d3_l3_cross_check_passed": true,
+    "d64_l3_spotlight": {
+      "L": 3,
+      "centroid_max_diam": 1.0,
+      "centroid_min_over_max": 0.00062,
+      "centroid_min_r": 1.3e-06,
+      "centroid_over_incenter_mean_r": 2.427465,
+      "d": 64,
+      "incenter_max_diam": 1.0,
+      "incenter_min_over_max": 0.753862,
+      "incenter_min_r": 0.00081855,
+      "min_r_gain_x": 630.9049,
+      "n_classes": 5,
+      "total_cells": 274625
+    },
+    "rows": [
+      {
+        "L": 1,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 1.0,
+        "centroid_min_r": 0.09175171,
+        "centroid_over_incenter_mean_r": 1.0,
+        "d": 3,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 1.0,
+        "incenter_min_r": 0.09175171,
+        "min_r_gain_x": 1.0,
+        "n_classes": 1,
+        "total_cells": 4
+      },
+      {
+        "L": 2,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.47178,
+        "centroid_min_r": 0.02531923,
+        "centroid_over_incenter_mean_r": 1.105427,
+        "d": 3,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.921548,
+        "incenter_min_r": 0.04125985,
+        "min_r_gain_x": 1.6296,
+        "n_classes": 2,
+        "total_cells": 16
+      },
+      {
+        "L": 3,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.164485,
+        "centroid_min_r": 0.00637577,
+        "centroid_over_incenter_mean_r": 1.266557,
+        "d": 3,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.795972,
+        "incenter_min_r": 0.01771287,
+        "min_r_gain_x": 2.7782,
+        "n_classes": 5,
+        "total_cells": 64
+      },
+      {
+        "L": 1,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 1.0,
+        "centroid_min_r": 0.06981019,
+        "centroid_over_incenter_mean_r": 1.0,
+        "d": 4,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 1.0,
+        "incenter_min_r": 0.06981019,
+        "min_r_gain_x": 1.0,
+        "n_classes": 1,
+        "total_cells": 5
+      },
+      {
+        "L": 2,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.377223,
+        "centroid_min_r": 0.01571764,
+        "centroid_over_incenter_mean_r": 1.155753,
+        "d": 4,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.912384,
+        "incenter_min_r": 0.03096639,
+        "min_r_gain_x": 1.9702,
+        "n_classes": 2,
+        "total_cells": 25
+      },
+      {
+        "L": 3,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.104759,
+        "centroid_min_r": 0.00316152,
+        "centroid_over_incenter_mean_r": 1.400561,
+        "d": 4,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.784577,
+        "incenter_min_r": 0.01322354,
+        "min_r_gain_x": 4.1827,
+        "n_classes": 5,
+        "total_cells": 125
+      },
+      {
+        "L": 1,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 1.0,
+        "centroid_min_r": 0.03571429,
+        "centroid_over_incenter_mean_r": 1.0,
+        "d": 8,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 1.0,
+        "incenter_min_r": 0.03571429,
+        "min_r_gain_x": 1.0,
+        "n_classes": 1,
+        "total_cells": 9
+      },
+      {
+        "L": 2,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.210444,
+        "centroid_min_r": 0.00461857,
+        "centroid_over_incenter_mean_r": 1.274454,
+        "d": 8,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.898888,
+        "incenter_min_r": 0.01551592,
+        "min_r_gain_x": 3.3595,
+        "n_classes": 2,
+        "total_cells": 81
+      },
+      {
+        "L": 3,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.032223,
+        "centroid_min_r": 0.00051439,
+        "centroid_over_incenter_mean_r": 1.75916,
+        "d": 8,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.767958,
+        "incenter_min_r": 0.00657356,
+        "min_r_gain_x": 12.7794,
+        "n_classes": 5,
+        "total_cells": 729
+      },
+      {
+        "L": 1,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 1.0,
+        "centroid_min_r": 0.0180754,
+        "centroid_over_incenter_mean_r": 1.0,
+        "d": 16,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 1.0,
+        "incenter_min_r": 0.0180754,
+        "min_r_gain_x": 1.0,
+        "n_classes": 1,
+        "total_cells": 17
+      },
+      {
+        "L": 2,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.111918,
+        "centroid_min_r": 0.00126006,
+        "centroid_over_incenter_mean_r": 1.363566,
+        "d": 16,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.892252,
+        "incenter_min_r": 0.00777035,
+        "min_r_gain_x": 6.1667,
+        "n_classes": 2,
+        "total_cells": 289
+      },
+      {
+        "L": 3,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.009039,
+        "centroid_min_r": 7.418e-05,
+        "centroid_over_incenter_mean_r": 2.076415,
+        "d": 16,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.759853,
+        "incenter_min_r": 0.00327909,
+        "min_r_gain_x": 44.206,
+        "n_classes": 5,
+        "total_cells": 4913
+      },
+      {
+        "L": 1,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 1.0,
+        "centroid_min_r": 0.00456175,
+        "centroid_over_incenter_mean_r": 1.0,
+        "d": 64,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 1.0,
+        "incenter_min_r": 0.00456175,
+        "min_r_gain_x": 1.0,
+        "n_classes": 1,
+        "total_cells": 65
+      },
+      {
+        "L": 2,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.029401,
+        "centroid_min_r": 8.433e-05,
+        "centroid_over_incenter_mean_r": 1.449489,
+        "d": 64,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.887323,
+        "incenter_min_r": 0.00194542,
+        "min_r_gain_x": 23.0698,
+        "n_classes": 2,
+        "total_cells": 4225
+      },
+      {
+        "L": 3,
+        "centroid_max_diam": 1.0,
+        "centroid_min_over_max": 0.00062,
+        "centroid_min_r": 1.3e-06,
+        "centroid_over_incenter_mean_r": 2.427465,
+        "d": 64,
+        "incenter_max_diam": 1.0,
+        "incenter_min_over_max": 0.753862,
+        "incenter_min_r": 0.00081855,
+        "min_r_gain_x": 630.9049,
+        "n_classes": 5,
+        "total_cells": 274625
+      }
+    ]
+  }
+}
