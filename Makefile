@@ -81,5 +81,6 @@ clean:
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
 
 .PHONY: lean
-lean:  # optional: needs a Lean 4 toolchain on PATH (checked with v4.34.1); not part of `make verify`
+lean:  # optional: needs a Lean 4 toolchain on PATH; not part of `make verify`
 	lean formal/Arithmetic.lean
+	lean formal/KappaKernel.lean
