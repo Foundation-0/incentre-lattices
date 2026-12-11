@@ -29,24 +29,26 @@ The joint equilibrium condition under dilation is $\sum A n=0$. The replacement 
 
 ## Reproduce offline
 
+As in [the universal rigidity note](../rigidity-universal/README.md), the checks here run separately from the repository’s `make verify` certificate registry. This research note adds no entry to the selected results or the commitment.
+
 The recorded environment used CPU-only Linux, Python 3.12.14, NumPy 2.3.5, SymPy 1.14.0 and mpmath 1.3.0. With the dependencies installed, run from this directory. [dual.py](dual.py) needs only the standard library on Python 3.10 or newer.
 
 ```sh
 sha256sum -c SHA256SUMS
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python3 -B verify.py
-python3 -B -O verify.py
+python3 -B bulk_shear_check.py
+python3 -B -O bulk_shear_check.py
 python3 -B -O dual.py
 python3 -B -O equal_area.py
 python3 -B -O acoustic.py
 ```
 
-For a fresh Python 3.12 environment, `python3 -m pip install -r requirements.txt` installs the pinned dependencies. To regenerate and compare the exact receipt without overwriting it, use `python3 -B primal.py > /tmp/bulk-shear-cells.json` followed by `cmp cells.json /tmp/bulk-shear-cells.json`. The serialization records periods as a list of Cartesian **columns**, and each bar as `[tail, head, integer_gain, k]`. Use $r=p_{\rm head}+Bg-p_{\rm tail}$ and $A=k|r|$. Integers are numbers and noninteger rationals are strings. The formulas for the eigenvalues are symbolic strings. The relative corrector fixes site zero as the translational gauge, with the remaining sites in order.
+For a fresh Python 3.12 environment, `python3 -m pip install -r requirements.txt` installs the pinned dependencies. To regenerate and compare the exact receipt without overwriting it, use `python3 -B primal.py | cmp cells.json -`. The serialization records periods as a list of Cartesian **columns**, and each bar as `[tail, head, integer_gain, k]`. Use $r=p_{\rm head}+Bg-p_{\rm tail}$ and $A=k|r|$. Integers are numbers and noninteger rationals are strings. The formulas for the eigenvalues are symbolic strings. The relative corrector fixes site zero as the translational gauge, with the remaining sites in order.
 
 ### What is checked
 
 * [Primal](primal.py) assembles length-weighted extensions, minimizes the quadratic form exactly and emits [cells.json](cells.json) with geometry, joint corrections, normalized matrices, spectra and principal minors.
-* [Dual](dual.py) rebuilds the three examples from separate descriptions. It uses Python fractions, row reduction, equilibrium stresses and a complementary projection. [The combined check](verify.py) compares all 36 matrix entries, checks the local 15-degree-of-freedom identity, all 14 nonconstant phase partitions of the seed, six nested sizes, every single-orbit deletion and the original unbraced baseline.
+* [Dual](dual.py) rebuilds the three examples from separate descriptions. It uses Python fractions, row reduction, equilibrium stresses and a complementary projection. [The combined check](bulk_shear_check.py) compares all 36 matrix entries, checks the local 15-degree-of-freedom identity, all 14 nonconstant phase partitions of the seed, six nested sizes, every single-orbit deletion and the original unbraced baseline.
 * [The exact log](evidence/verify.txt) includes actual subprocess exits under both interpreters. [The dual log](evidence/dual.txt) has full matrices and pivots. No validation depends on Python assertions. Replacing all gains and coordinates by twice their values with adjusted weights gives the same zero-wave tensor but a zero mode at phases $(-1,1,1)$. This deliberately disconnected algebraic control shows why the all-wave proof matters.
 * [The equal-area log](evidence/equal_area.txt) distinguishes certified root signs from approximate least squares. [The separate acoustic appendix](ACOUSTIC.md) and [its log](evidence/acoustic.txt) concern equal unit point masses and a different optimization objective on the cube.
 
@@ -76,6 +78,6 @@ OPENBLAS_NUM_THREADS=1 python3 -B replay_sources.py "$work/incentre" "$work/fibr
 
 ## Limits and handoff
 
-The [first checkpoint](CHECKPOINT.md) preserves the initial cubic hypothesis. The nine-bar proof and the equal-area variation came later. All work is local, separate from the current Fibral prestress and bracing study. Independent algorithms and a third numerical solver provide cross-checks, not external human review.
+The [first checkpoint](CHECKPOINT.md) preserves the initial cubic hypothesis. The nine-bar proof and the equal-area variation came later. This study is separate from the Fibral prestress and bracing study. Independent algorithms and a third numerical solver provide cross-checks, not external human review.
 
 The next mathematical review should try to break the placement and arm-ratio theorem in §§3–5, check the extremal statements against existing classifications, and address minimum member length or finite joint volume if those constraints are needed. A real truss would need a receiving-side test, finite geometry, joint compliance, mass, boundary, imperfection and compression checks, plus measurement. No folding path, all-load affine behavior, nonlinear stability or validated civil design is claimed.
