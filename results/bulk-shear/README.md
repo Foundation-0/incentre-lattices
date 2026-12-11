@@ -65,7 +65,7 @@ python3 -B -O acoustic.py --overclaim
 
 ### Optional pinned comparison
 
-Run from the dossier directory with two fresh checkout paths, or use your own isolated clones. The command checks source files against the revisions, runs Foundation's existing rigidity replay, and uses only unbraced and general numerical routines from Fibral. Its raw example is [recorded here](evidence/sources.txt). No product checker is added to the receiving repository.
+Use fresh isolated clones. The optional comparison invokes `make verify-rigidity` in the Foundation checkout and regenerates its `results/rigidity-nd/certificate.json`. Run the commands below from the dossier directory. The command checks source files against the revisions, runs Foundation's existing rigidity replay, and uses only unbraced and general numerical routines from Fibral. Its raw example is [recorded here](evidence/sources.txt). No product checker is added to the receiving repository.
 
 ```sh
 work=$(mktemp -d)
