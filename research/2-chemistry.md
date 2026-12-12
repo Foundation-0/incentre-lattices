@@ -113,9 +113,10 @@ size ratio γ = r_S/r_L (`bnsl.py`):
 ## Finding 4. The general rule reproduces exactly the radius-ratio limits of inscribed equal-edged coordination polyhedra, and nothing else
 
 **Theorem (PROVEN under H1 or H2; clause (iv) under H2 only).** Take a polytope P and put the dot of each
-facet-pyramid at the point equidistant from its walls, with radius R = that distance. H1: every wall (the plane
-through the centre and a ridge) is a mirror of P. H2: P has an insphere centred at the centre and the dihedral
-angle is the same at every ridge. Under H1 or H2:
+facet-pyramid at the centre of its inscribed ball (tangent to every facet of the pyramid), with radius R = that distance.
+H1: every wall (the plane through the centre and a ridge) is a mirror of P, and at least one facet pyramid has an
+inscribed ball (reflecting it across the mirror walls transports the ball to every adjacent pyramid). H2: P has an
+insphere centred at the centre and the dihedral angle is the same at every ridge. Under H1 or H2:
 (i) all dots have the same radius R and distance t, and under H1 they are all equivalent;
 (ii) a ball and its mirror image touch at the wall, so every pair of ridge-adjacent dots is at 2R: the
 dots form an equal-edged polytope Q combinatorially dual to P, vertex-transitive under H1. Under H2, Q is the
