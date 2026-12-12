@@ -41,8 +41,11 @@ adds no independent confirmation of the certificate.
 
 ## Two checkers
 
-1. **Locked checker** `autoresearch-fold/verify.py` (sha256 pinned in `autoresearch-fold/verify.sha256`; `make verify-fold-tests` checks the pin and runs its 16
-   unit tests, including must-fail cases: overlap, stretched bar, jump, wrong initial state, NaN, negative determinant, altered topology).
+1. **Locked checker** `autoresearch-fold/verify.py` (sha256 pinned in `autoresearch-fold/verify.sha256`; `make verify-fold-tests` checks the pin and runs its 24
+   unit tests, including must-fail cases: overlap, stretched bar, jump, wrong initial state, NaN, negative determinant, altered topology; cases that
+   break one property only: the lattice step, the dot step, the midpoint determinant and the midpoint overlap (these two with the step limits lifted),
+   and a simulated failure of the end-state analysis, which must make the path invalid; and a brute-force check of the overlap search's image range on
+   a sheared lattice).
    It builds the bar graph itself, checks bar lengths, overlaps (with a midpoint check), step size at most 0.01, the initial state, and
    the end-state contacts and first-order rigidity.
 2. **Independent checker** `chk_independent.py`, a re-implementation (numpy only, no import of `verify.py`) of
@@ -121,7 +124,7 @@ The search, the stored hcp path and the locked checker (`autoresearch-fold/`) we
 #7, #10, #19 and #21, were made with Claude (Anthropic), via Claude Code. PRs #19 and #21 answer issues #14 and #16, which say "Audit
 by Muse". PR #11 (squash `aea9dd6`) did not change this note. Its first commit, `3495907`, has no co-author trailer, and the PR body
 names Muse as the model. That commit changed `verify.py` here (a check of the locked checker's pin, the half-way-blend control in
-both checkers, the recorded end-state lattice cosines) and `make_fcc_path.py` (a sqrt precondition), and made the locked checker fail
-closed when `end_state_report` raises (re-pinned in `autoresearch-fold/verify.sha256`). The PR's later commits, which carry the
+both checkers, the recorded end-state lattice cosines) and `make_fcc_path.py` (a sqrt precondition), and recorded `end_state_report` exceptions as reasons. It still set validity before that report,
+so it did not fail closed. PR #50 (`3d52aa8`) moved validity below the end-state analysis and updated the pin. The PR's later commits, which carry the
 Claude co-author trailer, are a merge with `main` and a change to how `verify.py` rounds those cosines (`e9c4e95`). What Muse is,
 and how it is credited, is a pending maintainer decision. Both checkers were written inside the project; no outside review.
