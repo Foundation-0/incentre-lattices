@@ -8,7 +8,9 @@ to pyramids over the facets of a polytope), chose the questions, and directed th
 ## AI assistance
 
 Most of the computation, proofs, checking and writing in this repository was done by AI models under his direction: **Claude Opus 5.5
-and other Claude models by Anthropic, PBC.** Their roles, in general terms:
+and other Claude models by Anthropic, PBC**, **GPT-6 (Codex), GPT-6.1 Sol and GPT-6 Luna by OpenAI**, and, for review, proofreading and audits,
+**Muse, an AI agent by Meta** (see "Submission and review provenance" below). The roles of the Claude models,
+in general terms (except where another model is named below):
 
 | Model family | Role |
 |---|---|
@@ -21,6 +23,13 @@ The October 2026 site update was prepared with **GPT-6** (research synthesis, in
 The research update separately identifies AI contributions to the open result and paper drafts. Publishing their summaries on the site does not constitute acceptance or outside mathematical review.
 
 OpenAI Codex (GPT-6) prepared the exact CaB6 attainment proof in `results/cab6-packing/ATTAINMENT.md`; GPT-6 Luna handled its repository submission. No independent human review is claimed for this contribution.
+
+GPT-6.1 Sol completed the certificate registry in `tools/build_certificates.py` (the eight result certificates and four stored fold paths
+then in the repository, with guards against omitted or duplicate entries) and wrote its regression tests in `tools/test_build_certificates.py`
+([PR #25](https://github.com/Foundation-0/incentre-lattices/pull/25)). GPT-6.1 Sol also prepared the primary-source literature comparison in
+`results/rigidity-nd/LITERATURE.md` ([PR #27](https://github.com/Foundation-0/incentre-lattices/pull/27)). GPT-6 reviewed both changes and
+GPT-6 Luna handled their repository submission. GPT-6 (Codex) prepared the research assessment in
+[issue #26](https://github.com/Foundation-0/incentre-lattices/issues/26). No independent human review is claimed for these contributions.
 
 No AI model is an author in the legal or scholarly sense, and none can vouch for a result. The labels PROVEN, VERIFIED and KNOWN in
 `docs/audit.md` say what was actually done; a person has not independently re-derived every proof. Internal reviews so far were performed
@@ -55,3 +64,13 @@ Full citations are in the `PROOF.md` of each result. See `NOTICE` for third-part
 
 Open a pull request using `.github/pull_request_template.md`. Say what you contributed, disclose AI assistance, and your credit will be recorded here
 and in `docs/review-ledger.md` for reviews.
+
+## Submission and review provenance
+
+**abu-aska** (GitHub) is a human proofreader who helps the author by proofreading the research. That account submitted the exact end-state result in PR #1 (head `877f494056d75ac2ee6489edd0a7a3f6908ea23d`, squash `603e654`) and the one-cell paths in PR #2 (head `85f21fd19bf35feaf0219bbbfb61f747bf4b708e`, squash `627ec4b`). The code and notes in those PRs were made with Claude Opus 5.5 (Claude Code), as the result notes say. Proofreading is credited as proofreading; it is not recorded as a check of the proofs.
+
+**Muse, an AI agent by Meta**, was used at times to review and proofread the work. Muse did the repository audit in [PR #11](https://github.com/Foundation-0/incentre-lattices/pull/11) (code read, verification runs, edits, writing) and the re-review in [PR #31](https://github.com/Foundation-0/incentre-lattices/pull/31), and wrote the audit reports in issues [#12](https://github.com/Foundation-0/incentre-lattices/issues/12)–[#16](https://github.com/Foundation-0/incentre-lattices/issues/16) and [#32](https://github.com/Foundation-0/incentre-lattices/issues/32). The merged commits of PR #11 and PR #31 also carry Claude Opus 5.5 co-author trailers; how the work in those two PRs was split between Muse and Claude is not recorded. Like the other AI reviews, Muse's work is internal review, not outside review.
+
+The published v2 acknowledgment says that no person other than the author checked the proofs, while several result notes say no person checked them. On 2026-11-03 the author confirmed that he has not checked the proofs himself. The recorded reviews of the proofs were performed by AI models under the author's direction; the repository does not document a human proof-checking scope, and no independent human review is claimed.
+
+For a future manuscript, the supported wording is: “The recorded reviews of the proofs were performed by AI models under the author's direction; abu-aska proofread the text. The repository does not document a human proof-checking scope. Responsibility for the content rests with the author.” Any confirmed human review should name the proof, revision, date and scope before that wording changes.
