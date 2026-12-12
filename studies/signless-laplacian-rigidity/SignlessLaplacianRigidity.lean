@@ -2550,18 +2550,17 @@ theorem hypercube_all_dim_trace_free_zero_shear (d : Nat) (k1 k2 : Z) :
       (Z.add_zero Z.zero)
   exact ⟨hpos, htrace, htot0⟩
 
-/-- Exact Rational & Parametric Certificates for Canonical Non-Bipartite Crystal & SRG Families:
-    1. `C_5 = Paley(5) = srg(5, 2, 0, 1)` at `k1 = k2 = 1`: `264 * C11 = 14` (`7/132`),
-       `264 * C_adj = 5` (`5/264 > 0`), and `264 * C_non = -1` (`-1/264 < 0`, 2-hop parity-inverted
-       negative cross-axial coupling without prestress!);
-    2. Petersen `srg(10, 3, 0, 1)` at `k1 = k2 = 1`: `18432 * C11 = 39` (`13/6144`),
-       `18432 * C_adj = 7`, `18432 * C_non = -1 < 0`, and `q_min = 1 > 0` (`C' = 1 / 1536`);
-    3. All `Paley(q)` (`q = 4*m + 5 >= 5`): `4 * pi(Paley(q)) = (q - 1)*(q - 4) > 0`;
-    4. All Cross-Polytope / Octahedral skeletons `CP(m) = K_{2,...,2}` (`m >= 3`): `q_min = 2*m - 4 >= 2 > 0`
-       (with `3D` Octahedron `m = 3` at `(k1, k2) = (3, 2)` giving `2240 * (C11, C_adj, C_non) = (201, 12, -9)`);
-    5. FCC 12-neighbor Cuboctahedron (`n = 12, r = 4, q_min = 2 > 0`), `E_8` 240-root / 120-line
-       kissing graphs (`r = 56, q_min = 52 > 0`), and Shrikhande vs `4x4` Rook `srg(16, 6, 2, 2)`
-       (`tau = 12, pi = 32 > 0`, identical relaxed elastic moduli across non-isomorphic crystals). -/
+/-- Scalar Integer Equalities & Positivity Checks for Canonical SRG Parameter Formulas:
+    proves the scalar arithmetic identities and sign checks used alongside the exact Python
+    graph/operator replay (`verify_signless_laplacian_rigidity.py`, `test_signless_laplacian_independent.py`):
+    1. `C_5 = srg(5, 2, 0, 1)` scalar resolvent denominator `11 = 1 + 2 * 3 + 4` and `-1 < 0`;
+    2. Petersen `srg(10, 3, 0, 1)` scalar identity `3 * (2 - 1) + 1 = 4`;
+    3. Parametric positivity `(m + 4) * (m + 1) > 0` (used for `4 * pi(Paley(q))`, `q = m + 5`);
+    4. Parametric positivity `2 * s + 2 > 0` (used for `q_min(CP(s + 3))`);
+    5. Scalar parameter factorizations `56 * 59 + 24 = 64 * 52` (`srg(120, 56, 28, 24)`)
+       and `6 * 5 + 2 = 8 * 4` (`srg(16, 6, 2, 2)`).
+    Explicit graph adjacency matrices, FCC cuboctahedron/E_8/C_5/Petersen/Rook/Shrikhande
+    operator entries, and pair-type comparisons are verified in the exact Python replay. -/
 theorem canonical_nonbipartite_crystal_srg_certificates :
     -- 1. C_5 = Paley(5) = srg(5, 2, 0, 1) exact SRG resolvent moduli (scaled by 264) & C_non < 0
     let tauC5 := Z.ofNat 3
