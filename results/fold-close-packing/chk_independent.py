@@ -5,9 +5,10 @@ This is autoresearch-fold/independent/chk.py reorganised into a function that ta
 file as an argument and returns its measurements, plus a contact-based common-neighbour
 analysis (CNA) of the end state. The checks are those of chk.py, except where noted:
 
-  * the file format (not in chk.py): Ls of shape (T, 3, 3) and Xs of shape (T, 6 m^3, 3) with
-    the same T >= 2, m >= 1, all entries finite and det L > 0 in every state. A file that fails
-    this gets the report {"format_ok": False} and nothing else, and accepts() rejects it;
+  * the file format (not in chk.py): scalar positive integer-valued m, real numeric Ls of shape
+    (T, 3, 3) and Xs of shape (T, 6 m^3, 3) (validated before casting to float) with the same
+    T >= 2, all entries finite and det L > 0 in every state. A file that fails this gets the
+    report {"format_ok": False} and nothing else, and accepts() rejects it;
   * the bar graph is rebuilt from the model (cell side 2, dots at centre +- (2-sqrt2) e_i,
     120 bars of length 2R = 2(sqrt2-1) for m = 2) with FIXED integer lattice shifts;
   * every bar length is checked in every state;
@@ -146,11 +147,40 @@ def cna_signatures(X, L, tol=1e-6):
     return sig
 
 
+def _valid_real_array(a):
+    """True iff `a` has a real integer or floating numeric dtype (rejects complex, bool, string, object)."""
+    return np.asarray(a).dtype.kind in ("i", "u", "f")
+
+
+def _parse_positive_int_scalar(raw):
+    """Return positive Python int if `raw` is a 0-d positive integer-valued real scalar, else None."""
+    a = np.asarray(raw)
+    if a.ndim != 0:
+        return None
+    if a.dtype.kind in ("i", "u"):
+        val = int(a.item())
+        return val if val >= 1 else None
+    if a.dtype.kind == "f":
+        val = float(a.item())
+        if np.isfinite(val) and val >= 1.0 and val.is_integer():
+            return int(val)
+    return None
+
+
 def check(path, interp=True):
-    d = np.load(path)
-    Ls, Xs, m = np.asarray(d["Ls"], float), np.asarray(d["Xs"], float), int(d["m"])
-    # fail closed on a malformed file: return (do not raise) so callers log a rejection
-    out = {"format_ok": bool(m >= 1 and Ls.ndim == 3 and Ls.shape[1:] == (3, 3) and Xs.ndim == 3
+    try:
+        with np.load(path, allow_pickle=False) as d:
+            if not {"Ls", "Xs", "m"} <= set(d.files):
+                return {"format_ok": False}
+            raw_m, raw_Ls, raw_Xs = d["m"], d["Ls"], d["Xs"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"format_ok": False}
+    # fail closed on a malformed file: validate scalar integer m and real numeric dtypes before casting
+    m = _parse_positive_int_scalar(raw_m)
+    if m is None or not (_valid_real_array(raw_Ls) and _valid_real_array(raw_Xs)):
+        return {"format_ok": False}
+    Ls, Xs = np.asarray(raw_Ls, float), np.asarray(raw_Xs, float)
+    out = {"format_ok": bool(Ls.ndim == 3 and Ls.shape[1:] == (3, 3) and Xs.ndim == 3
                              and Xs.shape[1:] == (6 * m ** 3, 3) and len(Ls) == len(Xs) >= 2
                              and np.isfinite(Ls).all() and np.isfinite(Xs).all()
                              and (np.linalg.det(Ls) > 0).all())}

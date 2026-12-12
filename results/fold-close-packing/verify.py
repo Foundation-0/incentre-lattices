@@ -141,6 +141,22 @@ def main():
         rep = chk.check(p, interp=False)
     certlib.must_fail("independent checker: state replaced by a half-way blend (bars not preserved)",
                       chk.accepts(rep, interp=False), log)
+    # malformed-input controls for chk_independent.py (non-integer m, complex Xs/Ls)
+    P0_1, L0_1, _ = chk.build_bars(1)
+    Ls_m1 = np.repeat(L0_1[None], 2, axis=0)
+    Xs_m1 = np.repeat(P0_1[None], 2, axis=0)
+    for cname, m_bad, L_bad, X_bad in (
+        ("non-integer m = 1.5 with two canonical m = 1 states (format)", np.array(1.5), Ls_m1, Xs_m1),
+        ("complex Xs with nonzero imaginary component on two canonical m = 1 states (format)", 1, Ls_m1, Xs_m1 + 0.1j),
+        ("complex Ls with nonzero imaginary component on two canonical m = 1 states (format)", 1, Ls_m1 + 0.1j, Xs_m1),
+    ):
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "bad.npz"
+            np.savez(p, m=m_bad, Ls=L_bad, Xs=X_bad)
+            rep = chk.check(p, interp=False)
+        certlib.require(rep == {"format_ok": False},
+                        f"independent checker: {cname} expected format_ok=False, got {rep}")
+        certlib.must_fail("independent checker: " + cname, chk.accepts(rep, interp=False), log)
     cert["must_fail_controls_rejected"] = log
 
     cert["inputs"] = certlib.inputs(HCP, FCC, FOLD / "verify.py", HERE / "chk_independent.py", HERE / "make_fcc_path.py")
