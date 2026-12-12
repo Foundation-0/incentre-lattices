@@ -16,9 +16,19 @@
     "radius ratio",
     "hexaboride",
     "Wythoff construction",
-    "reproducible research"
+    "reproducible research",
+    "foundation-0",
+    "incentre-lattices"
   ],
   "license": "cc-by-4.0",
   "notes": "AI assistance: most of the computation, proofs, checking and writing were done by AI models under the author's direction: Claude Opus 5.5 and other Claude models (Anthropic); GPT-6 (Codex), GPT-6.1 Sol and GPT-6 Luna (OpenAI) for the continuous fcc motion, the CaB6 attainment proof, the certificate registry, the literature audit, the research assessment and the October 2026 site update; Muse, an AI agent by Meta, used at times to review and proofread the work. The GitHub user abu-aska proofread the work; proofreading is not a check of the proofs. The recorded reviews of the proofs were performed by AI models under the author's direction; the repository does not document a human proof-checking scope. See CONTRIBUTORS.md for which model did what.",
-  "version": "3.0.0"
+  "version": "3.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Foundation-0/incentre-lattices",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
 }
