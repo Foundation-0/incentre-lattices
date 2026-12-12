@@ -3,15 +3,17 @@
 
 The cubic-restricted [111] fold of the 3D contact framework (octahedra rotated alternately by
 +-theta about [111], lattice kept cubic): exact values at 60 degrees, the cubic-path density at
-30 degrees, the coordination sequence of the 60-degree contact net, a direct check that the
-60-degree cubic state is not a jam (a trigonal shear of that state keeps every bar, overlaps
-nothing and raises the density, at 100 sampled shears), and a grid scan of trigonal lattices
-(every bar kept, density up to 0.6477).  Finite checks on samples and a grid; the grid
-connectivity is NOT a proof of a continuous path (see results/fold-close-packing and
-results/fold-m1 for sampled paths checked at step <= 0.01, and results/fold-continuous-fcc for
+30 degrees, the coordination sequence of the 60-degree contact net, 100 sampled denser trigonal
+states near the 60-degree cubic state (du = -0.0001, ..., -0.01, bar deviation below 1e-12 and
+minimum distance >= 2R - 1e-9 in the 5x5x5 block; sampled evidence within tolerance, not a proof
+of local non-jamming or feasibility for arbitrarily small shear), and a grid scan of trigonal
+lattices (every bar kept, density up to 0.6477).  Finite checks on samples and a grid; neither the
+samples nor the grid connectivity is a proof of a continuous path (see results/fold-close-packing
+and results/fold-m1 for sampled paths checked at step <= 0.01, and results/fold-continuous-fcc for
 a continuous motion labelled PROVEN, internal review only).
-Must-fail controls: claiming 60 degrees as a jam, the opposite shear claimed to raise the density,
-a wrong lattice constant, the theta = 0 contact net claimed to have the sms sequence.
+Must-fail controls: claiming no sampled denser trigonal state within the tolerance at
+du = -0.0001..-0.01, the opposite shear claimed to raise the density, a wrong lattice constant,
+the theta = 0 contact net claimed to have the sms sequence.
 Writes certificate.json.  Usage: python verify.py
 """
 import pathlib
@@ -55,8 +57,8 @@ def main():
                     "trigonal scan: 5008 states, densest 0.647679 at 31 degrees, u = 0.47")
 
     log = []
-    certlib.must_fail("60-degree cubic state claimed to be a jam (no bar-keeping, non-overlapping, denser trigonal shear)",
-                      not any(s[2] < 1e-12 and s[1] >= 2 * eng.R - 1e-9 and s[0] > ex["density"] + 1e-9 for s in shear), log)
+    certlib.must_fail("no sampled denser trigonal state at 60 degrees (du = -0.0001..-0.01) within bar (1e-12) and overlap (2R - 1e-9) tolerances",
+                      not any(s[2] < 1e-12 and s[1] >= 2 * eng.R - 1e-9 and s[0] > ex["density"] + 1e-9 for s in shear[:-1]), log)
     certlib.must_fail("trigonal shear of the 60-degree cubic state the other way (du = +0.0001..+0.01) claimed to raise the density",
                       any(s[0] > ex["density"] for s in eng.trigonal_shear_60(-dus[:-1])), log)
     P, lab = eng.cell3(np.pi / 3, (ex["a60"] + 0.01) * np.eye(3))
@@ -85,11 +87,12 @@ def main():
                                "densest_density": certlib.sig(tri["best_density"], 6),
                                "densest_theta_deg": certlib.sig(tri["best_theta_deg"], 4), "densest_u": certlib.sig(tri["best_u"], 3),
                                "bar_deviation_below_1e-12": True},
-        "trigonal_motion_from_60_deg": {"family": "theta = 60 deg, u = -K2(60) + du (so b = du); du = 0 is the cubic state",
-                                        "samples": "du = 0, -0.0001, ..., -0.01 (101 values)",
-                                        "bar_deviation_below_1e-12": True, "min_distance_at_least_2R_minus_1e-9": True,
-                                        "density_strictly_increasing_as_du_decreases": True,
-                                        "du": -0.01, "density": certlib.sig(dens[0], 6)},
+        "trigonal_samples_near_60_deg": {"family": "theta = 60 deg, u = -K2(60) + du (so b = du); du = 0 is the cubic baseline",
+                                         "samples": "100 sampled denser states du = -0.0001, ..., -0.01 plus du = 0 baseline (101 values)",
+                                         "scope": "finite sample check within tolerances (bar deviation < 1e-12, min distance >= 2R - 1e-9 in 5x5x5 block); not a proof of local non-jamming or arbitrarily small shear",
+                                         "bar_deviation_below_1e-12": True, "min_distance_at_least_2R_minus_1e-9": True,
+                                         "density_strictly_increasing_as_du_decreases": True,
+                                         "du": -0.01, "density": certlib.sig(dens[0], 6)},
         "must_fail_controls_rejected": log,
         "inputs": certlib.inputs(HERE / "fold3d.py", HERE / "verify.py", HERE.parents[1] / "tools" / "certlib.py"),
     }

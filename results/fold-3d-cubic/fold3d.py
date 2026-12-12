@@ -2,8 +2,9 @@
 
 a(theta) = K1 + sqrt(4R^2 - 2 K2^2); exact at 60 degrees: a = 8c/3, six contacts per ball,
 density 27 pi sqrt2/256; start density pi R^3.  Trigonal (a,b,b) lattices: the feasible set on
-a 1 degree x 0.01 grid, connected to the start, contains denser states, and a trigonal shear of
-the 60-degree cubic state keeps every bar and raises the density (checked at samples).
+a 1 degree x 0.01 grid, connected to the start, contains denser states, and 100 sampled trigonal
+shears near the 60-degree cubic state raise the density within the bar and overlap tolerances
+(finite sample check, not a proof of local non-jamming).
 Engine functions (numpy, scipy, sympy); verify.py is the certificate driver.
 """
 import itertools
