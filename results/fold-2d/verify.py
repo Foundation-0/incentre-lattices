@@ -4,9 +4,10 @@
 Exact (sympy): gap(theta) = 2 sqrt2 c cos(theta + pi/4), first contact at pi/4, L(pi/4) = 4R,
 strain -R^2, density pi(sqrt2-1)^2 -> pi/4.  Numerical (numpy): lock angle and nearest
 distances for dots placed at +-c e_i for several c; only c = 2 - sqrt2 ends in a square lattice
-with a single contact distance (checked on a scan, not proved for all c).  For c < 2 - sqrt2 the lock
-must be the first 0.01-degree grid point at or above the closed-form first contact of the closing pair,
-with three contacts at 2r; for c > 2 - sqrt2 it must be 45 degrees.
+with a single contact distance (checked on a scan, not proved for all c).  For the three scanned values
+c in {0.45, 0.5, 0.55} (in the range (4 - sqrt2)/7 <= c < 2 - sqrt2 where the closing-pair angle lies in (45, 90] deg),
+the lock must be the first 0.01-degree grid point at or above the closed-form first contact of the closing pair,
+with three contacts at 2r; for c in {0.62, 0.7} it must be 45 degrees.
 Must-fail controls: wrong gap formula, wrong lock angle (45 degrees, and 56.95 degrees on the grid, for c = 0.5), wrong end
 density, a non-incentre c claimed to end in a single-distance square lattice, and c = 0.62 claimed to end with three
 contacts are all rejected.  Writes certificate.json.  Usage: python verify.py
@@ -37,8 +38,9 @@ def three_contacts(nn):
 
 
 def first_contact_deg(cc):
-    """Closed-form first contact (degrees) for c < 2 - sqrt2, where 2r = sqrt2 c: the +c e_1 dots of vertically
-    adjacent squares are 2 - 2c + 2 sqrt2 c cos(theta + pi/4) apart (internal audit derivation, pending review)."""
+    """Closed-form closing-pair contact angle (degrees) for c < 2 - sqrt2, where 2r = sqrt2 c: the +c e_1 dots of
+    vertically adjacent squares are 2 - 2c + 2 sqrt2 c cos(theta + pi/4) apart; lies in (45, 90] deg for
+    (4 - sqrt2)/7 <= c < 2 - sqrt2 (internal audit derivation, pending review)."""
     s = np.sqrt(2) * cc
     return float(np.degrees(np.arccos((s - (2 - 2 * cc)) / (2 * s)) - np.pi / 4))
 

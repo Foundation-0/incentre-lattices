@@ -11,7 +11,7 @@
   },
   "inputs": {
     "results/fold-2d/fold2d.py": "2cc380fda79206cc1380020eb70632e367447af602a805cfae8c78fe55fbad43",
-    "results/fold-2d/verify.py": "030946dae70fab50df6c613aa5aa687067748bedbb3ee1a56f5d35a82ad01cb6",
+    "results/fold-2d/verify.py": "c71225a369855453e31a3a8cef9f3a57534e294340a8cb29a19cad66f773be7c",
     "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "model": "squares of 4 dots at +-c e_i in cells of side 2; cross bars along the axes; balls radius R = sqrt2 - 1 (c = 2 - sqrt2)",

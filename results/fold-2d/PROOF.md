@@ -40,16 +40,23 @@ is numerical.
 
 ## What the replay adds
 
-Exact simplification of the gap and the values at pi/4; a scan over c in {0.45, 0.5, 0.55, 2 - sqrt2, 0.62, 0.7} giving the lock
-angle (66.37, 56.96, 49.51, 45.00, 45.00, 45.00 degrees) and the nearest-neighbour distances at the lock. For c < 2 - sqrt2, where
-2r = sqrt2 c and the +c e_1 dots of vertically adjacent squares are 2 - 2c + 2 sqrt2 c cos(theta + pi/4) apart, the replay asserts that
-the lock is the first 0.01-degree grid point at or above theta_c = arccos((sqrt2 c - (2 - 2c))/(2 sqrt2 c)) - pi/4 (66.3609, 56.9529,
-49.5048 degrees) and that the central ball then has three contacts at 2r; for c = 0.62 and 0.7 it asserts 45 degrees. This closed form
-is internal audit work, pending review; that this pair closes first is checked only on the grid. Must-fail controls: wrong gap
-formula, 45 degrees claimed for c = 0.5, 56.95 degrees claimed for c = 0.5, a non-incentre c claimed to end in a single-distance
-square lattice, three contacts claimed for c = 0.62, a wrong end density.
+Exact simplification of the gap and the values at pi/4; a scan over c in {0.45, 0.5, 0.55, 2 - sqrt2, 0.62, 0.7} on a 0.01-degree
+grid over 0 to 90 degrees giving the lock angle (66.37, 56.96, 49.51, 45.00, 45.00, 45.00 degrees) and the nearest-neighbour
+distances at the lock. For c < 2 - sqrt2 the contact distance is the square side 2r = sqrt2 c (shorter than the cross bar 2 - 2c),
+and the +c e_1 dots of vertically adjacent squares sit at centre distance (2 - 2c) + 2 sqrt2 c cos(theta + pi/4), which reaches
+sqrt2 c at
 
-The closing-pair calculation comes from the existing written derivation; that this pair is first is still a numerical all-pairs check.
+    theta_c(c) = arccos((sqrt2 c - (2 - 2c)) / (2 sqrt2 c)) - pi/4.
+
+This closing-pair formula lies in (pi/4, pi/2] (inside the 0 to 90 degree scan) for (4 - sqrt2)/7 = 0.3694 <= c < 2 - sqrt2, and
+evaluates to 66.3609, 56.9529 and 49.5048 degrees at c = 0.45, 0.5 and 0.55. For those three scanned c < 2 - sqrt2 values, the
+replay asserts that the numerical lock on the 5 x 5 block is the first 0.01-degree grid point at or above theta_c(c) (66.37, 56.96,
+49.51 degrees) and that the central ball then has three contacts at 2r; for c = 0.62 and 0.7 it asserts 45 degrees. That the formula
+agrees with the finite all-pairs scan is checked only at these three scanned values (and only on the 0.01-degree grid; an all-pairs
+bisection in the audit agreed to 1e-9 degree). The closing-pair formula and its check (sympy, numpy) are internal audit work by
+Claude (Anthropic), via Claude Code, pending review. Must-fail controls: wrong gap formula, 45 degrees claimed for c = 0.5, 56.95
+degrees claimed for c = 0.5, a non-incentre c claimed to end in a single-distance square lattice, three contacts claimed for
+c = 0.62, a wrong end density.
 
 ## Prior art
 
