@@ -1,5 +1,6 @@
 PY ?= python3
 ML_PY ?= $(PY)
+export WEIGHTS := 0
 export CUDA_VISIBLE_DEVICES :=
 export HF_HUB_OFFLINE := 1
 export OPENBLAS_NUM_THREADS := 1
@@ -23,7 +24,7 @@ build/quant.so: src/antipodal_quant.c | build
 
 search: build/opt build/quant.so
 	build/opt > build/search.json
-	$(PY) -I -B -m json.tool build/search.json > /dev/null
+	$(PY) -I -B verify_exact_q.py --check-search build/search.json
 	cat build/search.json
 
 sanitize: | build

@@ -1,13 +1,16 @@
-"""Offline, single-threaded attention and reconstruction measurements."""
+"""Offline SmolLM2 reconstruction, attention and teacher-forced cache benchmark."""
 import ctypes as ct
+from dataclasses import dataclass
 import hashlib
+from itertools import combinations, product
 import json
 import math
 import os
 from pathlib import Path
 import resource
+from statistics import median
 import sys
-from itertools import combinations, product
+from time import perf_counter_ns
 
 if os.environ.get("CUDA_VISIBLE_DEVICES") != "" or os.environ.get("HF_HUB_OFFLINE") != "1":
     raise SystemExit("Set CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1")
@@ -25,6 +28,8 @@ SHA256 = {
     "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
     "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
 }
+WIKI_REVISION = "b08601e04326c79dfdd32d625aee71d232d685c3"
+WIKI_SHA256 = "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
 PROMPT = """On the table are eight glass beads, a folded map and a compass.
 Mira is planning a route between the villages shown on the map. Each path is
 marked with the distance in kilometres and a small symbol showing whether the
@@ -40,6 +45,9 @@ f32 = np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS")
 u8 = np.ctypeslib.ndpointer(np.uint8, flags="C_CONTIGUOUS")
 lib.antipodal_encode.argtypes = [f32, ct.c_size_t, ct.c_uint, ct.c_int, ct.c_int, u8]
 lib.antipodal_decode.argtypes = [u8, ct.c_size_t, ct.c_uint, ct.c_int, f32]
+kv_args = [ct.c_size_t, ct.c_int, ct.c_int, ct.c_int, ct.c_void_p]
+lib.kv_encode.argtypes = [f32, *kv_args, u8]
+lib.kv_decode.argtypes = [u8, *kv_args, f32]
 
 
 def require(condition, message):
@@ -73,6 +81,23 @@ def check_cells():
         require(np.array_equal(ids, np.array(expected) + offset), "incorrect cone label")
 
 
+def evaluation_tokens(tokenizer):
+    import pyarrow.parquet as pq
+
+    default = (Path(os.environ.get("HF_HOME", Path.home() / ".cache/huggingface"))
+               / "hub/datasets--Salesforce--wikitext/snapshots" / WIKI_REVISION
+               / "wikitext-2-raw-v1/test-00000-of-00001.parquet")
+    path = Path(os.environ.get("WIKITEXT_TEST", default))
+    with path.open("rb") as source:
+        require(hashlib.file_digest(source, "sha256").hexdigest() == WIKI_SHA256, "test file")
+    with pq.ParquetFile(path) as source:
+        batch = next(source.iter_batches(batch_size=64, columns=["text"], use_threads=False))
+        text = "".join(batch["text"].to_pylist())
+    ids = tokenizer.encode(text, add_special_tokens=False).ids[:513]
+    require(len(ids) == 513, "short test slice")
+    return ids
+
+
 def inputs():
     cache = Path(os.environ["SMOLLM2_DIR"])
     for name, sha in SHA256.items():
@@ -93,7 +118,7 @@ def inputs():
                          offset=start + info["data_offsets"][0])
         return (data.astype("<u4") << 16).view("<f4")
 
-    return read, tokens
+    return read, tokens, evaluation_tokens(tokenizer)
 
 
 def rope(x, heads):
@@ -103,17 +128,28 @@ def rope(x, heads):
     return np.concatenate((left*c - right*s, right*c + left*s), axis=-1)
 
 
-def attention(q, k, v):
+def attention(q, k, v, keep_logp=True):
     scores = q.astype("d") @ k.repeat(3, axis=0).swapaxes(-1, -2) / 8
     scores[:, *np.triu_indices(q.shape[1], 1)] = -1e30
     scores -= scores.max(axis=-1, keepdims=True)
-    logp = scores - np.log(np.exp(scores).sum(axis=-1, keepdims=True))
-    out = np.exp(logp) @ v.repeat(3, axis=0)
+    if keep_logp:
+        logp = scores - np.log(np.exp(scores).sum(axis=-1, keepdims=True))
+        probs = np.exp(logp)
+    else:
+        logp = None
+        probs = np.exp(scores, out=scores)
+        probs /= probs.sum(axis=-1, keepdims=True)
+    out = probs @ v.repeat(3, axis=0)
     return logp, out.transpose(1, 0, 2).reshape(-1, 576)
 
 
-def capture(read, tokens):
-    # Llama prefill. Every layer consumes the original, uncompressed state.
+def channels(x):
+    """(head, token, lane) to one contiguous 192-channel row per token."""
+    return np.ascontiguousarray(x.transpose(1, 0, 2).reshape(-1, 192))
+
+
+def forward(read, tokens, capture=None, codec=None, biases=None):
+    """Causal prefill. Quantize both cache tensors before every attention."""
     x = read("model.embed_tokens")[tokens]
     for layer in range(30):
         prefix = f"model.layers.{layer}."
@@ -130,15 +166,21 @@ def capture(read, tokens):
         q = rope(h @ w["q_proj"].T, 9)
         k = rope(h @ w["k_proj"].T, 3)
         v = (h @ w["v_proj"].T).reshape(-1, 3, 64).transpose(1, 0, 2)
-        logp, out = attention(q, k, v)
-        if layer in LAYERS:
-            yield w, h, q, k, v, logp, out
+        if capture is not None:
+            biases.append(tuple(channels(a).mean(axis=0, dtype="d").astype("f") for a in (k, v)))
+        if codec is not None:
+            k, v = codec.cache(k, v, biases[layer])
+        logp, out = attention(q, k, v, keep_logp=capture is not None)
+        if capture is not None and layer in LAYERS:
+            capture.append((w, h, q, k, v, logp, out))
         x += out.astype("f") @ w["o_proj"].T
         z = rms("post_attention")
         gate = z @ read(mlp + "gate_proj").T
         z = (z @ read(mlp + "up_proj").T) * (gate / (1 + np.exp(-gate)))
         x += z @ w["down_proj"].T
         require(np.isfinite(x).all(), "non-finite state")
+    x /= np.sqrt(np.mean(x*x, axis=1, keepdims=True) + 1e-5)
+    return x * read("model.norm")
 
 
 def codebooks(m):
@@ -242,6 +284,17 @@ def metrics(pairs, m):
                 p999=round_metric(np.quantile(err, .999)), maximum=round_metric(err.max()))
 
 
+def attention_loss(logp, out, queries, keys, values):
+    logq, out2 = attention(queries, keys, values)
+    kl = (np.exp(logp) * (logp - logq)).sum(axis=-1).mean()
+    return kl, np.mean((out-out2)**2)
+
+
+def averaged_losses(losses):
+    names = ("projection_kl", "projection_output_mse", "cache_kl", "cache_output_mse")
+    return dict(zip(names, map(round_metric, np.mean(losses, axis=0))))
+
+
 def measure(layers, m, method, block_bits, books):
     grouped = {"weights": [], "keys": [], "values": []}
     losses = []
@@ -252,26 +305,18 @@ def measure(layers, m, method, block_bits, books):
         return z
 
     for w, h, q, k, v, logp, out in layers:
-        def loss(q2, k2, v2):
-            logq, out2 = attention(q2, k2, v2)
-            kl = (np.exp(logp) * (logp - logq)).sum(axis=-1).mean()
-            return kl, np.mean((out-out2)**2)
-
         wq = {p: quant(a, "weights") for p, a in w.items()}
         qw = rope(h @ wq["q_proj"].T, 9)
         kw = rope(h @ wq["k_proj"].T, 3)
         vw = (h @ wq["v_proj"].T).reshape(-1, 3, 64).transpose(1, 0, 2)
-        losses.append((*loss(qw, kw, vw), *loss(q, quant(k, "keys"), quant(v, "values"))))
+        losses.append((*attention_loss(logp, out, qw, kw, vw),
+                       *attention_loss(logp, out, q, quant(k, "keys"), quant(v, "values"))))
     result = {key: metrics(items, m) for key, items in grouped.items()}
-    names = ("projection_kl", "projection_output_mse", "cache_kl", "cache_output_mse")
-    result["attention"] = dict(zip(names, map(round_metric, np.mean(losses, axis=0))))
+    result["attention"] = averaged_losses(losses)
     return result
 
 
-def main():
-    check_cells()
-    read, tokens = inputs()
-    layers = list(capture(read, tokens))
+def legacy(layers):
     results = []
     for m in (4, 8):
         books = codebooks(m)
@@ -284,12 +329,157 @@ def main():
                               packet_widths=layout(radix, block_bits))
                 record.update(measure(layers, m, name, block_bits, books))
                 results.append(record)
+    return results
+
+
+METHODS = ("axis8", "cover", "cube16", "parity16", "oct_crown16", "D4_24", "E8_240")
+TRANSFORMS = ("raw", "chad64", "gt_thorp192")
+
+
+@dataclass(frozen=True)
+class Codec:
+    method: str
+    transform: str
+    bits_per_four: int
+
+    @property
+    def name(self):
+        return self.transform + "_" + self.method
+
+    @property
+    def row_bytes(self):
+        return (192 // 4) * self.bits_per_four // 8
+
+    def packet(self, x, bias):
+        require(x.dtype == np.float32 and x.ndim == 2 and x.shape[1] == 192, "KV shape")
+        if bias is not None:
+            require(bias.dtype == np.float32 and bias.shape == (192,) and
+                    bias.flags.c_contiguous, "bias layout")
+        args = (len(x), METHODS.index(self.method), TRANSFORMS.index(self.transform),
+                self.bits_per_four, None if bias is None else bias.ctypes.data)
+        buf = np.empty((len(x), self.row_bytes), dtype=np.uint8)
+        require(buf.nbytes * 8 == x.size * self.bits_per_four // 4, "payload size")
+        return args, buf
+
+    def reconstruct(self, x, bias=None):
+        args, buf = self.packet(x, bias)
+        y = np.empty_like(x)
+        require(lib.kv_encode(x, *args, buf), "encode " + self.name)
+        require(lib.kv_decode(buf, *args, y), "decode " + self.name)
+        return y
+
+    def cache(self, k, v, biases):
+        def roundtrip(x, bias):
+            y = self.reconstruct(channels(x), None if self.transform == "raw" else bias)
+            return y.reshape(-1, 3, 64).transpose(1, 0, 2)
+
+        return roundtrip(k, biases[0]), roundtrip(v, biases[1])
+
+    def timing(self, keys, bias):
+        x = channels(keys)
+        args, buf = self.packet(x, None if self.transform == "raw" else bias)
+        y = np.empty_like(x)
+        encode, decode = [], []
+        for _ in range(12):
+            start = perf_counter_ns()
+            ok1 = lib.kv_encode(x, *args, buf)
+            middle = perf_counter_ns()
+            ok2 = lib.kv_decode(buf, *args, y)
+            end = perf_counter_ns()
+            require(ok1 and ok2, "timed roundtrip")
+            encode.append((middle-start)/x.size)
+            decode.append((end-middle)/x.size)
+        # A later token in a batched call must never alter the first packet.
+        one, first = self.packet(x[:1], None if self.transform == "raw" else bias)
+        require(lib.kv_encode(x[:1], *one, first) and np.array_equal(first, buf[:1]),
+                "context-dependent packet")
+        print(f"{self.bits_per_four/4:g} {self.name} ns/scalar "
+              f"encode {median(encode[1:]):.2f} decode {median(decode[1:]):.2f}", file=sys.stderr)
+
+
+def codecs():
+    for bits in (9, 12):
+        for name in ("axis8", "cover", "oct_crown16"):
+            yield Codec(name, "raw", bits)
+        for transform in ("chad64", "gt_thorp192"):
+            for name in METHODS:
+                if name == "cover" or (bits == 9 and name in ("D4_24", "E8_240")):
+                    continue
+                yield Codec(name, transform, bits)
+
+
+def diagnostics(codec, layers, biases):
+    """Local effects at fixed inputs, without propagating previous errors."""
+    results = []
+    for layer, (w, h, q, k, v, logp, out) in zip(LAYERS, layers, strict=True):
+        def projected(p):
+            weight = w[p + "_proj"]
+            recon = codec.reconstruct(weight.reshape(-1, 192))
+            return h @ recon.reshape(weight.shape).T
+
+        qw = rope(projected("q"), 9)
+        kw = rope(projected("k"), 3)
+        vw = projected("v").reshape(-1, 3, 64).transpose(1, 0, 2)
+        results.append((*attention_loss(logp, out, qw, kw, vw),
+                        *attention_loss(logp, out, q, *codec.cache(k, v, biases[layer]))))
+    return averaged_losses(results)
+
+
+def language_metrics(read, hidden, targets, reference=None):
+    # Tied embedding head. Keep only reference FP32 logits across trials.
+    logits = hidden @ read("model.embed_tokens").T
+    require(np.isfinite(logits).all(), "non-finite logits")
+    if reference is None:
+        reference = logits
+
+    def log_softmax(x):
+        shifted = x.astype("d") - x.max(axis=1, keepdims=True)
+        return shifted - np.log(np.exp(shifted).sum(axis=1, keepdims=True))
+
+    nll, kl = 0., 0.
+    for i in range(0, len(targets), 32):
+        logp = log_softmax(reference[i:i+32])
+        logq = log_softmax(logits[i:i+32])
+        nll -= logq[np.arange(len(logq)), targets[i:i+32]].sum()
+        kl += (np.exp(logp) * (logp - logq)).sum()
+    same = int(np.count_nonzero(reference.argmax(axis=1) == logits.argmax(axis=1)))
+    scores = dict(ppl=round_metric(math.exp(nll/len(targets))),
+                  logit_kl=round_metric(kl/len(targets)), top1_matches=same,
+                  top1_agreement=round_metric(same/len(targets)))
+    return scores, reference
+
+
+def digest(ids):
+    return hashlib.sha256(np.array(ids, dtype="<i4")).hexdigest()
+
+
+def main():
+    check_cells()
+    read, prompt, test = inputs()
+    layers, biases = [], []
+    forward(read, prompt, capture=layers, biases=biases)
+    results = legacy(layers)
+    hidden = forward(read, test[:-1])
+    base, reference = language_metrics(read, hidden, test[1:])
+    require(base["logit_kl"] == 0 and base["top1_agreement"] == 1, "identity trial")
+    runs = []
+    for codec in codecs():
+        codec.timing(layers[1][3], biases[14][0])
+        local = diagnostics(codec, layers, biases)
+        hidden = forward(read, test[:-1], codec=codec, biases=biases)
+        scores, _ = language_metrics(read, hidden, test[1:], reference)
+        runs.append(dict(method=codec.name, bpe=codec.bits_per_four/4,
+                         bytes_per_tensor_row=codec.row_bytes, attention=local, **scores))
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     print(f"Peak RSS {peak} KiB", file=sys.stderr)
-    require(peak < 1.3 * 2**20, "RSS exceeded")
-    receipt = dict(model="HuggingFaceTB/SmolLM2-135M", sha256=SHA256, tokens=len(tokens),
-                   prompt_ids_sha256=hashlib.sha256(np.array(tokens, dtype="<i4")).hexdigest(),
-                   layers=LAYERS, tau="1292/5473", results=results)
+    require(peak < 2**20, "RSS exceeded")
+    evaluation = dict(test="WikiText-2 raw", revision=WIKI_REVISION, sha256=WIKI_SHA256,
+                      test_ids_sha256=digest(test), predictions=len(test)-1, layers=30,
+                      fixed_bias_bytes=sum(y.nbytes for x in biases for y in x),
+                      uncompressed=base, results=runs)
+    receipt = dict(model="HuggingFaceTB/SmolLM2-135M", sha256=SHA256, tokens=len(prompt),
+                   prompt_ids_sha256=digest(prompt), layers=LAYERS, tau="1292/5473",
+                   results=results, evaluation=evaluation)
     print(json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False))
 
 

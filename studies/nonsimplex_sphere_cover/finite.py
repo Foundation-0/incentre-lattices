@@ -7,7 +7,7 @@ from math import comb, lcm, prod
 
 
 DIMENSIONS = (5, 6, 7, 8, 9, 12, 16)
-BLOCK_A2 = Q(34961521, 126491972)
+BLOCK_A2 = Q(11257501249, 40730022148)
 DIGITS = 18
 
 

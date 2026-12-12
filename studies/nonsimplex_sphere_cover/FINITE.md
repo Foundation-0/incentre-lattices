@@ -18,7 +18,7 @@ the cells radially. These bounds leave the optimum undetermined.
 
 For $n=4q+\ell$ the two block columns use
 [the repetition bound](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/simplex-sphere-cover/limit.md#2-comparing-the-two-problems)
-with squared margins $a^2=67/260$ and $34961521/126491972$ respectively,
+with squared margins $a^2=67/260$ and $11257501249/40730022148$ respectively,
 
 $$
 A^2=q/a^2+\ell,\qquad d^{-2}=\max(a^{-2},\ell),\qquad

@@ -2,6 +2,55 @@
 
 `src/sphere_cover_opt.c` prints JSON. With three arguments `tau z h` it only estimates the worst negative inner product in the unsplit shifted family. All its scores are exploratory. The exact checks in [verify_exact_q.py](verify_exact_q.py) and [odd.py](odd.py) are independent of the executable. The C kernels use eight-entry zero-padded vectors so that a compiler can vectorise their dot products and scaled sums.
 
+## Six-dimensional split search
+
+The [construction and proof](REPORT.md#six-dimensional-construction)
+use a broken edge between opposite phases of a five-coordinate face.
+In the exploratory fit, the variables at each interior knot were the
+omitted entry $h$ and its mates' weight $z$, fixing the other three
+entries at one. For two segments the objective penalized negative
+bilinear slacks over pairs of grouped cones. For three segments the
+initial fit concentrated on the tight pairs with the same omission.
+It maximized a common slack on their endpoints while optimizing a
+separate reflection per pair. The full corner equality was held fixed.
+The resulting knots were rounded to thousandths or millionths.
+
+The C11 search starts from those two paths and varies $t$, the
+four-coordinate minority weight and the displacement of $P$.
+It tries $1/6$, the fitted tilt ($5/29$ or $217/1250$) and $3/14$,
+each with weights $5/4,3/2,4/3$ and displacements shifted by
+$-1/100,0,1/100$. It keeps the last successful point in this order.
+This local grid does not reproduce the continuous fit. The separate
+[Gram obstruction](REPORT.md#a-ceiling-for-shared-edges) rules out
+the last tilt at its full-pair target.
+
+The code sorts the relative sign bits inside each triple, keeping the
+label fixed. It distinguishes omissions by triple, sign and whether
+they coincide. At odd relative parity, swapping the cones handles the
+other phase. For each of the resulting 732 or 1,647 grouped pairs,
+the search first tries the label axis, both full-pair axes and any
+integer directions already found.
+
+For a new axis set $v_0=1$ and restrict to positive projections of
+the generators. If $x\cdot y<0$, the reflection test becomes
+
+$$
+\sqrt{(v\cdot x)(v\cdot y)}
+-\sqrt{-(1-C)(x\cdot y)/(2C)}\,\|v\|\ \ge\ 0.
+$$
+
+The left side is concave on this domain. The gradient at a violated
+constraint gives a central cut for a five-variable ellipsoid search.
+The search adds a small margin to the norm coefficient, rounds a
+successful direction at increasing scales, and tests each integer
+candidate on all 289 pairs. A failed numerical search is inconclusive.
+
+The default exact replay uses fixed lists of 13 and 19 integer axes
+in the verifier. The search independently constructs its own lists.
+The Makefile passes the latter to the verifier as an extra check,
+requiring the same rational paths, valid facet pairings and an exact
+reflection for every representative. The two lists may differ.
+
 ## The four-dimensional threshold
 
 Let $0\le t<1$ be the corner tilt and insist on attaining the full-pair value $C=(1-t^2)/(2+2t^2)$. Consider the [original cones](https://github.com/1337isnot1337/solved-conjectures/blob/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/simplex-sphere-cover/limit.md) with all proper partial rays unchanged. The largest feasible $t$ in this test is the unique positive root

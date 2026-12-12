@@ -461,6 +461,234 @@ static void higher(void)
     printf("  ],\n");
 }
 
+/* Group all flags with the same omitted coordinate and segment.
+   Two endpoints and 1+4+6+4 smaller supports give 17 generators. */
+enum { GROUP = 17, MAX_AXES = 128 };
+typedef struct { Vec g[GROUP]; } Group;
+typedef struct { int h, z; } Knot;
+typedef struct {
+    int p, q, scale, segments;
+    Knot plus[2], minus[2], shared;
+} Split;
+
+static Group group6(const Split *u, double z4, int phase, int signs, int k, int segment)
+{
+    Group a = {0};
+    int e = phase * parity(signs) * (k < 3 ? 1 : -1);
+    for (int i = 0; i < 2; i++) {
+        int r = segment + i;
+        Knot b;
+        int scale = u->scale;
+        if (r == 0) {
+            /* Use the other group as unit throughout the path. */
+            scale = u->q - e*u->p;
+            b = (Knot){u->q + e*u->p, u->q + e*u->p};
+        } else if (r == u->segments) {
+            b = (Knot){e*u->shared.h, u->shared.z};
+        } else {
+            b = (e > 0 ? u->plus : u->minus)[r-1];
+        }
+        for (int j = 0; j < 6; j++) {
+            int entry = j == k ? b.h : j/3 == k/3 ? b.z : scale;
+            a.g[i].x[j] = sign_at(signs,j) * (double)entry / scale;
+        }
+    }
+    int n = 2;
+    for (int s = 1; s < 64; s += 2) {
+        int count = weight(s);
+        if (count > 4 || (s & (1 << k)))
+            continue;
+        int balance = weight(s & 7) - weight(s >> 3);
+        for (int j = 0; j < 6; j++)
+            if (s & (1 << j)) {
+                int minority = (j < 3 ? balance : -balance) < 0;
+                a.g[n].x[j] = sign_at(signs,j) * (count == 4 && minority ? z4 : 1);
+            }
+        n++;
+    }
+    return a;
+}
+
+static int passes6(const Group *a, const Group *b, double c, Vec v)
+{
+    double f = 2*c/dot(v,v);
+    for (int i = 0; i < GROUP; i++) {
+        Vec x = a->g[i];
+        Vec row = add(add(x,-c,x),f*dot(x,v),v);
+        for (int j = 0; j < GROUP; j++)
+            if (dot(row,b->g[j]) < -1e-12)
+                return 0;
+    }
+    return 1;
+}
+
+/* Find an axis in the chart v_0 = 1 using central ellipsoid cuts.
+   We restrict to positive projections. For x.y < 0 the feasible side is
+   sqrt((v.x)(v.y)) >= |v| sqrt(-(1-C)(x.y)/(2C)). The difference is
+   concave, so its gradient at a violation gives a separating half-space.
+   A slight inward offset allows rounding. Failure is inconclusive. */
+static int find6(const Group *a, const Group *b, double c, Vec *out)
+{
+    Vec v = {{1}}, shape[6] = {0};
+    for (int i = 1; i < 6; i++)
+        shape[i].x[i] = 4;
+    for (int it = 0; it < 800; it++) {
+        double norm = sqrt(dot(v,v)), worst = 0;
+        Vec g = {{0}};
+        for (int i = 0; i < GROUP; i++) {
+            Vec x = a->g[i];
+            double dx = dot(x,v);
+            for (int j = 0; j < GROUP; j++) {
+                Vec y = b->g[j];
+                double dy = dot(y,v);
+                if (fmin(dx,dy) <= 0) {
+                    g = dx < dy ? x : y;
+                    worst = -1;
+                    break;
+                }
+                double k = -(1-c)*dot(x,y)/(2*c);
+                if (k <= 0)
+                    continue;
+                double p = sqrt(dx*dy), q = sqrt(k)+1e-8;
+                if (p - norm*q < worst) {
+                    worst = p - norm*q;
+                    g = add(add(add((Vec){{0}},dy/(2*p),x),dx/(2*p),y),-q/norm,v);
+                }
+            }
+        }
+        if (!worst) {
+            /* Find a short integer direction in the feasible patch. */
+            for (int scale = 1; scale <= 10000000; scale = scale < 1000 ? scale+1 : 10*scale) {
+                Vec w = {{0}};
+                for (int i = 0; i < 6; i++)
+                    w.x[i] = round(v.x[i]*scale);
+                if (passes6(a,b,c,w)) {
+                    *out = w;
+                    return 1;
+                }
+            }
+            return 0;
+        }
+        Vec d = {{0}};
+        for (int i = 1; i < 6; i++)
+            d.x[i] = dot(shape[i],g);
+        double radius = dot(g,d);
+        if (!(radius > 1e-28))
+            return 0;
+        d = add((Vec){{0}},1/sqrt(radius),d);
+        v = add(v,1./6,d);
+        for (int i = 1; i < 6; i++)
+            for (int j = 1; j < 6; j++)
+                shape[i].x[j] = (25./24)*(shape[i].x[j] - d.x[i]*d.x[j]/3);
+    }
+    return 0;
+}
+
+/* Relative signs sorted within each group. Two ordered omissions are
+   equivalent iff their groups, signs and equality pattern agree. */
+static int representative(int s, int k, int l)
+{
+    for (int j = 1; j < k; j++)
+        if (j/3 == k/3 && sign_at(s,j) == sign_at(s,k))
+            return 0;
+    for (int j = 1; j < l; j++)
+        if (l != k && j != k && j/3 == l/3 && sign_at(s,j) == sign_at(s,l))
+            return 0;
+    return 1;
+}
+
+static int search6(Split u, int z_num, int z_den, int report)
+{
+    double c = pair_c(6,(double)u.p/u.q), z4 = (double)z_num/z_den;
+    int p = u.p, q = u.q, count = 0, n = 3;
+    Vec axes[MAX_AXES] = {{{1}}, {{q,p,p,-p,-p,-p}}, {{q,-p,-p,p,p,p}}};
+    for (int i = 2; i >= 0; i--)
+        for (int j = 3; j >= 0; j--) {
+            int s = (((1 << i)-1) << 1) | (((1 << j)-1) << 3);
+            /* If parity is odd the negative phase is a transposed pair. */
+            for (int e = 1; e >= -parity(s); e -= 2)
+                for (int k = 1; k < 6; k++)
+                    for (int l = 1; l < 6; l++) {
+                        if (!representative(s,k,l))
+                            continue;
+                        for (int r = 0; r < u.segments; r++)
+                            for (int t = 0; t < u.segments; t++) {
+                                Group a = group6(&u,z4,e,0,k,r);
+                                Group b = group6(&u,z4,e,s,l,t);
+                                int h = 0;
+                                while (h < n && !passes6(&a,&b,c,axes[h]))
+                                    h++;
+                                if (h == n) {
+                                    if (n == MAX_AXES || !find6(&a,&b,c,&axes[n]))
+                                        return 0;
+                                    n++;
+                                }
+                                count++;
+                            }
+                    }
+        }
+    if (count != 183*u.segments*u.segments)
+        return 0;
+    if (report) {
+        printf("    {\"t\":\"%d/%d\",\"z4\":\"%d/%d\",\"shared\":[%d,%d],\"scale\":%d,"
+               "\"orbits\":%d,",p,q,z_num,z_den,u.shared.h,u.shared.z,u.scale,count);
+        for (int branch = 0; branch < 2; branch++) {
+            printf("\"%s\":[",branch ? "negative" : "positive");
+            for (int j = 0; j < u.segments-1; j++) {
+                Knot b = branch ? u.minus[j] : u.plus[j];
+                printf("%s[%d,%d]",j ? "," : "",b.h,b.z);
+            }
+            printf("],");
+        }
+        printf("\"axes\":[");
+        for (int i = 0; i < n; i++) {
+            printf("%s[",i ? "," : "");
+            for (int j = 0; j < 6; j++)
+                printf("%s%d",j ? "," : "",(int)axes[i].x[j]);
+            printf("]");
+        }
+        printf("]}");
+    }
+    return 1;
+}
+
+static int split_search(void)
+{
+    /* Local grid about the optimized paths. Keep the last passing tilt.
+       Probe both signs of a displacement and three minority weights. */
+    Split one = {5,29,1000,2,{{780,1378}},{{380,843}},{95,1079}};
+    Split two = {217,1250,1000000,3,{{815425,1383297},{275288,1161001}},
+                 {{414446,824142},{-58232,1062269}},{227966,1139822}};
+    const int weights[][2] = {{5,4}, {3,2}, {4,3}};
+    printf("  \"split_six\": [\n");
+    for (int path = 0; path < 2; path++) {
+        Split base = path ? two : one, best = {0};
+        int z = 0;
+        for (int step = 0; step < 3; step++)
+            for (int i = 0; i < 3; i++)
+                for (int shift = -1; shift <= 1; shift++) {
+                    Split u = base;
+                    if (step == 0) {
+                        u.p = 1;
+                        u.q = 6;
+                    } else if (step == 2) {
+                        u.p = 3;
+                        u.q = 14;
+                    }
+                    u.shared.h += shift * (u.scale/100);
+                    if (search6(u,weights[i][0],weights[i][1],0)) {
+                        best = u;
+                        z = i;
+                    }
+                }
+        if (!best.q || !search6(best,weights[z][0],weights[z][1],1))
+            return 0;
+        printf("%s\n",path ? "" : ",");
+    }
+    printf("  ],\n");
+    return 1;
+}
+
 /* Direct odd maps. On a chamber sorted within each sign group, the
    sublevel set splits into eight polytopes. Search all their vertices. */
 typedef struct { Vec row; double rhs; } Constraint;
@@ -589,7 +817,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
     Shape standard = refine(0), weighted = refine(1), fit = pattern_search();
-    Shape bridge = {1292./5473,1.25,0.06};
+    Shape bridge = {23184./98209,1.25,0.06};
     printf("{\n  \"standard_tau\": %.12f,\n",standard.t);
     printf("  \"weighted\": {\"tau\": %.12f, \"z\": %.12f},\n",weighted.t,weighted.z);
     printf("  \"shifted\": {\"tau\": %.8f, \"z\": %.8f, \"h\": %.8f, "
@@ -597,6 +825,8 @@ int main(int argc, char **argv)
     printf("  \"bridge_edge_C\": %.12f,\n",bridge_score(bridge));
     triangles();
     higher();
+    if (!split_search())
+        return EXIT_FAILURE;
     odd_search();
     puts("}");
     return EXIT_SUCCESS;

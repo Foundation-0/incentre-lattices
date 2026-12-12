@@ -1,4 +1,411 @@
 {
+  "evaluation": {
+    "fixed_bias_bytes": 46080,
+    "layers": 30,
+    "predictions": 512,
+    "results": [
+      {
+        "attention": {
+          "cache_kl": 0.78440482,
+          "cache_output_mse": 0.122070419,
+          "projection_kl": 0.497397975,
+          "projection_output_mse": 0.167791556
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 3.64344877,
+        "method": "raw_axis8",
+        "ppl": 704.064501,
+        "top1_agreement": 0.1640625,
+        "top1_matches": 84
+      },
+      {
+        "attention": {
+          "cache_kl": 0.757778059,
+          "cache_output_mse": 0.122206379,
+          "projection_kl": 0.483474158,
+          "projection_output_mse": 0.172553808
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 3.83152323,
+        "method": "raw_cover",
+        "ppl": 774.238969,
+        "top1_agreement": 0.15625,
+        "top1_matches": 80
+      },
+      {
+        "attention": {
+          "cache_kl": 0.794914814,
+          "cache_output_mse": 0.117514299,
+          "projection_kl": 0.925648552,
+          "projection_output_mse": 1.23946767
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 5.62186707,
+        "method": "raw_oct_crown16",
+        "ppl": 4477.46724,
+        "top1_agreement": 0.111328125,
+        "top1_matches": 57
+      },
+      {
+        "attention": {
+          "cache_kl": 0.693758908,
+          "cache_output_mse": 0.118610304,
+          "projection_kl": 0.723418319,
+          "projection_output_mse": 0.753480848
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 3.85965756,
+        "method": "chad64_axis8",
+        "ppl": 782.583865,
+        "top1_agreement": 0.177734375,
+        "top1_matches": 91
+      },
+      {
+        "attention": {
+          "cache_kl": 0.432962976,
+          "cache_output_mse": 0.0813401806,
+          "projection_kl": 0.523060649,
+          "projection_output_mse": 0.570452933
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.73478076,
+        "method": "chad64_cube16",
+        "ppl": 258.972166,
+        "top1_agreement": 0.263671875,
+        "top1_matches": 135
+      },
+      {
+        "attention": {
+          "cache_kl": 0.438591414,
+          "cache_output_mse": 0.0821828602,
+          "projection_kl": 0.614034441,
+          "projection_output_mse": 0.595657421
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.88155577,
+        "method": "chad64_parity16",
+        "ppl": 284.512194,
+        "top1_agreement": 0.251953125,
+        "top1_matches": 129
+      },
+      {
+        "attention": {
+          "cache_kl": 0.417256019,
+          "cache_output_mse": 0.0820821947,
+          "projection_kl": 0.471768427,
+          "projection_output_mse": 0.50143001
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.90998884,
+        "method": "chad64_oct_crown16",
+        "ppl": 284.708075,
+        "top1_agreement": 0.2734375,
+        "top1_matches": 140
+      },
+      {
+        "attention": {
+          "cache_kl": 0.544742487,
+          "cache_output_mse": 0.106581016,
+          "projection_kl": 0.798183105,
+          "projection_output_mse": 0.813586208
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 3.50454323,
+        "method": "gt_thorp192_axis8",
+        "ppl": 526.384743,
+        "top1_agreement": 0.2109375,
+        "top1_matches": 108
+      },
+      {
+        "attention": {
+          "cache_kl": 0.36158014,
+          "cache_output_mse": 0.0752567031,
+          "projection_kl": 0.379110304,
+          "projection_output_mse": 0.557924383
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.27899152,
+        "method": "gt_thorp192_cube16",
+        "ppl": 155.996667,
+        "top1_agreement": 0.302734375,
+        "top1_matches": 155
+      },
+      {
+        "attention": {
+          "cache_kl": 0.359791116,
+          "cache_output_mse": 0.068866072,
+          "projection_kl": 0.34310979,
+          "projection_output_mse": 0.527569574
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.6193991,
+        "method": "gt_thorp192_parity16",
+        "ppl": 226.735948,
+        "top1_agreement": 0.283203125,
+        "top1_matches": 145
+      },
+      {
+        "attention": {
+          "cache_kl": 0.401564715,
+          "cache_output_mse": 0.0749181955,
+          "projection_kl": 0.30845104,
+          "projection_output_mse": 0.518659809
+        },
+        "bpe": 2.25,
+        "bytes_per_tensor_row": 54,
+        "logit_kl": 2.65951279,
+        "method": "gt_thorp192_oct_crown16",
+        "ppl": 249.03341,
+        "top1_agreement": 0.2890625,
+        "top1_matches": 148
+      },
+      {
+        "attention": {
+          "cache_kl": 0.768407018,
+          "cache_output_mse": 0.124252029,
+          "projection_kl": 0.497864634,
+          "projection_output_mse": 0.159801466
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 3.36796727,
+        "method": "raw_axis8",
+        "ppl": 493.878752,
+        "top1_agreement": 0.216796875,
+        "top1_matches": 111
+      },
+      {
+        "attention": {
+          "cache_kl": 0.738534815,
+          "cache_output_mse": 0.122936169,
+          "projection_kl": 0.471783057,
+          "projection_output_mse": 0.160511762
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 3.46699783,
+        "method": "raw_cover",
+        "ppl": 538.899775,
+        "top1_agreement": 0.193359375,
+        "top1_matches": 99
+      },
+      {
+        "attention": {
+          "cache_kl": 0.797078494,
+          "cache_output_mse": 0.118987866,
+          "projection_kl": 0.942799964,
+          "projection_output_mse": 1.28439542
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 4.91891977,
+        "method": "raw_oct_crown16",
+        "ppl": 2509.68404,
+        "top1_agreement": 0.123046875,
+        "top1_matches": 63
+      },
+      {
+        "attention": {
+          "cache_kl": 0.684072899,
+          "cache_output_mse": 0.117044745,
+          "projection_kl": 0.709942844,
+          "projection_output_mse": 0.750532807
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 4.02712429,
+        "method": "chad64_axis8",
+        "ppl": 982.349569,
+        "top1_agreement": 0.18359375,
+        "top1_matches": 94
+      },
+      {
+        "attention": {
+          "cache_kl": 0.430439409,
+          "cache_output_mse": 0.0787147558,
+          "projection_kl": 0.451467371,
+          "projection_output_mse": 0.507988114
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.64440618,
+        "method": "chad64_cube16",
+        "ppl": 232.421553,
+        "top1_agreement": 0.30078125,
+        "top1_matches": 154
+      },
+      {
+        "attention": {
+          "cache_kl": 0.368987976,
+          "cache_output_mse": 0.0700126372,
+          "projection_kl": 0.521823181,
+          "projection_output_mse": 0.520467812
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.43003519,
+        "method": "chad64_parity16",
+        "ppl": 178.831111,
+        "top1_agreement": 0.25390625,
+        "top1_matches": 130
+      },
+      {
+        "attention": {
+          "cache_kl": 0.337690815,
+          "cache_output_mse": 0.068869253,
+          "projection_kl": 0.417347333,
+          "projection_output_mse": 0.471536418
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.50611638,
+        "method": "chad64_oct_crown16",
+        "ppl": 195.738533,
+        "top1_agreement": 0.298828125,
+        "top1_matches": 153
+      },
+      {
+        "attention": {
+          "cache_kl": 0.310071798,
+          "cache_output_mse": 0.0771903206,
+          "projection_kl": 0.268897009,
+          "projection_output_mse": 0.396947406
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 1.67967571,
+        "method": "chad64_D4_24",
+        "ppl": 91.719745,
+        "top1_agreement": 0.361328125,
+        "top1_matches": 185
+      },
+      {
+        "attention": {
+          "cache_kl": 0.397057883,
+          "cache_output_mse": 0.0754475639,
+          "projection_kl": 0.391299805,
+          "projection_output_mse": 0.558730683
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.57884163,
+        "method": "chad64_E8_240",
+        "ppl": 214.130963,
+        "top1_agreement": 0.271484375,
+        "top1_matches": 139
+      },
+      {
+        "attention": {
+          "cache_kl": 0.533954455,
+          "cache_output_mse": 0.103606184,
+          "projection_kl": 0.839454905,
+          "projection_output_mse": 0.813968768
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 3.62046139,
+        "method": "gt_thorp192_axis8",
+        "ppl": 603.896203,
+        "top1_agreement": 0.18359375,
+        "top1_matches": 94
+      },
+      {
+        "attention": {
+          "cache_kl": 0.390987057,
+          "cache_output_mse": 0.0854511343,
+          "projection_kl": 0.373791884,
+          "projection_output_mse": 0.502074587
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 1.97702169,
+        "method": "gt_thorp192_cube16",
+        "ppl": 119.924972,
+        "top1_agreement": 0.34765625,
+        "top1_matches": 178
+      },
+      {
+        "attention": {
+          "cache_kl": 0.331588121,
+          "cache_output_mse": 0.0648221905,
+          "projection_kl": 0.321929023,
+          "projection_output_mse": 0.483966518
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.31440993,
+        "method": "gt_thorp192_parity16",
+        "ppl": 165.963984,
+        "top1_agreement": 0.30859375,
+        "top1_matches": 158
+      },
+      {
+        "attention": {
+          "cache_kl": 0.423310205,
+          "cache_output_mse": 0.0771621687,
+          "projection_kl": 0.277310798,
+          "projection_output_mse": 0.490621586
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.49757169,
+        "method": "gt_thorp192_oct_crown16",
+        "ppl": 187.706347,
+        "top1_agreement": 0.287109375,
+        "top1_matches": 147
+      },
+      {
+        "attention": {
+          "cache_kl": 0.242261669,
+          "cache_output_mse": 0.0513177092,
+          "projection_kl": 0.255331833,
+          "projection_output_mse": 0.383912739
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 1.46318339,
+        "method": "gt_thorp192_D4_24",
+        "ppl": 71.2116919,
+        "top1_agreement": 0.443359375,
+        "top1_matches": 227
+      },
+      {
+        "attention": {
+          "cache_kl": 0.33651432,
+          "cache_output_mse": 0.0653165562,
+          "projection_kl": 0.409972736,
+          "projection_output_mse": 0.613843024
+        },
+        "bpe": 3.0,
+        "bytes_per_tensor_row": 72,
+        "logit_kl": 2.5480293,
+        "method": "gt_thorp192_E8_240",
+        "ppl": 217.475668,
+        "top1_agreement": 0.318359375,
+        "top1_matches": 163
+      }
+    ],
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "test": "WikiText-2 raw",
+    "test_ids_sha256": "c770a2d7db1094a451c76ed345b38d531490d2c5f1a04ed8fc8badc2f6da300f",
+    "uncompressed": {
+      "logit_kl": 0.0,
+      "ppl": 15.5034944,
+      "top1_agreement": 1.0,
+      "top1_matches": 512
+    }
+  },
   "layers": [
     0,
     14,
