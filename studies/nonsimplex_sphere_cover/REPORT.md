@@ -228,7 +228,9 @@ after rounding. The logarithmic curve is numerical.
 |---|---:|---:|---:|---:|---:|---:|
 | Axis or cover lower bound | 128 | 113.78 | 102.40 | 85.33 | 64 | 42.67 |
 | Root shell lower bound | outside domain | 49.78 | 32.66 | 31.60 | 22.77 | 15.18 |
-| Observed rank, these methods | 128 | 128 | 128 | 128 | 128 | 128 |
+| Axis or cover rank | 128 | 128 | 128 | 128 | 128 | 128 |
+| $D_4$ rank | 96 | 96 | 96 | 96 | 96 | 96 |
+| $E_8$ rank | 112 | 112 | 112 | 112 | 112 | 112 |
 
 [All curves](rank.json) include simplex and Gaussian controls. A null
 entry means $\epsilon\ge1$. The identity is especially easy for both

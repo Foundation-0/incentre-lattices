@@ -10,7 +10,8 @@ def rank(rows):
     basis = {}
     for row in rows:
         y = list(map(Q, row))
-        for j, val in enumerate(y):
+        for j in range(len(y)):
+            val = y[j]
             if not val:
                 continue
             if j not in basis:
@@ -38,6 +39,9 @@ def compare(tile, m, bits, r=128, q=8):
 
 
 def main():
+    # A dependent row must disappear after eliminating its leading entry.
+    if rank([[1, 1], [1, 1]]) != 1 or rank([[1, 1], [1, 0]]) != 2:
+        raise ValueError("rank regression")
     driver = runpy.run_path(str(Path(__file__).with_name("bench_smollm2_sphere.py")))
     output = {}
     for m in (4, 8):
@@ -45,7 +49,12 @@ def main():
         for method in ("axis", "cover", "axis2", "cover2", *books):
             x = driver["np"].eye(m, dtype="f")
             tile = driver["quantize"](x, m, method, 3*m, books)
-            output[f"{m}/{method}"] = [compare(tile, m, b) for b in (0, 1, 2, 4, 8, 16)]
+            curve = [compare(tile, m, b) for b in (0, 1, 2, 4, 8, 16)]
+            for b, _, observed, _ in curve:
+                rounded = driver["np"].rint(tile.astype("d")*(1 << b))
+                if observed != (128 // m) * driver["np"].linalg.matrix_rank(rounded):
+                    raise ValueError("independent rank check failed")
+            output[f"{m}/{method}"] = curve
     print(json.dumps(dict(columns=["b", "epsilon_squared", "rank", "lower_bound"],
                           q=8, r=128, curves=output), sort_keys=True, allow_nan=False))
 
