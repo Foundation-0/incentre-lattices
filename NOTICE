@@ -41,7 +41,9 @@ Third-party material and what it is licensed under. Nothing below is relicensed 
    content and keeps its own licence and notices.
 
 6. Software dependencies, installed from PyPI and not redistributed: numpy (BSD-3-Clause), scipy (BSD-3-Clause), sympy (BSD-3-Clause),
-   mpmath (BSD-3-Clause). Lean 4 (Apache-2.0) is optional and used only for formal/Arithmetic.lean.
+   mpmath (BSD-3-Clause). Lean 4 (Apache-2.0) is optional and used for the Lean formalisation files under formal/
+   (formal/Arithmetic.lean, formal/KappaKernel.lean) and the Lean studies under studies/
+   (studies/brocot-unimodular-lattices/, studies/incentre-cwc-bridge/).
    Optional, for research notes and figures only: pandas (BSD-3-Clause), ase (LGPL-2.1-or-later) and certifi (MPL-2.0) for scripts
    in research/chemistry; matplotlib (Matplotlib licence, PSF-based) for the README and paper figure scripts.
 
