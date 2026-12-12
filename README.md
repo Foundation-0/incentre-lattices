@@ -15,7 +15,7 @@ Draw a square and its two diagonals. In each of the four triangles, mark the poi
 
 This repository is an open, agent-assisted research project around that construction. It holds:
 
-- **An interactive site** ([live on GitHub Pages](https://aska-digital.github.io/incentre-lattice/)). Explore the drawing, mirror geometry, chemistry, folding mechanics, perception, and a ledger of claims with evidence labels. The [research update](https://aska-digital.github.io/incentre-lattice/research.html) presents the explicit continuous fcc motion, literature correction, assessment and open review work.
+- **An interactive site** ([live on GitHub Pages](https://foundation-0.github.io/incentre-lattices/)). Explore the drawing, mirror geometry, chemistry, folding mechanics, perception, and a ledger of claims with evidence labels. The [research update](https://foundation-0.github.io/incentre-lattices/research.html) presents the explicit continuous fcc motion, literature correction, assessment and open review work.
 - **Research notes** in `research/`, with the code behind every number.
 - **Open tracks** in `tracks/`: questions with a fixed, trusted checker and a single score, so that people and AI agents can attack them in parallel. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -41,25 +41,28 @@ Most of the geometry is classical. The dot is the Wythoff point of the cube's re
 
 Nothing here has been peer reviewed.
 
-**October 2026 update:** the site now distinguishes the established results on `main` from the proposals in [PR #23](https://github.com/aska-digital/incentre-lattice/pull/23), [#25](https://github.com/aska-digital/incentre-lattice/pull/25), [#27](https://github.com/aska-digital/incentre-lattice/pull/27), [#28](https://github.com/aska-digital/incentre-lattice/pull/28) and [#29](https://github.com/aska-digital/incentre-lattice/pull/29). These include an explicit all-parameter fcc motion and a focused paper. Bridged cross-polytopes in arbitrary dimensions are a known framework family; historical priority of the specific formulas and motion remains unresolved. See the [research update](https://aska-digital.github.io/incentre-lattice/research.html) for the evidence and source-access limits.
+**October 2026 update:** the site now distinguishes the established results on `main` from the proposals in [PR #23](https://github.com/Foundation-0/incentre-lattices/pull/23), [#25](https://github.com/Foundation-0/incentre-lattices/pull/25), [#27](https://github.com/Foundation-0/incentre-lattices/pull/27), [#28](https://github.com/Foundation-0/incentre-lattices/pull/28) and [#29](https://github.com/Foundation-0/incentre-lattices/pull/29). These include an explicit all-parameter fcc motion and a focused paper. Bridged cross-polytopes in arbitrary dimensions are a known framework family; historical priority of the specific formulas and motion remains unresolved. See the [research update](https://foundation-0.github.io/incentre-lattices/research.html) for the evidence and source-access limits.
 
 ## Paper
 
-Preprint, version 2 (not peer reviewed): **The bridged cross-polytope framework: unit-spring elastic constants in every dimension and an exact motion from the CaB<sub>6</sub> boron net to face-centred cubic packing**, Ahraz Arifuddin (Aska Digital), 2026. [PDF](papers/incentre-lattice.pdf) · [LaTeX source](papers/source/) · DOI: v2 is [10.5281/zenodo.23340326](https://doi.org/10.5281/zenodo.23340326) (all versions: [10.5281/zenodo.23322079](https://doi.org/10.5281/zenodo.23322079)).
+Preprint, version 3 (not peer reviewed; released as v3.0.0 on 2026-11-03, DOI [10.5281/zenodo.23841188](https://doi.org/10.5281/zenodo.23841188), concept DOI [10.5281/zenodo.23322079](https://doi.org/10.5281/zenodo.23322079)): [PDF](papers/incentre-lattice-v3.pdf). It proves the point-group step of Theorem 2(e) that v2 asserted and corrects scope, wording and credits; no result changed. Version 2, as archived: **The bridged cross-polytope framework: unit-spring elastic constants in every dimension and an exact motion from the CaB<sub>6</sub> boron net to face-centred cubic packing**, Ahraz Arifuddin (Aska Digital), 2026. [PDF](papers/incentre-lattice.pdf) · [LaTeX source](papers/source/) · DOI: v2 is [10.5281/zenodo.23340326](https://doi.org/10.5281/zenodo.23340326) (all versions: [10.5281/zenodo.23322079](https://doi.org/10.5281/zenodo.23322079)).
 
 The headline results are the unit-spring elastic constants in every dimension n >= 3 (all shear moduli zero, C11/C12 = (n-1)^2, nu_100 = 1/(n^2-n-1)) and the exact cab-to-fcc motion of [`results/fold-continuous-fcc`](results/fold-continuous-fcc/PROOF.md), now with a written symmetry-reduced non-overlap proof ([HAND-PROOF.md](results/fold-continuous-fcc/HAND-PROOF.md)). The zero-mode and self-stress counts are lemmas: the same periodic graph is in Borcea and Streinu (2021), Section 7.
 
-Version 1, **The incentre of the centre-cut pyramid: rigidity of the truncated n-cubic contact framework, a radius-ratio identity, and the CaB<sub>6</sub> packing maximum**, is kept unchanged as [papers/incentre-lattice-v1.pdf](papers/incentre-lattice-v1.pdf), DOI [10.5281/zenodo.23322080](https://doi.org/10.5281/zenodo.23322080). Its novelty claims for the rigidity counts are corrected in v2. The v1 PDF's SHA-256 hash is recorded in the public commitment (see below).
+Version 1, **The incentre of the centre-cut pyramid: rigidity of the truncated n-cubic contact framework, a radius-ratio identity, and the CaB<sub>6</sub> packing maximum**, is kept unchanged as [papers/incentre-lattice-v1.pdf](papers/incentre-lattice-v1.pdf), DOI [10.5281/zenodo.23322080](https://doi.org/10.5281/zenodo.23322080). Its novelty claims for the rigidity counts are corrected in v2. The v1 PDF's SHA-256 hash is recorded in the gist that posted the earlier commitment (see below).
+
+The repository was previously at `github.com/aska-digital/incentre-lattice`. The repository links in the version 2 preprint use that address; GitHub redirects them here.
 
 ## Results
 
 Every result below has a folder in `results/` with a `PROOF.md` (statement, scope, evidence label, proof, prior art, open obligations), a deterministic `verify.py`, and a
-`certificate.json`. Labels: **PROVEN** = written proof; **VERIFIED** = finite check, not a proof; **KNOWN** = published and cited. Prior-art entries mean "not found in the
-searches listed", not "new".
+`certificate.json`. Labels (defined in [docs/audit.md](docs/audit.md)): **PROVEN** = written proof; **VERIFIED** = finite check, not a proof; **KNOWN** = published and cited;
+**NEW-COMPUTATION** = our own computation, not independently reproduced beyond the listed checkers; **CONJECTURE** = proposed without proof (used in `research/` and on the site,
+not for these results). Prior-art entries mean "not found in the searches listed", not "new".
 
 ### Results at a glance
 
-Every number drawn below is read from the committed certificates and path files by [`docs/img/make_readme_figures.py`](docs/img/make_readme_figures.py) (`pip install -r requirements-dev.txt`, then run the script).
+Every value drawn below is read from the committed certificates and path files, or evaluated from a closed form (the CaB6 curve by `phi_closed()` in [`results/cab6-packing/cab6_packing.py`](results/cab6-packing/cab6_packing.py); the rigidity formula curves, the classical radius-ratio limits, the reference lines pi/sqrt18 and cubic-path lock, and the construction geometry in the script itself), by [`docs/img/make_readme_figures.py`](docs/img/make_readme_figures.py) (`pip install -r requirements-dev.txt`, then run the script). The plotted values are reproducible; the PNG bytes also depend on the font and freetype build, so a regenerated image may differ slightly in size or anti-aliasing.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/fold-density-dark.png">
@@ -117,7 +120,7 @@ per track), [docs/review-ledger.md](docs/review-ledger.md) (reviews so far; inte
 ## Certificates and commitment
 
 `certificates/selected-results.json` has one record per result (statement, value, label, verifier command, input hashes); `certificates/SHA256SUMS` lists every certificate and path
-file; `commitment/` holds a SHA-256 manifest and its root hash, with instructions to check it ([commitment/README.md](commitment/README.md)). The commitment was posted publicly on 2026-10-12 ([gist](https://gist.github.com/ahrazzle/46adf76f15bf766e24b8df626f9c5706)).
+file; `commitment/` holds a SHA-256 manifest and its root hash, with instructions to check it ([commitment/README.md](commitment/README.md)). An earlier commitment (root `213275970171...`, commit `e84a128`) was posted publicly on 2026-10-12 ([gist](https://gist.github.com/ahrazzle/46adf76f15bf766e24b8df626f9c5706)). The current root covers more files, some files bound by the earlier root have changed since, and it is not separately timestamped (see "Public timestamp" in [commitment/README.md](commitment/README.md)).
 
 ## Credit, notices, citation
 
@@ -126,4 +129,4 @@ COD extracts), [CITATION.cff](CITATION.cff) (cites the preprint). Pull requests 
 
 ## Licence
 
-Code: MIT. Text, figures and site content: CC BY 4.0. Credit: [@ahrazzle](https://github.com/ahrazzle) (Ahraz Arifuddin), [@aska-digital](https://github.com/aska-digital) (Aska Digital) and [@claude](https://github.com/claude) (Claude Opus 5.5 from Anthropic).
+Code: MIT. Text, figures and site content: CC BY 4.0. Credit: [@ahrazzle](https://github.com/ahrazzle) (Ahraz Arifuddin), [@aska-digital](https://github.com/aska-digital) (Aska Digital) and [@claude](https://github.com/claude) (Claude Opus 5.5 from Anthropic). OpenAI models (GPT-6 via Codex, GPT-6.1 Sol and GPT-6 Luna) also contributed. Muse, an AI agent by Meta, reviewed, proofread and audited parts of the work, and [@abu-aska](https://github.com/abu-aska) proofread it; proofreading is not a check of the proofs. [CONTRIBUTORS.md](CONTRIBUTORS.md) records which model did what.
