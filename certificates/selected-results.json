@@ -102,7 +102,7 @@
     {
       "certificate": "results/fold-close-packing/certificate.json",
       "certificate_sha256": "2f06a9d148915319735c955a2fdfd6f4a14bc8c9041df09ebb519acc46906293",
-      "evidence_label": "VERIFIED (finite check): continuity certified only by sampling at step <= 0.01 with midpoint / 10-substate interpolation; hcp path checked by two checkers; the fcc extension is NEW-COMPUTATION, checked by the same two checkers",
+      "evidence_label": "VERIFIED (finite check): continuity certified only by sampling at step <= 0.01 with midpoint checks and linear interpolation at 9 interior sub-states per step; hcp path checked by two checkers; the fcc extension is NEW-COMPUTATION, checked by the same two checkers",
       "id": "fold-close-packing",
       "input_hashes": {
         "autoresearch-fold/best/path.npz": "510d0c79016068198b8f5af8b127067a200498557bcdb01e1da27ac4e78bddd5",
