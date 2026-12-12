@@ -1,11 +1,19 @@
 # Audit: what is checked, by what, and how far it goes
 
-Evidence labels used everywhere in this repository:
+Evidence labels in this repository (`CONTRIBUTING.md`, the README and the pull-request and issue templates refer to this list):
 
-* **PROVEN**: a written proof exists (in the result's `PROOF.md`). A proof is only as good as its review; so far only internal review has happened.
-* **VERIFIED**: a finite computation that replays. It supports the statement on the cases run, with the tolerances stated. It is not a proof.
-* **KNOWN**: published; cited in the `PROOF.md`.
-* **NEW-COMPUTATION**: our own computation, not independently reproduced beyond the checkers listed.
+* **PROVEN**: a written proof exists (for a result, in its `PROOF.md`). A proof is only as good as its review; so far only internal review has happened.
+* **VERIFIED**: a finite computation that replays. It supports the statement on the cases run, with the tolerances stated. It is not a proof. The site, `research/1-mechanics.md` and `research/2-chemistry.md` write it as VERIFIED NUMERICALLY, with the same meaning.
+* **KNOWN**: published, with a citation (for a result, in its `PROOF.md`).
+* **NEW-COMPUTATION**: our own computation, not independently reproduced beyond the checkers listed. In the results it accompanies a VERIFIED label, for example "VERIFIED (finite, sampled), NEW-COMPUTATION".
+* **CONJECTURE**: proposed without proof, and tested only in part or not at all. It is used in `research/` and on the site; no result in `results/` carries it.
+
+Two further labels are used only on the site: **DRAFT / OPEN** (in the claims ledger, `open.html`: a proposed proof,
+manuscript or repository change in an open pull request) and **POSITION** (a philosophical or interpretive stance,
+argued for but not testable as stated; the Drift and Search pages and the ledger). No result in `results/` carries
+either. Some site pages also show page-level tags such as SPECULATIVE or NO REFERENCE FOUND, and
+`research/3-culture-cognition.md` uses SPECULATIVE; these tags are not part of this list (the ledger counts guesses
+and speculation as CONJECTURE).
 
 "Finite check, not formal proof" applies to every VERIFIED entry. Nothing here has been formalised in a proof assistant (see `docs/formalization.md`).
 
@@ -82,7 +90,7 @@ Known limits: the model has one free coordinate and the cubic lattice only.
 |---|---|---|
 | The linkage and the fold | KNOWN (Flores; Stuart) | citation only |
 | gap(theta) = 2 sqrt2 c cos(theta + pi/4), which vanishes at pi/4; L = 4R; strain -(sqrt2-1)^2; density 0.5390 to pi/4 | PROVEN exactly | sympy |
-| That pi/4 is the first new contact (no closer non-bonded pair before pi/4); among the six c scanned, the incentre is the only one with a single-distance square lattice; for c < 2 - sqrt2 the fold locks elsewhere (66.37, 56.96, 49.51 degrees) | VERIFIED on a scan (six values of c, 0.01-degree grid), not proved | `fold2d.py` |
+| That pi/4 is the first new contact (no non-bonded pair reaches distance 2R before pi/4); among the six c scanned, the incentre is the only one with a single-distance square lattice; for c < 2 - sqrt2 the fold locks elsewhere (66.37, 56.96, 49.51 degrees, the first 0.01-degree grid points past contact) | VERIFIED on a scan (six values of c, 0.01-degree grid), not proved | `fold2d.py` |
 
 Known limits: the symmetric path only (the framework has other flexes, including shear); the uniqueness of the incentre is a scan, not a proof.
 
@@ -98,7 +106,7 @@ a jam. Grid adjacency is not a continuous path.
 |---|---|---|
 | A 793-state sequence from the open cab state to hcp (density pi/sqrt18, 12 contacts, CNA 288 (4,2,1) + 288 (4,2,2)) keeping every bar and with no overlap | VERIFIED (finite) | locked `autoresearch-fold/verify.py` and independent `chk_independent.py` (a parametrised copy of `autoresearch-fold/independent/chk.py`) |
 | A 1193-state extension by two layer slides to pure fcc (576 (4,2,1)) | NEW-COMPUTATION, VERIFIED by the same two checkers | `make_fcc_path.py` generates it; both checkers accept it |
-| The checker itself | 16 unit tests including must-fail cases; hash lock | `autoresearch-fold/test_verify.py`, `verify.sha256` |
+| The checker itself | 24 unit tests including must-fail cases; hash lock | `autoresearch-fold/test_verify.py`, `verify.sha256` |
 | The second checker and the fcc path generator are part of the lock | sha256 pins, checked by `make verify-fold-cp` (so by `make verify` and CI) | `results/fold-close-packing/checkers.sha256` pins `chk_independent.py` and `make_fcc_path.py`; the second checker derives its image-shift block from the lattice of each state |
 | Controls | must be rejected | displaced dot; lattice scaled in one state; a half-way blend of two states |
 
