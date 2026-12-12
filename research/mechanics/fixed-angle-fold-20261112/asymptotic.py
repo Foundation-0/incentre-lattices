@@ -4,6 +4,11 @@ import json
 from pathlib import Path
 import sympy as S
 
+
+def require(cond: bool, message: str) -> None:
+    if not cond:
+        raise RuntimeError(message)
+
 r=S.sqrt(2); L0=2+r
 p=[sign*S.eye(3)[:,i] for i in range(3) for sign in (1,-1)]
 C=S.Matrix([[0,-1,-1],[1,0,-1],[1,-1,0]])
@@ -38,10 +43,10 @@ for i in range(6):
         row=gb.T*(rot[3*j:3*j+3,:]-rot[3*i:3*i+3,:])+gd.T*(rot[3*k:3*k+3,:]-rot[3*i:3*i+3,:])
         G+=row.T*row
 G=S.simplify(G)
-assert A2==S.Matrix([[S.Rational(16,3),S.Rational(8,3),S.Rational(8,3)],[S.Rational(8,3),S.Rational(80,9),-S.Rational(56,9)],[S.Rational(8,3),-S.Rational(56,9),S.Rational(80,9)]])
-assert S.simplify(f-S.Rational(20,9)*(1+r)*S.Matrix([0,-1,1]))==S.zeros(3,1)
-assert S.simplify(G-2*L0**2*S.eye(3))==S.zeros(3)
-assert rot.T*rot==4*S.eye(3)
+require(A2==S.Matrix([[S.Rational(16,3),S.Rational(8,3),S.Rational(8,3)],[S.Rational(8,3),S.Rational(80,9),-S.Rational(56,9)],[S.Rational(8,3),-S.Rational(56,9),S.Rational(80,9)]]), 'A2 mismatch')
+require(S.simplify(f-S.Rational(20,9)*(1+r)*S.Matrix([0,-1,1]))==S.zeros(3,1), 'forcing f mismatch')
+require(S.simplify(G-2*L0**2*S.eye(3))==S.zeros(3), 'angular matrix G mismatch')
+require(rot.T*rot==4*S.eye(3), 'rotation orthogonality mismatch')
 result={'central_rotation_matrix':str(A2),'exx_rotation_forcing':str(f),'angular_rotation_matrix':str(G),
         'scaled_variable':'x=s/sqrt(kappa)',
         'scaled_gain':'sqrt(kappa)*||du/de_xx|| -> (40*(2+sqrt(2))/9)*x / ((136/9)*x^2+2*(2+sqrt(2))^2)',

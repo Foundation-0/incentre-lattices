@@ -11,6 +11,11 @@ HERE=Path(__file__).resolve().parent
 AUTHOR=HERE.parent
 
 
+def require(cond: bool, message: str) -> None:
+    if not cond:
+        raise RuntimeError(message)
+
+
 def exact_checks():
     rt=s.sqrt(2)
     p=[sg*s.eye(3)[:,i] for i in range(3) for sg in (1,-1)]
@@ -23,7 +28,7 @@ def exact_checks():
     B=s.zeros(15,1)
     for index,(i,j,n) in enumerate(edges):
         v=p[j]-p[i]+L.T*n
-        assert s.simplify(v.dot(v)-2)==0
+        require(s.simplify(v.dot(v)-2)==0, f'Bond length squared != 2 at edge {index}')
         # Differentiate the exact unit bond, not a manually supplied R1.
         d=v/rt
         R[index,3*i:3*i+3]=-d.T
@@ -39,7 +44,7 @@ def exact_checks():
     projector=W*(W.T*W).inv()*W.T
     M=s.simplify(rotations.T*R1.T*projector*R1*rotations)
     f=s.simplify(rotations.T*R1.T*projector*B0)
-    assert rotations.T*rotations==4*s.eye(3)
+    require(rotations.T*rotations==4*s.eye(3), 'Rotation basis orthogonality check failed')
     # Endpoint alternating rotations leave every bridging vector fixed exactly
     # to first order, since opposite motif vertices have opposite velocities.
     Hrot=s.zeros(3)
@@ -54,8 +59,8 @@ def exact_checks():
             D=rotations[3*k:3*k+3,:]-rotations[3*i:3*i+3,:]
             b=p[j]-p[i]+L.subs(z,1).T*n
             bchange=-rotations[3*j:3*j+3,:]-rotations[3*i:3*i+3,:]
-            assert bchange==s.zeros(3)
-            assert d.T*D==s.zeros(1,3)
+            require(bchange==s.zeros(3), 'Bridge first-order variation nonzero')
+            require(d.T*D==s.zeros(1,3), 'Intra-bar orthogonality check failed')
             cref=b.dot(d)/2
             gc=D.T*b/2
             # Direct second-order expansion of c= (b.d)/(sqrt(2)*|d|).
@@ -72,7 +77,7 @@ def exact_checks():
     trial=s.Matrix([-rt,1,1])
     quotient=s.simplify((trial.T*Hrot*trial)[0]/(4*trial.dot(trial)))
     eigmin=(2+rt-s.sqrt(38-4*rt))/8
-    assert quotient==s.Rational(1,4)-3*rt/8
+    require(quotient==s.Rational(1,4)-3*rt/8, 'Endpoint trial Rayleigh quotient mismatch')
     # Reduction to the forced rotation axis and its Euclidean norm.
     direction=s.Matrix([0,-1,1])/rt
     central=s.simplify((direction.T*M*direction)[0])
@@ -82,8 +87,8 @@ def exact_checks():
     gain=s.simplify(2*forcing*x/(central*x*x+angular))
     xstar=s.sqrt(angular/central)
     gstar=s.simplify(gain.subs(x,xstar))
-    assert s.simplify(xstar-3*(2+rt)/(2*s.sqrt(17)))==0
-    assert s.simplify(gstar-5/(3*s.sqrt(17)))==0
+    require(s.simplify(xstar-3*(2+rt)/(2*s.sqrt(17)))==0, 'Asymptotic xstar mismatch')
+    require(s.simplify(gstar-5/(3*s.sqrt(17)))==0, 'Asymptotic gstar mismatch')
     return {
         'central_null_dimension_open':len(R0.nullspace()),
         'left_null_dimension_open':W.cols,
@@ -142,7 +147,7 @@ def high_precision_endpoint():
         curvature=(U(h,kappa)+U(-h,kappa)-2*U(0,kappa))/(h*h*norm2)
         rows.append({'amplitude':hs,'curvature':str(curvature),'predicted':str(predicted),
                      'relative_error':float(abs(curvature-predicted)/abs(predicted))})
-    assert rows[-1]['relative_error']<1e-10
+    require(rows[-1]['relative_error']<1e-10, 'High-precision endpoint check error exceeded 1e-10')
     return rows
 
 
@@ -151,7 +156,7 @@ def main():
     hashes={}
     for item in checkpoint['files']:
         actual=hashlib.sha256((AUTHOR/item['path']).read_bytes()).hexdigest()
-        assert actual==item['sha256'],item['path']
+        require(actual==item['sha256'], f"Source SHA-256 mismatch for {item['path']}")
         hashes[item['path']]=actual
     result={'source_hashes':hashes,'exact':exact_checks(),'independent_finite_energy':high_precision_endpoint()}
     (HERE/'independent-results.json').write_text(json.dumps(result,indent=2)+'\n')

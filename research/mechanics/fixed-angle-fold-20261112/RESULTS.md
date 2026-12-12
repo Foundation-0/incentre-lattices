@@ -77,12 +77,12 @@ The latter comparison remains limited to the primary abstract. No historical pri
 From this directory, run:
 
 ```bash
-python3 probe.py
-python3 probe.py --check
-python3 asymptotic.py
-python3 refine.py
+python3 -I -B probe.py --check
+python3 -I -O -B probe.py --check
+python3 -I -B asymptotic.py
+python3 -I -B refine.py
 ```
 
-The first two commands require NumPy and SciPy. The symbolic command also requires SymPy. Exact JSON replay checks the same numerical environment. The scientific assertions use stated tolerances. The optional refinement reruns three selected states on a 12-by-12-by-12 grid with 200 random points.
+The first two commands verify the committed `evidence.json` without overwriting it, in both normal and `-O` mode (omit `--check` only to regenerate `evidence.json`). They require NumPy and SciPy. The symbolic command also requires SymPy. Exact JSON replay checks the same numerical environment. The scientific checks use explicit failure paths and stated tolerances rather than bare `assert` statements. The optional refinement reruns three selected states on a 12-by-12-by-12 grid with 200 random points.
 
 The next mechanics gate is a boundary-controlled specimen with a specified hinge realization and tolerances. This calculation supplies its force law, expected crossover and a stability counterexample. It does not establish that such a specimen will retain the same gain under boundary loads alone.

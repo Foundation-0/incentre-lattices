@@ -30,6 +30,11 @@ Z=null_space(TRANSLATIONS.T) # orthonormal 18 x 15, no translation
 C0=-1/math.sqrt(2)
 
 
+def require(cond: bool, message: str) -> None:
+    if not cond:
+        raise RuntimeError(message)
+
+
 def geometry(s):
     a=math.sqrt(2)*(1-s*s)/(1+s*s)
     t=2*s/(1+s*s)
@@ -109,8 +114,8 @@ def checks():
         U,g,H=terms(s,kappa)
         a,t,_=geometry(s)
         np.testing.assert_allclose(U,3*kappa*((math.sqrt(2)-a)**2+t*t),atol=5e-16)
-        assert np.linalg.norm(g[:18].reshape(6,3).sum(axis=0))<1e-14
-        assert np.linalg.norm(H[:,:18]@TRANSLATIONS)<1e-14
+        require(np.linalg.norm(g[:18].reshape(6,3).sum(axis=0))<1e-14, 'Translational force balance failed')
+        require(np.linalg.norm(H[:,:18]@TRANSLATIONS)<1e-14, 'Translational nullspace check failed')
         d=rng.normal(size=24); d/=np.linalg.norm(d)
         h=2e-5
         values=[]
@@ -120,7 +125,7 @@ def checks():
         dg=(values[1][1]-values[0][1])/(2*h)
         herror=float(np.max(np.abs(dg-H@d)))
         gerror=float(abs((values[1][0]-values[0][0])/(2*h)-g@d))
-        assert herror<3e-9 and gerror<1e-9
+        require(herror<3e-9 and gerror<1e-9, f'Finite-difference derivative check failed: herror={herror}, gerror={gerror}')
         # Objectivity is checked directly on every angle using a random rotation.
         axis=rng.normal(size=3); axis/=np.linalg.norm(axis); theta=.43
         cross=np.array([[0,-axis[2],axis[1]],[axis[2],0,-axis[0]],[-axis[1],axis[0],0]])
@@ -245,7 +250,7 @@ def nonlinear(s,kappa,h):
     u=Z@point; W,grad,Huu=fun(point)
     correction=float(np.linalg.norm(np.linalg.solve(Huu,grad)))
     stationary=correction<max(1e-12,1e-7*np.linalg.norm(u)) and np.linalg.eigvalsh(Huu)[0]>0
-    assert stationary, 'Finite-strain state did not pass the force-residual/positive-curvature check'
+    require(stationary, 'Finite-strain state did not pass the force-residual/positive-curvature check')
     pred=.5*np.linalg.det(geometry(s)[2])*K[0,0]*h*h
     return dict(s=s,kappa=kappa,strain=h,solver_success=bool(opt.success),message=str(opt.message),
                 gradient_norm=float(np.linalg.norm(grad)),iterations=int(opt.nit),
@@ -271,7 +276,8 @@ def endpoint_controls():
                          eigenvalue_over_kappa=float(eig[0]/kappa),
                          residual=float(np.linalg.norm(H@v-eig[0]*v)),
                          omitted_geometric_stiffness_minimum=float(np.linalg.eigvalsh(no_geometric)[0])))
-        assert eig[0]<-.28*kappa and np.linalg.norm(H@v-eig[0]*v)<5e-14
+        require(eig[0]<-.28*kappa and np.linalg.norm(H@v-eig[0]*v)<5e-14,
+                f'Endpoint eigenvalue/residual check failed at kappa={kappa}')
         if kappa==1e-6:mode=v.reshape(6,3);prediction=float(eig[0])
     # Finite 2x2x2 supercell, with real displacement (-1)^(nx+ny+nz)*h*mode.
     # Every interaction is enumerated directly. No Bloch matrix is used here.
@@ -300,7 +306,8 @@ def endpoint_controls():
         measured=(energy_change(h)+energy_change(-h))/(8*h*h)
         finite.append(dict(amplitude=h,measured_curvature=measured,
                            predicted_curvature=prediction,relative_error=abs(measured-prediction)/abs(prediction)))
-    assert finite[-1]['relative_error']<.001 and finite[-1]['measured_curvature']<0
+    require(finite[-1]['relative_error']<.001 and finite[-1]['measured_curvature']<0,
+            'Supercell finite-energy endpoint control failed')
     return dict(q=[math.pi]*3,kappa_scan=rows,mode_at_kappa_1e_6=mode.tolist(),
                 mode_convention='unit Euclidean norm per cell; multiply by (-1)^(nx+ny+nz)',
                 supercell_energy_controls=finite)
@@ -314,7 +321,7 @@ def crossover_controls():
         row['scaled_gain']=math.sqrt(kappa)*row['exx_response_norm']
         row['relative_asymptotic_error']=abs(row['scaled_gain']-gstar)/gstar
         rows.append(row)
-    assert rows[0]['relative_asymptotic_error']<1e-5
+    require(rows[0]['relative_asymptotic_error']<1e-5, 'Asymptotic crossover check failed')
     return dict(asymptotic_peak_x=xstar,asymptotic_peak_scaled_gain=gstar,rows=rows)
 
 
@@ -332,7 +339,8 @@ def main():
         data['nonlinear'] += [nonlinear(selected[-1][0],1e-4,h) for h in (1e-4,-1e-4,1e-5,-1e-5,1e-6,-1e-6)]
     path=HERE/('quick.json' if args.quick else 'evidence.json')
     if args.check:
-        old=json.loads(path.read_text()); assert old==data,'Numerical output changed'
+        old=json.loads(path.read_text())
+        require(old==data, 'Numerical output changed')
         print('PASS: output reproduced exactly')
     else:
         path.write_text(json.dumps(data,indent=2)+'\n')
