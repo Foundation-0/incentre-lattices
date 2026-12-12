@@ -610,7 +610,7 @@ theorem affine_cauchy_equality (k1 t ei ej gamma : Z) :
 
 /-! ## Theorem 3: Exact Geometric `t`-Invariance & Shear Annihilation Under Relaxation -/
 
-/-- Substituting internal breathing `yTilde_m = d * x_m + t * e_m` and rigid-unit rotation
+/-- Substituting internal breathing `yTilde_m = d * x_m + t * e_m` and transverse internal shift
     `sigma = -(2 * t * eps_ij)` eliminates `t` identically from BOTH intra-bar and cross-bar
     stretches (even when `k1 != k2`) while annihilating coordinate-plane shear (`C44_rel = 0`). -/
 theorem relaxation_eliminates_geometric_t (t d ei ej epsIJ xi xj : Z) :
