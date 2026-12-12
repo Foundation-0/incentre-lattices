@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Nine-bar cell · relaxed periodic elasticity</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102a39;--ink:#153443;--muted:#4c6370;--green:#00685e;--line:#cedad9;--gold:#ffb951;--mint:#67e4cd}
+body{font:16px/1.5 system-ui,sans-serif;background:#f6f6f1;color:var(--ink);margin:0;padding:clamp(14px,4vw,52px)}
+main{max-width:1110px;margin:auto}
+h1,h2,p{margin:0}h1{font:500 clamp(31px,5vw,55px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.15em 0 .3em}
+p{color:var(--muted)}
+.eyebrow,dt,.metric label{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+.board{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);margin:25px 0 18px;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.scene{background:radial-gradient(ellipse at 40% 40%,#1c4557,#0c2433 85%);color:white;display:flex;flex-direction:column;min-width:0}
+.nav,.toggles,.legend,.metric,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav,.legend{padding:18px 21px;font-size:13px;color:#cae0e5}
+.nav button{background:transparent;color:white;border:1px solid #5f8393;border-radius:5px;font:inherit;padding:5px 10px}
+button,input,label,select{cursor:pointer}
+.nav button:hover{background:#315469}
+svg{width:100%;height:auto;flex:1;display:block;color:#fff;touch-action:none;cursor:grab;user-select:none;min-height:275px}
+svg:active{cursor:grabbing}
+svg text{fill:white;font:bold 17px system-ui;stroke:#112d3d;stroke-width:4;paint-order:stroke}
+.legend{justify-content:flex-start;gap:10px 21px}
+.key:before{content:"";display:inline-block;height:0;width:21px;border-top:3px solid #d4e4ef}
+.spoke:before{border-color:var(--mint)}.missing:before{border-top:2px dashed #ff9688}.pin:before{width:10px;height:10px;border:0;border-radius:50%;background:var(--gold)}
+.panel{padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:17px}
+h2{font:500 23px Georgia,serif}
+select{border:1px solid #99b0b4;padding:10px;background:white;color:inherit;font:inherit;border-radius:5px;width:100%;margin-top:7px}
+input{accent-color:var(--green);margin:0;vertical-align:middle}
+input[type=range]{width:100%}.toggles{justify-content:flex-start;column-gap:16px}
+small,.toggles,details,.panel p{font-size:14px}
+output,.score,td{font-variant-numeric:tabular-nums}
+output{color:var(--green);font-weight:600}
+.chart{border-top:1px solid var(--line);padding-top:17px}
+.score{display:flex;justify-content:space-between;font-size:14px;margin-top:10px}
+.track{margin-top:5px;height:6px;border-radius:3px;background:#edf1ef;overflow:hidden}
+.track div{height:100%;background:#738995}.track .green{background:#068474}
+#insight{margin-top:12px;min-height:3em}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:12px 0}
+dl{margin:0;border-top:2px solid #b3c9c4;padding-top:12px}
+dd{margin:2px 0;font:500 28px Georgia,serif;color:var(--ink)}
+small{display:block;color:var(--muted)}
+details{margin-top:16px;border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;color:var(--green)}
+details p{margin:12px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);text-align:left;padding:6px 8px 6px 0}
+:focus-visible{outline:3px solid #d88b13;outline-offset:3px}
+@media(max-width:790px){.board{grid-template-columns:1fr}.scene svg{height:clamp(255px,66vw,430px);flex:0 1 auto}.row{grid-template-columns:1fr;gap:12px}.panel{gap:14px}.nav,.legend{padding:13px 16px}#insight{min-height:0}}
+@media(max-width:490px){svg text{font-size:23px}.nav{font-size:12px}.nav button{padding:4px 6px}.nav span{max-width:190px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">Periodic elasticity &nbsp; / &nbsp; FCC tetrahedron</div>
+<h1>Nine bars and a moving pin</h1>
+<p>Uniform expansion leaves the pin in its affine position. Shear lets it move and release part of the stored energy.</p>
+</header>
+<div class="board">
+<section class="scene" aria-label="Three-dimensional model">
+<div class="nav"><span>Drag to rotate · arrow keys also work</span><button id="reset">Reset view</button></div>
+<svg id="model" viewBox="0 0 610 440" role="img" tabindex="0" aria-label="Tetrahedron with five exterior bars and four links to pin P. The dashed edge is absent. Use arrow keys to rotate."></svg>
+<div class="legend">
+<span class="key">Outer bars</span><span class="key spoke">Pin links</span><span class="key pin">Relaxed pin</span><span class="key missing">Omitted edge</span>
+</div>
+</section>
+<section class="panel" aria-label="Strain and energy">
+<div class="metric"><label for="load">Applied strain · <span style="text-transform:none">η = 0.001</span></label>
+<select id="load">
+<option value="yz">Shear · 2εyz = η</option>
+<option value="bulk">Uniform expansion · ε = ηI</option>
+<option value="diag">Diagonal · εxx = −εyy = η</option>
+<option value="yzdiag">Diagonal · εyy = −εzz = η</option>
+<option value="xz">Shear · 2εxz = η</option>
+<option value="xy">Shear · 2εxy = η</option>
+<option value="soft">Weakest trace-free mode</option>
+</select></div>
+<div><div class="metric"><label for="scale">Visual magnification</label><output id="value" for="scale"></output></div>
+<input type="range" min="0" max="300" value="220" step="10" id="scale">
+<small>0× shows the rest geometry. Scaling the first-order displacement only changes the drawing.</small></div>
+<div class="toggles">
+<label><input type="checkbox" id="labels" checked> Labels</label>
+<label><input type="checkbox" id="deleted" checked> Omitted edge</label>
+<label><input type="checkbox" id="adjacent"> Repeat</label>
+</div>
+<div class="chart" aria-live="polite">
+<h2>Strain energy</h2>
+<small>2U / (Eρ η²) · affine energy sets the scale</small>
+<div class="score">Affine <strong id="affine"></strong></div>
+<div class="track"><div style="width:100%"></div></div>
+<div class="score">Relaxed <strong id="relaxed"></strong></div>
+<div class="track"><div id="bar" class="green"></div></div>
+<p id="insight"></p>
+</div>
+</section>
+</div>
+<div class="row">
+<dl><dt>Bulk modulus <span style="text-transform:none">K / (Eρ)</span></dt><dd>1 / 9</dd><small>Exact affine bound</small></dl>
+<dl><dt>Weakest Kelvin eigenvalue</dt><dd>0.016802…</dd><small>(35 − √601) / 624 in units of Eρ</small></dl>
+<dl><dt>Stable trace-free modes</dt><dd>5 of 5</dd><small>Three translations at zero wave vector</small></dl>
+</div>
+<details>
+<summary>Geometry, weights and energy convention</summary>
+<p>The four corners are copies of a single lattice joint. Their Cartesian positions are b₀ = (0,0,0), b₁ = (0,1,1), b₂ = (1,0,1), b₃ = (1,1,0). Translations by b₁, b₂ and b₃ generate the periodic lattice. Repeat shows one copy translated by b₁. The second joint P sits at (2/3,1/2,1/2). The hollow circle marks its affine position when it moves visibly away from the relaxed pin. The missing b₂–b₃ edge carries no force.</p>
+<table><thead><tr><th>Bars</th><th>Count</th><th>A / length</th></tr></thead><tbody>
+<tr><td>b₀–b₁</td><td>1</td><td>3/16</td></tr>
+<tr><td>b₀ or b₁ to b₂ or b₃</td><td>4</td><td>1/8</td></tr>
+<tr><td>P to b₀ or b₁</td><td>2</td><td>3/8</td></tr>
+<tr><td>P to b₂ or b₃</td><td>2</td><td>3/4</td></tr>
+</tbody></table>
+<p>These relative weights give a reference sum of area times length of 3 in a cell of volume 2. Scale every area by 2ρ / 3 for a prescribed small material fraction ρ. E is the common axial modulus. Drawing widths are schematic. The unloaded model has straight, bilateral pin-jointed bars and no prestress.</p>
+<p>U is energy per cell volume at small strain. The calculation uses engineering shear components in the order yz, xz, xy. The weakest mode has Frobenius strain norm η. Other modes use the amplitude shown in the menu, so compare affine and relaxed values within each load. The viewer uses the tensor and joint correction from the nine-bar entry in cells.json. Displayed numbers are rounded. This model has no bench validation.</p>
+</details>
+<noscript>Enable local JavaScript to rotate the cell and compare energies.</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), svg=$("model");
+const add=(a,b)=>a.map((x,i)=>x+b[i]), mul=(a,t)=>a.map(x=>x*t);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), mv=(M,x)=>M.map(r=>dot(r,x));
+const base=[[0,0,0],[0,1,1],[1,0,1],[1,1,0],[2/3,.5,.5]];
+const edges=[[0,1,3/16],[0,2,1/8],[0,3,1/8],[1,2,1/8],[1,3,1/8],[0,4,3/8],[1,4,3/8],[2,4,3/4],[3,4,3/4]];
+const C=[[42,31,31,-6,0,0],[31,43,30,3,0,0],[31,30,43,3,0,0],[-6,3,3,12,0,0],[0,0,0,0,13,0],[0,0,0,0,0,13]].map(r=>mul(r,1/312));
+const U=[[-3/13,3/26,3/26,-7/13,0,0],[0,0,0,0,-1/2,-1/6],[0,0,0,0,-1/6,-1/2]];
+const eig=(35-Math.sqrt(601))/624, q=(22-2*312*eig)/6;
+const soft=mul([2,-1,-1,q,0,0],1/Math.sqrt(6+q*q/2));
+const strains={yz:[0,0,0,1,0,0],xz:[0,0,0,0,1,0],xy:[0,0,0,0,0,1],bulk:[1,1,1,0,0,0],diag:[1,-1,0,0,0,0],yzdiag:[0,1,-1,0,0,0],soft};
+function response(e) {
+  const [x,y,z,yz,xz,xy]=e, A=[[x,xy/2,xz/2],[xy/2,y,yz/2],[xz/2,yz/2,z]];
+  const pin=mv(U,e);
+  function energy(u){
+    return edges.reduce((s,[i,j,k])=>{
+      const r=add(base[j],mul(base[i],-1)), delta=add(mv(A,r),j===4?u:[0,0,0]);
+      return s+k*dot(r,delta)**2/dot(r,r);
+    },0)/3;
+  }
+  const affine=energy([0,0,0]), relaxed=dot(e,mv(C,e));
+  if(Math.abs(energy(pin)-relaxed)>1e-12 || relaxed<=0 || relaxed>affine+1e-12) throw Error("Energy cross-check failed");
+  return {pin,A,affine,relaxed};
+}
+for(const e of Object.values(strains)) response(e);
+if(Math.abs(response(soft).relaxed-eig)>1e-12)throw Error("Mode mismatch");
+let yaw,tilt;
+function reset(){ yaw=-.12; tilt=.46; draw(); }
+function draw(){
+  const {pin,A,affine,relaxed}=response(strains[$("load").value]);
+  const k=+$("scale").value/1000, copies=$("adjacent").checked?2:1;
+  $("value").textContent=$("scale").value+"×";
+  $("affine").textContent=affine.toFixed(6);
+  $("relaxed").textContent=relaxed.toFixed(6);
+  $("bar").style.width=Math.min(100,100*relaxed/affine)+"%";
+  $("insight").textContent=Math.abs(affine-relaxed)<1e-12?
+    "No extra pin motion. Relaxation leaves the stored energy unchanged.":
+    "Allowing the pin to move releases "+(100*(1-relaxed/affine)).toFixed(1)+"% of the affine energy.";
+  const c=Math.cos(yaw),s=Math.sin(yaw),t=Math.sin(tilt),u=Math.cos(tilt);
+  const project=([x,y,z])=>[c*x-s*y,t*(s*x+c*y)-u*z,u*(s*x+c*y)+t*z];
+  function point(i,m,free=true) {
+    const p=add(base[i],mul(base[1],m)), shift=add(mv(A,p),free&&i===4?pin:[0,0,0]);
+    return project(add(p,mul(shift,k)));
+  }
+  const all=Array.from({length:copies},(_,m)=>base.map((_,i)=>point(i,m)));
+  const positions=all.flat(), bounds=[0,1].map(i=>[Math.min(...positions.map(p=>p[i])),Math.max(...positions.map(p=>p[i]))]);
+  const center=bounds.map(([lo,hi])=>(lo+hi)/2), zoom=Math.min(500/(bounds[0][1]-bounds[0][0]),330/(bounds[1][1]-bounds[1][0]),305);
+  const screen=([x,y,z])=>[(x-center[0])*zoom+305,(y-center[1])*zoom+220,z];
+  let shapes=[],texts=[],dots=[];
+  function line(a,b,color,width,dash="") {
+    return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+  }
+  const circle=(p,r,fill,stroke)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.5"/>';
+  for(let m=copies-1;m>=0;m--){
+    const pts=all[m].map(screen), opacity=m?.48:1;
+    if($("deleted").checked)shapes.push([-Infinity,line(pts[2],pts[3],"#ff9688",2.2,"6 8"),opacity]);
+    for(const [i,j] of edges){
+      const a=pts[i],b=pts[j];
+      shapes.push([(a[2]+b[2])/2,line(a,b,"#112c3d",7)+line(a,b,j===4?"#67e4cd":"#d4e4ef",4.5),opacity]);
+    }
+    const here=pts[4], ghost=screen(point(4,m,false));
+    if(Math.hypot(ghost[0]-here[0],ghost[1]-here[1])>9){
+      dots.push(line(here,ghost,"#ffb951",2.4,"3 4")+circle(ghost,6,"#183a4c","#ffb951"));
+    }
+    pts.forEach((p,i)=>{
+      dots.push(circle(p,i===4?9:7,i===4?"#ffb951":"#eef7fb","#122f40"));
+      if(m||!$("labels").checked)return;
+      const angle=i===4?-Math.PI/2:Math.atan2(p[1]-here[1],p[0]-here[0]);
+      texts.push('<text x="'+(p[0]+24*Math.cos(angle))+'" y="'+(p[1]+6+24*Math.sin(angle))+'" text-anchor="middle">'+["b₀","b₁","b₂","b₃","P"][i]+"</text>");
+    });
+  }
+  svg.innerHTML=shapes.sort((a,b)=>a[0]-b[0]).map(([,h,o])=>'<g opacity="'+o+'">'+h+"</g>").join("")+dots.join("")+texts.join("");
+}
+let last;
+function rotate(x,y){yaw+=x;tilt+=y;draw()}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+svg.onpointermove=e=>{if(last){rotate((e.clientX-last[0])*.008,(e.clientY-last[1])*.008);last=[e.clientX,e.clientY]}};
+svg.onlostpointercapture=svg.onpointerup=svg.onpointercancel=()=>{last=null};
+svg.onkeydown=e=>{
+  const dirs={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]};
+  if(dirs[e.key]){e.preventDefault();rotate(...dirs[e.key]);}
+};
+$("reset").onclick=reset;
+for(const el of document.querySelectorAll("input,select"))el.oninput=draw;
+reset();
+</script>
+</html>

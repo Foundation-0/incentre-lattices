@@ -11,7 +11,7 @@ What is replayed (all finite checks, for n = 2..8):
   * the cross-polytope alone is infinitesimally rigid with n(n-3)/2 self-stresses for n >= 3;
   * the explicit stress basis spans the generic self-stresses; the explicit q = 0 stresses;
     the generic zero modes are exactly the cluster rotations;
-  * elastic constants with full internal relaxation: C11, C12, vanishing shear, nu_100 = 1/(n^2-n-1),
+  * elastic constants with full internal relaxation: C11, C12, off-diagonal shear C44 = 0, nu_100 = 1/(n^2-n-1),
     for the incentre c = 2 - sqrt2 and for c = 0.3, 0.75;
   * the three steps of the written proof, symbolically (proof_steps.py).
 Must-fail controls. The engine is rerun on a broken input and the result must be rejected: the elastic tensor
@@ -76,9 +76,10 @@ def main():
                         f"n={n}: {row['dofs_per_cell']} dofs and {row['bars_per_cell']} bars per cell")
         certlib.require(row["all_bar_lengths_equal"], f"n={n}: bar lengths {o['lengths']}")
         if n >= 3:
-            certlib.require(len(set(g)) == 1 and g[0] == pred, f"n={n}: generic counts {g} != {pred}")
+            certlib.require(len(g) == 3 and len(set(g)) == 1 and g[0] == pred, f"n={n}: generic counts {g} != {pred}")
             certlib.require(q0_ok(n, q0), f"n={n}: q=0 counts {q0}")
-            certlib.require(all(plane_ok(n, k, z, s) for k, z, s in planes), f"n={n}: plane counts {planes}")
+            certlib.require([k for k, _, _ in planes] == list(range(n + 1)) and all(plane_ok(n, k, z, s) for k, z, s in planes),
+                            f"n={n}: plane counts {planes}")
             certlib.require(cp == (2 * n * (n - 1), 2 * n * n - n * (n + 1) // 2, n * (n + 1) // 2, n * (n - 3) // 2),
                             f"n={n}: cross-polytope is not rigid with n(n-3)/2 stresses (bars, rank, zero modes, stresses {cp})")
             certlib.require(sb_dim == n * (n - 3) // 2 and sb_resid < 1e-9 and bool(sb_span), f"n={n}: stress basis")
@@ -87,7 +88,7 @@ def main():
             row.update({"explicit_stress_basis_dimension": int(sb_dim), "explicit_stress_basis_spans_all_stresses": True,
                         "q0_stress_formula_tau_i_equals_sqrt2_sum_w_ij": True, "generic_zero_modes_equal_cluster_rotations": True})
         else:
-            certlib.require(all(z == (2, 0) for z in g) and q0 == (3, 1), "n=2 counts (2,0) generic and (3,1) at q=0")
+            certlib.require(len(g) == 3 and all(z == (2, 0) for z in g) and q0 == (3, 1), "n=2 counts (2,0) generic and (3,1) at q=0")
             certlib.require(planes == [(0, 2, 0), (1, 2, 0), (2, 3, 1)], f"n=2: plane counts {planes}")
             certlib.require(cp == (4, 4, 4, 0), f"n=2: cross-polytope (bars, rank, zero modes, self-stresses) {cp}")
             row["note"] = "n = 2 is outside the theorem: the K_2 kappa-block has one internal flex"
@@ -112,8 +113,8 @@ def main():
         elastic.append({"n": n, "C11_exact": str(c11), "C12_exact": str(c12), "C11_over_C12": str(c11 / c12),
                         "nu100_exact": str(pn), "nu100_value": certlib.sig(float(pn), 10),
                         "matches_numerics_for_c_values": [certlib.sig(c, 6) for c in CS],
-                        "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-                        "shear_moduli_zero": True})
+                        "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+                        "off_diagonal_shear_C44_zero": True})
 
     with contextlib.redirect_stdout(io.StringIO()):
         steps_ok = proof_steps.run()

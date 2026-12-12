@@ -421,8 +421,8 @@
       "n": 2,
       "nu100_exact": "1",
       "nu100_value": 1.0,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "2/9",
@@ -436,8 +436,8 @@
       "n": 3,
       "nu100_exact": "1/5",
       "nu100_value": 0.2,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "9/64",
@@ -451,8 +451,8 @@
       "n": 4,
       "nu100_exact": "1/11",
       "nu100_value": 0.09090909091,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "2/25",
@@ -466,8 +466,8 @@
       "n": 5,
       "nu100_exact": "1/19",
       "nu100_value": 0.05263157895,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "25/576",
@@ -481,8 +481,8 @@
       "n": 6,
       "nu100_exact": "1/29",
       "nu100_value": 0.03448275862,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "9/392",
@@ -496,8 +496,8 @@
       "n": 7,
       "nu100_exact": "1/41",
       "nu100_value": 0.0243902439,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "49/4096",
@@ -511,8 +511,8 @@
       "n": 8,
       "nu100_exact": "1/55",
       "nu100_value": 0.01818181818,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     }
   ],
   "evidence": {
@@ -521,8 +521,8 @@
   },
   "inputs": {
     "results/rigidity-nd/proof_steps.py": "4f7bed89024d02133291542327b09e5ce8f410a41daf4bb783f6a396190604e0",
-    "results/rigidity-nd/rigidity_nd.py": "aa2fdd817e420be26b4764be2da7bcab6d6ab54ed77c9da1bb03f7d376e779f1",
-    "results/rigidity-nd/verify.py": "d8caa93c1284fd778a14d9f7f880c337601e153131effda7c1377dd778a8ecc1",
+    "results/rigidity-nd/rigidity_nd.py": "327c9efa35e0df26704903925d1694b605ab664e38fc0f354bedb6f4e5572fe2",
+    "results/rigidity-nd/verify.py": "e95f8eb1bad4c709abdb739a5da2baec487b424cb6c0bfdb3173cabee88138f2",
     "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "must_fail_controls_rejected": [
