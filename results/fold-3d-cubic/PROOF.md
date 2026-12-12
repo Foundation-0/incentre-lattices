@@ -1,9 +1,10 @@
 # The cubic-restricted [111] fold of the 3D contact framework
 
-Evidence label: **Exact values at 60 degrees PROVEN (sympy identity); first contact at 60 degrees, coordination sequence and
-trigonal scan VERIFIED (finite check). Not a proof of any path.** Replay: `make verify-fold3d` (slow, about 1 minute; numpy,
-scipy, sympy). Certificate: `certificate.json`. This folder is an addition because the numbers belong to the same fold remarks
-as `fold-2d`.
+Evidence label: **Exact identities at 60 degrees (a = 8c/3, density 27 pi sqrt2/256, and squared distance 4R^2 for the six
+selected contact pairs per ball) PROVEN (sympy identity); completeness of the six-contact count (finite NumPy block in
+`fold3d.exact_60()`), first contact at 60 degrees, coordination sequence and trigonal scan VERIFIED (finite check). Not a proof
+of any path.** Replay: `make verify-fold3d` (slow, about 1 minute; numpy, scipy, sympy). Certificate: `certificate.json`. This
+folder is an addition because the numbers belong to the same fold remarks as `fold-2d`.
 
 ## Statement
 
@@ -29,8 +30,10 @@ contacts, for c < 2 - sqrt2 the lock comes past 60 degrees with five contacts (i
 
 ## Derivation of the exact values
 
-At theta = pi/3 the lattice parameter simplifies to a = 8c/3 (sympy: a(60) - 8c/3 = 0 exactly). Each of the six dots of a cell has
-six contacts whose squared distance simplifies exactly to 4R^2 (sympy, sqrtdenest). The density is 6 (4 pi R^3/3)/a^3, which
+At theta = pi/3 the lattice parameter simplifies to a = 8c/3 (sympy: a(60) - 8c/3 = 0 exactly). In `fold3d.exact_60()`, NumPy
+finds six contacts for each of the six dots of a cell in a finite periodic block, and SymPy verifies that each selected pair's
+squared distance simplifies exactly to 4R^2 (`sqrtdenest`); the selected-pair distances are exact while completeness of the
+six-contact count (no missing contact or overlap) is VERIFIED on that finite block. The density is 6 (4 pi R^3/3)/a^3, which
 simplifies to 27 pi sqrt2/256 (difference below 1e-25 at 30 digits). Exactly: at a = 8c/3 the density is 27 pi R^3/(64 c^3), and
 R/c = 1/sqrt2, which gives 27 pi sqrt2/256 (this one-line reduction was added in an internal audit, pending review; the replay
 checks the density numerically, as above).

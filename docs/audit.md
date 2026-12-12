@@ -31,23 +31,36 @@ The fcc endpoint follows from an integer parity/index argument. A written deriva
 increasing density. These analytic reductions still require mathematical review; the code is not a proof assistant.
 
 `make verify-fold-continuous` replays both arithmetic implementations, the endpoint, and must-fail controls.
-All proof and replay sources are bound by the result certificate. A separate 501-state sample was accepted by both
+`PROOF.md`, both exact-arithmetic implementations and `verify.py` are bound by the result certificate. The second
+written proof `HAND-PROOF.md` and its sympy identity check `hand_proof_check.py` are replayed by `make verify`
+(`make verify-fold-continuous-hand`) but not hashed. A separate 501-state sample was accepted by both
 existing, unchanged numerical fold checkers: zero overlap violations, 12 endpoint contacts per ball, fcc CNA
 72 (4,2,1), and endpoint density pi/sqrt18. The sampled straight-line interpolants are not the exact analytic motion.
 The older sampled paths and hcp result retain their previous evidence labels. Priority and outside human review
 remain open; no physical transition or material stability is claimed.
 
+`HAND-PROOF.md` proves non-overlap a second way, by a symmetry reduction to nine classes of nearby octahedra, and
+proves that the framework has point group `{I, -I, m, -m}` for `0 < s <= 1`. `hand_proof_check.py` checks
+symbolically, modulo `a^2 + 2t^2 = 2`, the formula for `L L^T` and every `w`, `|w|^2` and slack identity of its table,
+and exactly that only `+-I` and `+-m` among the 48 signed permutations commute with `C`. On 201 values of s (floating
+point, a finite check) it compares the reduced conditions with the direct minimum over all 19 motif differences,
+checks that the actual `4 m1 - 2` and `2(m1 + m2)` never exceed the largest candidate listed in the table, and
+requires a positive clearance of all non-bar pairs for s < 1. By inspection only: the block form of `L L^T` and the
+eigenvalue bound, the choice of candidates for all s, and the nonnegativity of the table entries. Both files are
+internal AI work with no human review; the converse step of the point-group argument was added in an internal audit
+and is pending review.
+
 ### results/rigidity-nd: counts and nu_100 for n = 2..8
 
 | Claim | Label | Checked by |
 |---|---|---|
-| Generic-q zero modes n(n-1)/2 and self-stresses n(n-3)/2; cross-polytope rigid; q = 0 and plane counts; C11, C12, zero shear, nu_100 = 1/(n^2-n-1) | PROVEN for all n >= 3 (`PROOF.md`) | the written proof; replay only supports it |
-| The same for n = 2..8 | VERIFIED | `rigidity_nd.py`: SVD ranks of the Bloch rigidity matrix at fixed-seed random q, tolerance 1e-9; elastic tensor by full relaxation (Schur complement), 1e-12 |
+| Generic-q zero modes n(n-1)/2 and self-stresses n(n-3)/2; cross-polytope rigid; q = 0 and plane counts; C11, C12, C44 = 0, nu_100 = 1/(n^2-n-1) | PROVEN for all n >= 3 (`PROOF.md`) | the written proof; replay only supports it |
+| The same for n = 3..8; at n = 2 the elastic constants and the separate counts (2, 0) at generic q and (3, 1) at q = 0 | VERIFIED | `rigidity_nd.py`: SVD ranks of the Bloch rigidity matrix at fixed-seed random q, tolerance 1e-9; elastic tensor by full relaxation (Schur complement), 1e-12 |
 | Steps 1 to 3 of the proof | VERIFIED symbolically for n = 2..8 | `proof_steps.py` (sympy) |
 | Controls | must be rejected | n >= 3 counts at n = 2; wrong Poisson formula; wrong C11/C12; deleting a cross bar; wrong stress-basis dimension |
 
 Known limits: numerical ranks depend on an SVD threshold; the proof has had internal review only; n = 2 is outside the theorem and is reported separately;
-the model is ideal central-force springs, so shear moduli of exactly zero say nothing about real crystals.
+the model is ideal central-force springs, so a shear modulus C44 of exactly zero says nothing about real crystals.
 
 ### results/radius-ratio: hole/ball equals the classical radius ratio
 
@@ -66,7 +79,7 @@ Known limits: floating-point LP at 1e-6; the families satisfying H1 or H2 are no
 | Claim | Label | Checked by |
 |---|---|---|
 | phi_max(gamma) as a two-branch closed form; maximum (pi/6)(30 sqrt2 - 41) at gamma = sqrt2 - 1; Ca held by Ca-Ca, Ca-B not touching; window 0.41023 < gamma < 0.41591 | PROVEN upper bound (`PROOF.md`); exact values VERIFIED symbolically | sympy |
-| Attainment and no other overlap | PROVEN (`ATTAINMENT.md`, exact all-pairs classification) | corroborated by `cab6_packing.py`: all pairs in a 5 x 5 x 5 block, 15 size ratios, agreement with the closed form to 1e-9 |
+| Attainment and no other overlap | PROVEN (`ATTAINMENT.md`, exact all-pairs classification) | corroborated by `cab6_packing.py`: distances from one cell's B sites to all sites in a 5 x 5 x 5 block, 15 size ratios; value at h* equal to the closed form to 1e-9, bounded search over h within 1e-5 |
 | Controls | must be rejected | wrong constant, wrong branch, gamma = 0.40 and 0.42 beating fcc, "Ca touches B", wrong Wyckoff reading of x |
 
 Known limits: the model has one free coordinate and the cubic lattice only.
@@ -83,7 +96,7 @@ Known limits: the symmetric path only (the framework has other flexes, including
 
 ### results/fold-3d-cubic: the cubic-restricted [111] fold
 
-PROVEN (sympy identity): the exact values at 60 degrees (a = 8c/3, six contacts at exactly 2R, density 27 pi sqrt2/256 = 0.4686). VERIFIED (finite check): the first non-bonded contact at 60 degrees on a 3000-point grid;
+PROVEN (sympy identity): the exact identities at 60 degrees (a = 8c/3, density 27 pi sqrt2/256 = 0.4686, and squared distance 4R^2 for each of the six selected contact pairs per ball). VERIFIED (finite check): completeness of the six-contact count (selected by `fold3d.exact_60()` in a finite NumPy block before SymPy checks the selected pairs), the first non-bonded contact at 60 degrees on a 3000-point grid;
 the coordination sequence (ten terms, equal to RCSR `sms`, not an isomorphism); a grid scan of trigonal lattices (density up to 0.6477) that shows the cubic lock is not
 a jam. Grid adjacency is not a continuous path.
 
@@ -117,7 +130,7 @@ Known limits (the important ones):
 | The final states of `autoresearch-fold/best/path.npz` and `results/fold-close-packing/path_fcc.npz` are these closed forms | VERIFIED (1e-7, after a rigid motion) | `exact_end.exactify` |
 | Controls | must be rejected | one dot moved by K/3; axis permutation dropped; wrong lattice row; hcp labelled fcc |
 
-Known limits: the end states only, not the path; the image-shift box for the overlap check is computed in floating point with one spare lattice step; one implementation, internal review only.
+Known limits: the end states only, not the path; the image-shift box for the overlap and contact checks is computed in floating point, with one spare lattice step beyond the bound written out in `PROOF.md`; one implementation, internal review only.
 
 ### results/fold-m1: close packing in the 1 x 1 x 1 cell
 
@@ -134,3 +147,6 @@ Known limits: sampled continuity as for m = 2; the lift to larger m is an argume
 
 The interactive site (`*.html`), the research notes under `research/` (some of which print numbers by scripts not replayed here), the perception question
 about triangle centres (an open experiment, not a result), and the UB12 and perovskite-tolerance computations in `research/chemistry`.
+Not hash-bound: `results/fold-continuous-fcc/HAND-PROOF.md` and `hand_proof_check.py`. `make verify` replays the identity check, but
+neither file is an input of the result certificate, so editing either changes no certificate; binding them needs a change to that
+result's `verify.py`, which is reviewed on its own.
