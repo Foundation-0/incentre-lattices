@@ -1,0 +1,31 @@
+nine: bars=9 volume=3 rank(R)=3 Gamma_nullity=3 self_stresses=6
+  K/(E rho)=1/9 anisotropic dev_pivots=23/312 11/184 1/44 1/24 1/24
+  C/(E rho)
+    7/52 31/312 31/312 -1/52 0 0
+    31/312 43/312 5/52 1/104 0 0
+    31/312 5/52 43/312 1/104 0 0
+    -1/52 1/104 1/104 1/26 0 0
+    0 0 0 0 1/24 0
+    0 0 0 0 0 1/24
+cube: bars=11 volume=9 rank(R)=3 Gamma_nullity=3 self_stresses=8
+  K/(E rho)=1/9 G/(E rho)=1/18 dev_pivots=2/9 1/6 1/18 1/18 1/18
+  C/(E rho)
+    5/27 2/27 2/27 0 0 0
+    2/27 5/27 2/27 0 0 0
+    2/27 2/27 5/27 0 0 0
+    0 0 0 1/18 0 0
+    0 0 0 0 1/18 0
+    0 0 0 0 0 1/18
+fcc: bars=20 volume=40 rank(R)=9 Gamma_nullity=3 self_stresses=11
+  K/(E rho)=1/9 G/(E rho)=1/20 dev_pivots=1/5 3/20 1/20 1/20 1/20
+  C/(E rho)
+    8/45 7/90 7/90 0 0 0
+    7/90 8/45 7/90 0 0 0
+    7/90 7/90 8/45 0 0 0
+    0 0 0 1/20 0 0
+    0 0 0 0 1/20 0
+    0 0 0 0 0 1/20
+control unbalance: rejected (unbalanced dilation)
+control tetra: rejected (nonpositive deviatoric stiffness)
+control loose: rejected (extra Gamma mode)
+control drop: rejected (self-stress overlap rank below six)

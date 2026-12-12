@@ -1,0 +1,12 @@
+Matched 9701e93a83e7f806b07b7370298e249c8ed8343c: Makefile tools/certlib.py results/rigidity-nd/verify.py results/rigidity-nd/rigidity_nd.py results/rigidity-nd/proof_steps.py results/rigidity-nd/PROOF.md
+Matched 95908460d17eac0d81bc9c0b877593303971fe70: verify.py PROOF.md
+python3 results/rigidity-nd/verify.py
+rigidity-nd: OK (n = 2..8; 5 controls rejected)
+Unbraced symbolic: [2, 3, 4, 5, 6, 7] 2*(3 + 2*sqrt(2))/15
+Unbraced F3 alpha=1: K/Kmax=0.777123616633, C44=0 within tolerance
+Unbraced F3 alpha=2.82842712475: K/Kmax=1, C44=0 within tolerance
+nine: all normalized entries within 1e-11, observed max 5.55e-17
+altered arm at same budget: K/Kmax=0.944614278008, rejected by local predicate
+cube: all normalized entries within 1e-11, observed max 5.55e-17
+fcc_stars: all normalized entries within 1e-11, observed max 8.33e-17
+PASS (local use of pinned solver, no upstream acceptance or hardware validation)
