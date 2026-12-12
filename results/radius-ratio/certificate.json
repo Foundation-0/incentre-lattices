@@ -79,12 +79,12 @@
     },
     {
       "all_adjacent_dots_at_distance_2r": true,
-      "classical_radius_ratio": 1.7979327,
+      "classical_radius_ratio": 2.5576473,
       "dim": 3,
       "facets": 24,
       "h1_walls_are_mirrors": true,
-      "h1_walls_checked": 48,
-      "hole_over_ball": 1.7979327,
+      "h1_walls_checked": 36,
+      "hole_over_ball": 2.5576473,
       "hypothesis": "H1",
       "name": "triakis octahedron -> Q truncated cube"
     },
@@ -292,13 +292,15 @@
     "H2": "P has an insphere centred at O and all dihedral angles are equal"
   },
   "inputs": {
-    "results/radius-ratio/radius_ratio.py": "9bf2f980d423500c8ed1c9f6c31f6d27faff4c154d8a0a08a8c9737a9d19f82e",
-    "results/radius-ratio/verify.py": "5a636536648489c856a0a9c36a5903a7d668d814caebdaac2994b05fe09bf169",
+    "results/radius-ratio/radius_ratio.py": "65eff5a233e56ea404b8224b4599fc63d5511864c97d291d34d3474b0798159d",
+    "results/radius-ratio/verify.py": "7bc8ff9c59e395fcceb22feb185c868ed13fa898732e154913c58b024057694e",
     "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "inscribed_ball_test_control": {
     "all_pyramids_have_inscribed_ball": false,
-    "name": "cuboid 2x4x6 (no inscribed ball)"
+    "facets": 6,
+    "name": "cuboid 2x4x6 (no inscribed ball)",
+    "pyramids_with_inscribed_ball": 0
   },
   "must_fail_controls_rejected": [
     "counterexample: trapezohedron (dual of stretched x0.7 antiprism)",

@@ -50,6 +50,12 @@ TRAPEZOHEDRON_MAX_OVER_2R = {"x0.7": 1.017, "x1.3": 1.006}
 DELTAHEDRA = {"J13": (0.851, 0.526), "J84": (0.930, 0.677), "J51": (0.764, 0.996)}
 H2_FORMULA = ("pentagonal icositetrahedron -> snub cube", "trapezohedron (dual of uniform antiprism)")
 COUNTER_PREFIX = ("trapezohedron (dual of stretched", "triangular prism", "cuboctahedron (not")
+EXPECTED_COUNTERS = (
+    "trapezohedron (dual of stretched x0.7 antiprism)",
+    "trapezohedron (dual of stretched x1.3 antiprism)",
+    "triangular prism (square sides)",
+    "cuboctahedron (not facet-transitive)",
+)
 DETECTOR_CONTROL = "cuboid 2x4x6 (no inscribed ball)"   # must-fail input for the inscribed-ball test
 # D4d generators of the stretched trapezohedra (axis z; an antiprism vertex on the x-axis): the S8 rotoreflection
 # (x, y, z) -> (R_{pi/4}(x, y), -z) and the sigma_d mirror y -> -y
@@ -98,7 +104,11 @@ def main():
         if name == DETECTOR_CONTROL:
             # must-fail control for the inscribed-ball test itself; neither a theorem case nor a counterexample
             certlib.must_fail("inscribed-ball test: " + name, i["insphere_in_every_pyramid"], log)
-            detector.append({"name": name, "all_pyramids_have_inscribed_ball": i["insphere_in_every_pyramid"]})
+            certlib.require(i["facets"] == 6 and i["inscribed_ball_pyramids"] == 0,
+                            f"cuboid control: expected 0 of 6 pyramids with an inscribed ball, got {i['inscribed_ball_pyramids']} of {i['facets']}")
+            detector.append({"name": name, "facets": i["facets"],
+                             "pyramids_with_inscribed_ball": i["inscribed_ball_pyramids"],
+                             "all_pyramids_have_inscribed_ball": i["insphere_in_every_pyramid"]})
             continue
         if name.startswith(COUNTER_PREFIX):
             # must-fail controls: the theorem's conclusion must be violated
@@ -156,6 +166,9 @@ def main():
                             f"equal-dihedral formula 1/sin(phi/2)-1 fails on {name}")
             row["equal_dihedral_formula_1_over_sin_half_phi_minus_1"] = certlib.sig(i["equal_dihedral_formula"], 8)
         cases.append(row)
+    counter_names = [row["name"] for row in counter]
+    certlib.require(len(counter_names) == len(EXPECTED_COUNTERS) and set(counter_names) == set(EXPECTED_COUNTERS),
+                    f"expected all four counterexample controls exactly once, got {counter_names}")
     certlib.require(len(detector) == 1, "the inscribed-ball control (cuboid) did not run")
     # inscribability of the equilateral deltahedras (CN7, CN8 dodecahedral, CN9)
     j13, j51, j84 = delta["J13"], delta["J51"], delta["J84"]
