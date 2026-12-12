@@ -1,0 +1,8 @@
+name = "f0_incentre_cwc_bridge"
+defaultTargets = ["IncentreCWCBridge", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "IncentreCWCBridge"
+
+[[lean_lib]]
+name = "VerifyAxioms"

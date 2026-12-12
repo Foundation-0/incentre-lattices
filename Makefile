@@ -6,7 +6,7 @@
 #                        certificates/SHA256SUMS and commitment/ (run this after a deliberate change)
 #   make verify-<result> one result: rigidity, radius-ratio, cab6, fold2d, fold3d, fold-cp, fold-exact, fold-m1, fold-continuous, fold-tests
 #   make verify-certificates-tests
-#                        certificate-index regression tests (tools/test_build_certificates.py)
+#                        certificate-index and checksum-manifest regression tests
 #   make check-hashes    certificate-index tests and hash checks only (no replay)
 #   make lean            optional Lean check (not part of verify)
 #   make clean           remove __pycache__
@@ -86,5 +86,6 @@ verify-fold-tests:  # the locked checker's own unit tests, and its hash lock
 clean:
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +
 
-lean:  # optional: needs a Lean 4 toolchain on PATH (checked with v4.34.1); not part of `make verify`
+lean:  # optional: needs Lean 4 on PATH (CI uses v4.36.0); not part of `make verify`
 	lean formal/Arithmetic.lean
+	lean formal/KappaKernel.lean

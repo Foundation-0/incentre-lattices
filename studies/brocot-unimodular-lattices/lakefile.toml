@@ -1,0 +1,8 @@
+name = "f0_brocot_unimodular_lattices"
+defaultTargets = ["BrocotUnimodularLattices", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "BrocotUnimodularLattices"
+
+[[lean_lib]]
+name = "VerifyAxioms"

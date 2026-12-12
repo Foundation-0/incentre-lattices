@@ -1,0 +1,141 @@
+name: verify-brocot-unimodular-lattices
+
+on:
+  pull_request:
+    paths:
+      - "studies/brocot-unimodular-lattices/**"
+      - ".github/workflows/verify-brocot-unimodular-lattices.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "studies/brocot-unimodular-lattices/**"
+      - ".github/workflows/verify-brocot-unimodular-lattices.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-brocot-unimodular-lattices:
+    name: Pure-Init Lean 4.36.0 & exact-Q Brocot unimodular lattices (3 isolated modes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify version
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+
+      - name: Hygiene, zero-assert, zero-float, and path-leak audit
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 -I -B - <<'PY'
+          import ast
+          from pathlib import Path
+          import re
+
+          slash = chr(47)
+          rx_home = re.compile(slash + "ho" + "me" + slash + r"[A-Za-z0-9._-]+")
+          rx_users = re.compile(slash + "Us" + "ers" + slash + r"[A-Za-z0-9._-]+")
+          rx_secret = re.compile(r"(?:hf_[A-Za-z0-9]{20}|ghp_[A-Za-z0-9]{20}|gho_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")
+          targets = [
+              Path("studies/brocot-unimodular-lattices"),
+              Path(".github/workflows/verify-brocot-unimodular-lattices.yml"),
+          ]
+          for root in targets:
+              paths = [root] if root.is_file() else sorted(root.rglob("*"))
+              for p in paths:
+                  if p.is_symlink():
+                      raise SystemExit(f"Symlink forbidden: {p}")
+                  if p.is_dir():
+                      if p.name in (".lake", "__pycache__"):
+                          raise SystemExit(f"Build dir forbidden: {p}")
+                      continue
+                  raw = p.read_text(encoding="utf-8")
+                  if "\r" in raw:
+                      raise SystemExit(f"CRLF forbidden: {p}")
+                  if rx_home.search(raw) or rx_users.search(raw):
+                      raise SystemExit(f"Host path leak in {p}")
+                  if rx_secret.search(raw):
+                      raise SystemExit(f"Secret pattern in {p}")
+                  if p.suffix == ".py":
+                      tree = ast.parse(raw, filename=str(p))
+                      for node in ast.walk(tree):
+                          if isinstance(node, ast.Assert):
+                              raise SystemExit(f"Bare assert forbidden in {p}:{node.lineno}")
+                          if p.name == "verify_brocot_lattices.py":
+                              if isinstance(node, ast.Constant) and isinstance(node.value, float):
+                                  raise SystemExit(f"Float literal forbidden in {p}:{node.lineno}")
+                              if isinstance(node, ast.Div):
+                                  raise SystemExit(f"True-div (/) forbidden in {p}:{node.lineno}")
+          print("HYGIENE_AUDIT_OK")
+          PY
+
+      - name: Build Pure-Init Lean 4.36.0, audit axioms, and run leanchecker --fresh
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          cp -R studies/brocot-unimodular-lattices/. "$tmp_dir/"
+          cd "$tmp_dir"
+          lake build
+          lake env lean VerifyAxioms.lean > live_axioms.log
+          diff -u axioms.log live_axioms.log
+          grep -qv "does not depend on any axioms" live_axioms.log && exit 1 || true
+          lake env leanchecker --fresh BrocotUnimodularLattices
+          lake env leanchecker --fresh VerifyAxioms
+
+      - name: Run exact-Q Python verifier and unit tests across 3 isolated modes
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd studies/brocot-unimodular-lattices
+          h1="$(python3 -I -B verify_brocot_lattices.py --check | sha256sum)"
+          h2="$(python3 -I -O -B verify_brocot_lattices.py --check | sha256sum)"
+          h3="$(python3 -I -B -W error verify_brocot_lattices.py --check | sha256sum)"
+          [ "$h1" = "$h2" ] && [ "$h2" = "$h3" ]
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags test_brocot_lattices.py
+          done

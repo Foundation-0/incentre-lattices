@@ -26,7 +26,7 @@ are not committed, which `git diff` does not report: a certificate missing from 
 
 | Target | Result | Tools | Time | Slow |
 |---|---|---|---|---|
-| `verify-certificates-tests` | certificate-index regression tests (`tools/test_build_certificates.py`) | standard library | under a second | |
+| `verify-certificates-tests` | certificate-index and checksum-manifest regression tests (`tools/test_build_certificates.py` and `tools/test_sha256check.py`) | standard library | a few seconds | |
 | `verify-rigidity` | `results/rigidity-nd` | numpy, sympy | a few seconds | |
 | `verify-radius-ratio` | `results/radius-ratio` | numpy, scipy | a few seconds | |
 | `verify-cab6` | `results/cab6-packing` | numpy, scipy, sympy | a few seconds | |
@@ -87,8 +87,8 @@ separately timestamped (see `commitment/README.md`).
 
 ## Optional: Lean
 
-`make lean` (not part of `make verify`, not run in CI) checks `formal/Arithmetic.lean` with a Lean 4 toolchain, if you have one. It proves only
-arithmetic bookkeeping. See `docs/formalization.md`.
+`make lean` checks `formal/Arithmetic.lean` and `formal/KappaKernel.lean`. A separate CI workflow runs the target with Lean 4.36.0.
+See `docs/formalization.md` for the scope of those checks.
 
 ## If a replay fails
 
