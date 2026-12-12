@@ -1,10 +1,12 @@
-"""Honest matched-bpw head-to-head benchmark: d=64 Silver-Polytope Incenter RVQ
+"""Rate-normalized proxy benchmark: d=64 Silver-Polytope Incenter RVQ
 vs U_64 (NVFP4_g16), BW_16^int (4-bit lattice), and Id across calibrated
 synthetic 14B/26B/31B linear-projection distribution regimes.
 
-All bit-rates include EVERY payload, micro-scale, index, selector, and global-scale
-bit. Both raw SQNR and exact rate-adjusted SQNR (6.0206 dB/bit) are reported,
-alongside an honest rule-bound PROMOTE / PARTIAL / FALSIFIED verdict.
+All bit-rates include EVERY payload, micro-scale, index, selector, global-scale,
+and column-scaling (`d_star`, FP32 per column when used) bit. Both raw SQNR and
+a rate-normalized SQNR proxy (`net_sqnr_db`, assuming a 6.0206 dB/bit slope) are
+reported, alongside a rule-bound PROMOTE / PARTIAL / FALSIFIED verdict scoped to
+that rate-normalized proxy assumption.
 """
 
 from __future__ import annotations
@@ -348,13 +350,15 @@ def compute_quantizer_bpw(
     stages: int = 3,
     depth: int = 4,
     allow_axis_vertex: bool = False,
+    uses_d_star: bool = False,
 ) -> dict[str, float]:
-    """Compute exact bits-per-weight including ALL payload, scale, index, and global overhead."""
+    """Compute exact bits-per-weight including payload, scales, indices, and d_star column factors."""
     m = require_strict_int(n_rows, "n_rows")
     k = require_strict_int(n_cols, "n_cols")
     d = require_strict_int(block_dim, "block_dim")
     s_cnt = require_strict_int(stages, "stages")
     l_cnt = require_strict_int(depth, "depth")
+    require_bench(type(uses_d_star) is bool, "STRICT_BOOL_REQUIRED", "uses_d_star must be bool")
     require_bench(m >= 16 and k >= 64 and k % 64 == 0, "INVALID_SHAPE", "require m>=16, k>=64, k%64==0")
     total_w = float(m * k)
 
@@ -380,18 +384,21 @@ def compute_quantizer_bpw(
     else:
         raise SilverBenchError("UNKNOWN_QUANTIZER_KIND", f"Unknown kind={kind!r}")
 
-    total_bpw = payload_bpw + micro_scale_bpw + index_bpw + global_scale_bpw
+    # Standalone single-matrix accounting: storing n_cols FP32 column factors d_star adds 32 / n_rows bpw.
+    column_scale_bpw = (32.0 / float(m)) if uses_d_star else 0.0
+    total_bpw = payload_bpw + micro_scale_bpw + index_bpw + global_scale_bpw + column_scale_bpw
     return {
         "payload_bpw": round(payload_bpw, 6),
         "micro_scale_bpw": round(micro_scale_bpw, 6),
         "index_bpw": round(index_bpw, 6),
         "global_scale_bpw": round(global_scale_bpw, 6),
+        "column_scale_bpw": round(column_scale_bpw, 6),
         "total_bpw": round(total_bpw, 6),
     }
 
 
 def rate_adjusted_sqnr_db(raw_sqnr_db: float, bpw: float, ref_bpw: float) -> float:
-    """Adjust raw SQNR to exact `ref_bpw` via 20*log10(2) dB/bit rate-distortion slope."""
+    """Rate-normalized SQNR proxy assuming a 20*log10(2) dB/bit linear rate-distortion slope."""
     raw_f = require_finite_float(raw_sqnr_db, "raw_sqnr_db")
     bpw_f = require_finite_float(bpw, "bpw")
     ref_f = require_finite_float(ref_bpw, "ref_bpw")
@@ -515,49 +522,58 @@ def evaluate_regime(
         }
 
     ref_hi = 4.50
-    bpw_nv = compute_quantizer_bpw("nvfp4_g16", n_rows, n_cols)
-    bpw_bw = compute_quantizer_bpw("bw16_g16", n_rows, n_cols)
-    bpw_s3l4 = compute_quantizer_bpw("silver_rvq", n_rows, n_cols, block_dim=64, stages=3, depth=4)
-    bpw_vtx = compute_quantizer_bpw(
-        "silver_rvq", n_rows, n_cols, block_dim=64, stages=3, depth=4, allow_axis_vertex=True
+    bpw_nv = compute_quantizer_bpw("nvfp4_g16", n_rows, n_cols, uses_d_star=False)
+    bpw_nv_ds = compute_quantizer_bpw("nvfp4_g16", n_rows, n_cols, uses_d_star=True)
+    bpw_bw_ds = compute_quantizer_bpw("bw16_g16", n_rows, n_cols, uses_d_star=True)
+    bpw_s3l4_ds = compute_quantizer_bpw(
+        "silver_rvq", n_rows, n_cols, block_dim=64, stages=3, depth=4, uses_d_star=True
     )
-    bpw_d16 = compute_quantizer_bpw("silver_rvq", n_rows, n_cols, block_dim=16, stages=2, depth=2)
+    bpw_vtx_ds = compute_quantizer_bpw(
+        "silver_rvq", n_rows, n_cols, block_dim=64, stages=3, depth=4, allow_axis_vertex=True, uses_d_star=True
+    )
+    bpw_d16_ds = compute_quantizer_bpw(
+        "silver_rvq", n_rows, n_cols, block_dim=16, stages=2, depth=2, uses_d_star=True
+    )
 
     arms_4p5: dict[str, Any] = {
         "id_nvfp4_g16": _score(quantize_nvfp4_g16(w), bpw_nv, ref_hi),
         "u64_nvfp4_g16": _score(_unrot_64(quantize_nvfp4_g16(_rot_64(w, u64)), u64), bpw_nv, ref_hi),
-        "d_star_id_nvfp4_g16": _score(quantize_nvfp4_g16(ws) / d_star, bpw_nv, ref_hi),
-        "d_star_u64_nvfp4_g16": _score(_unrot_64(quantize_nvfp4_g16(ws_u64), u64) / d_star, bpw_nv, ref_hi),
-        "d_star_id_bw16_g16": _score(quantize_bw16_g16(ws) / d_star, bpw_bw, ref_hi),
-        "d_star_u64_bw16_g16": _score(_unrot_64(quantize_bw16_g16(ws_u64), u64) / d_star, bpw_bw, ref_hi),
+        "d_star_id_nvfp4_g16": _score(quantize_nvfp4_g16(ws) / d_star, bpw_nv_ds, ref_hi),
+        "d_star_u64_nvfp4_g16": _score(_unrot_64(quantize_nvfp4_g16(ws_u64), u64) / d_star, bpw_nv_ds, ref_hi),
+        "d_star_id_bw16_g16": _score(quantize_bw16_g16(ws) / d_star, bpw_bw_ds, ref_hi),
+        "d_star_u64_bw16_g16": _score(_unrot_64(quantize_bw16_g16(ws_u64), u64) / d_star, bpw_bw_ds, ref_hi),
         "d_star_id_silver_incenter_rvq_s3l4": _score(
-            quantize_silver_polytope_rvq(ws, 64, 3, 4, "incenter") / d_star, bpw_s3l4, ref_hi
+            quantize_silver_polytope_rvq(ws, 64, 3, 4, "incenter") / d_star, bpw_s3l4_ds, ref_hi
         ),
         "d_star_u64_silver_incenter_rvq_s3l4": _score(
-            _unrot_64(quantize_silver_polytope_rvq(ws_u64, 64, 3, 4, "incenter"), u64) / d_star, bpw_s3l4, ref_hi
+            _unrot_64(quantize_silver_polytope_rvq(ws_u64, 64, 3, 4, "incenter"), u64) / d_star, bpw_s3l4_ds, ref_hi
         ),
         "d_star_u64_silver_centroid_rvq_s3l4": _score(
-            _unrot_64(quantize_silver_polytope_rvq(ws_u64, 64, 3, 4, "centroid"), u64) / d_star, bpw_s3l4, ref_hi
+            _unrot_64(quantize_silver_polytope_rvq(ws_u64, 64, 3, 4, "centroid"), u64) / d_star, bpw_s3l4_ds, ref_hi
         ),
         "d_star_id_silver_vtxinc_rvq_s3l4": _score(
             quantize_silver_polytope_rvq(ws, 64, 3, 4, "incenter", allow_axis_vertex=True) / d_star,
-            bpw_vtx,
+            bpw_vtx_ds,
             ref_hi,
         ),
         "d_star_u64_silver_incenter_d16x4_s2l2": _score(
             _unrot_64(quantize_silver_polytope_rvq(ws_u64, 16, 2, 2, "incenter"), u64) / d_star,
-            bpw_d16,
+            bpw_d16_ds,
             ref_hi,
         ),
         "ctrl_d_star_u64_wrong_inv": _score(
-            _unrot_64(quantize_nvfp4_g16(ws_u64), u64, wrong_inv=True) / d_star, bpw_nv, ref_hi
+            _unrot_64(quantize_nvfp4_g16(ws_u64), u64, wrong_inv=True) / d_star, bpw_nv_ds, ref_hi
         ),
     }
 
     ref_lo = 1.40625
-    bpw_s1l0 = compute_quantizer_bpw("silver_rvq", n_rows, n_cols, block_dim=64, stages=1, depth=0)
-    bpw_s1l3 = compute_quantizer_bpw("silver_rvq", n_rows, n_cols, block_dim=64, stages=1, depth=3)
-    bpw_tern = compute_quantizer_bpw("ternary_g64", n_rows, n_cols)
+    bpw_s1l0 = compute_quantizer_bpw(
+        "silver_rvq", n_rows, n_cols, block_dim=64, stages=1, depth=0, uses_d_star=True
+    )
+    bpw_s1l3 = compute_quantizer_bpw(
+        "silver_rvq", n_rows, n_cols, block_dim=64, stages=1, depth=3, uses_d_star=True
+    )
+    bpw_tern = compute_quantizer_bpw("ternary_g64", n_rows, n_cols, uses_d_star=True)
 
     arms_low: dict[str, Any] = {
         "d_star_u64_sign1bit_s1l0": _score(
@@ -635,6 +651,10 @@ def run_silver_rvq_benchmark(
     return {
         "schema_version": "silver_polytope.rvq_bench.v1",
         "seed": s_i,
+        "accounting_notes": {
+            "d_star_column_factors": "32 bits per column (32 / n_rows bpw) charged to every D* arm",
+            "net_sqnr_proxy": "rate-normalized SQNR proxy using linear 20*log10(2) dB/bit slope",
+        },
         "verdict": verdict,
         "summary_deltas_db": summary_deltas,
         "regimes": regimes,

@@ -1,9 +1,9 @@
-# Silver-Polytope Pure-`Init` Lean Package, Exact $\mathbb{Q}(\sqrt{2})$ Oracle, and Matched-Bit-Rate RVQ Evaluation
+# Silver-Polytope Pure-`Init` Lean Package, Exact $\mathbb{Q}(\sqrt{2})$ Oracle, and Rate-Normalized RVQ Proxy Evaluation
 
 This study directory contains:
 1. **A self-contained Pure-`Init` Lean `4.36.0` formalization** (`lean/`, `212` theorems / `290` public declarations across `5` modules, zero Mathlib, zero `Classical.choice`, zero `sorryAx`) covering constructive $\mathbb{Q}(\sqrt{2})$ arithmetic, universal two-branch Farkas minimax duality, $\mathrm{CaB}_6$ packing & FCC window identities, Pell–Lucas square-triangular parity, dihedral angle-halving recursion bounds, and all-$n$ cross-polytope Maxwell/elastic sum-of-squares identities.
 2. **A zero-shared-code exact $\mathbb{Q}(\sqrt{2})$ Python oracle & $S_d$-reduced census** (`src/exact_qsqrt2_oracle.py`, `results/oracle_results.json`) cross-checking the algebraic theorems with Python `fractions.Fraction` arithmetic and enumerating stellar incenter vs. centroid subdivision up to $d = 64, L = 3$ (`274,625` cells).
-3. **An honest, matched-bit-rate residual vector quantization (RVQ) falsification benchmark** (`src/silver_rvq_bench.py`, `results/rvq_bench_results.json`) showing that $d = 64$ Silver-Polytope Incenter RVQ is **falsified** for $L_2$ weight quantization relative to $D^* + U_{64} + \mathrm{BW}_{16}^{\mathrm{int}}$ and $D^* + U_{64} + \mathrm{NVFP4}$ across all tested regimes.
+3. **A rate-normalized residual vector quantization (RVQ) proxy benchmark** (`src/silver_rvq_bench.py`, `results/rvq_bench_results.json`) showing that $d = 64$ Silver-Polytope Incenter RVQ is **falsified** for $L_2$ weight quantization relative to $D^* + U_{64} + \mathrm{BW}_{16}^{\mathrm{int}}$ and $D^* + U_{64} + \mathrm{NVFP4}$ in both raw SQNR and the linear `6.0206` dB/bit rate-normalized proxy at ~`4.75–4.81` bpw (and under that rate-normalized proxy at low rate, where raw SQNR rises slightly at `+0.2812` extra bpw).
 
 ---
 
@@ -58,33 +58,33 @@ Independently verifies (sharing zero code with Lean 4):
 
 ---
 
-## 3. Honest Matched-Bit-Rate Quantization Benchmark (`src/silver_rvq_bench.py`, `FALSIFIED`)
+## 3. Rate-Normalized Quantization Proxy Benchmark (`src/silver_rvq_bench.py`, `FALSIFIED` under proxy)
 
-Every arm's bits-per-weight (`bpw`) accounts for all payload bits, FP8 E4M3 micro-scales, sub-simplex indices, selectors, and FP32 global scales, with `net_sqnr_db` adjusted to the target reference rate (`4.50` bpw primary, `1.40625` bpw low-rate) via $20 \log_{10}(2) \approx 6.0206\text{ dB/bit}$.
+Every arm's standalone single-matrix bits-per-weight (`bpw`) counts all payload bits, FP8 E4M3 micro-scales, sub-simplex indices, selectors, FP32 global scales, **and** the `512` FP32 column scaling factors `d_star` (`32 / 128 = 0.25` bpw) for every $D^*$ arm (no LayerNorm/RMSNorm fusion is assumed; non-$D^*$ arms incur `0.0` column-factor bpw). Because the primary methods span `4.2510–4.8125` bpw (and `4.5625` without $D^*$) and the low-rate methods span `1.3755–1.9605` bpw rather than sharing an identical bit budget, `net_sqnr_db` is a **rate-normalized SQNR proxy** adjusted to the reference rate (`4.50` bpw primary, `1.40625` bpw low-rate) via an assumed high-rate linear slope of $20 \log_{10}(2) \approx 6.0206\text{ dB/bit}$. At the primary rates, Silver-Incenter RVQ loses to $D^* + U_{64} + \mathrm{BW}_{16}^{\mathrm{int}}$ and $D^* + U_{64} + \mathrm{NVFP4}$ by `6.5–11.7` dB even in raw SQNR; at the low rates, `d_star_u64_silver_incenter_s1l3` (`1.6567` bpw) beats `d_star_u64_sign1bit_s1l0` (`1.3755` bpw) in raw SQNR (`+0.16` to `+0.37` dB) and loses only on the `6.0206` dB/bit rate-normalized proxy, so the low-rate falsification verdict is scoped specifically to that proxy assumption.
 
-| Quantizer Arm | Total `bpw` | `bulk_gaussian` Raw / Net (dB) | `dual_outlier` Raw / Net (dB) | `l2_gate_proj_heavy_spike` Raw / Net (dB) |
+| Quantizer Arm | Total `bpw` | `bulk_gaussian` Raw / Proxy (dB) | `dual_outlier` Raw / Proxy (dB) | `l2_gate_proj_heavy_spike` Raw / Proxy (dB) |
 |---|---:|---:|---:|---:|
-| `id_nvfp4_g16` | `4.5625` | `20.44 / 20.06` | `18.17 / 17.80` | `29.03 / 28.66` |
-| `u64_nvfp4_g16` | `4.5625` | `20.30 / 19.93` | `17.24 / 16.86` | `28.36 / 27.98` |
-| `d_star_id_nvfp4_g16` | `4.5625` | `20.80 / 20.42` | `24.48 / 24.10` | `33.68 / 33.31` |
-| `d_star_u64_nvfp4_g16` | `4.5625` | `20.96 / 20.58` | `24.50 / 24.12` | `32.02 / 31.65` |
-| `d_star_id_bw16_g16` | `4.5625` | `21.91 / 21.54` | `23.23 / 22.85` | `28.13 / 27.75` |
-| **`d_star_u64_bw16_g16`** | **`4.5625`** | **`22.39 / 22.02`** | **`26.30 / 25.92`** | **`34.99 / 34.61`** |
-| `d_star_id_silver_incenter_rvq_s3l4` | `4.5015` | `11.18 / 11.17` | `4.35 / 4.34` | `1.64 / 1.64` |
-| **`d_star_u64_silver_incenter_rvq_s3l4`** | **`4.5015`** | **`13.25 / 13.24`** | **`16.91 / 16.90`** | **`25.50 / 25.49`** |
-| `d_star_u64_silver_centroid_rvq_s3l4` | `4.5015` | `13.39 / 13.38` | `17.03 / 17.02` | `25.54 / 25.53` |
-| `d_star_id_silver_vtxinc_rvq_s3l4` | `4.5498` | `11.55 / 11.25` | `11.64 / 11.34` | `22.25 / 21.95` |
-| `d_star_u64_silver_incenter_d16x4_s2l2` | `4.0010` | `10.83 / 13.83` | `14.19 / 17.20` | `22.17 / 25.18` |
-| `ctrl_d_star_u64_wrong_inv` (negative control) | `4.5625` | `-0.13 / -0.51` | `2.29 / 1.91` | `5.22 / 4.84` |
-| *Low-rate (`ref=1.40625`)* `d_star_u64_sign1bit_s1l0` | `1.1255` | `4.80 / 6.49` | `7.68 / 9.38` | `16.03 / 17.72` |
-| *Low-rate* `d_star_u64_silver_incenter_s1l3` | `1.4067` | `4.96 / 4.96` | `7.92 / 7.91` | `16.40 / 16.40` |
-| *Low-rate* `d_star_u64_silver_centroid_s1l3` | `1.4067` | `5.16 / 5.15` | `8.22 / 8.22` | `16.85 / 16.84` |
-| *Low-rate* `d_star_u64_ternary_g64` | `1.7105` | `7.68 / 5.85` | `10.95 / 9.12` | `16.99 / 15.16` |
+| `id_nvfp4_g16` (no $D^*$) | `4.5625` | `20.44 / 20.06` | `18.17 / 17.80` | `29.03 / 28.66` |
+| `u64_nvfp4_g16` (no $D^*$) | `4.5625` | `20.30 / 19.93` | `17.24 / 16.86` | `28.36 / 27.98` |
+| `d_star_id_nvfp4_g16` | `4.8125` | `20.80 / 18.92` | `24.48 / 22.60` | `33.68 / 31.80` |
+| `d_star_u64_nvfp4_g16` | `4.8125` | `20.96 / 19.08` | `24.50 / 22.62` | `32.02 / 30.14` |
+| `d_star_id_bw16_g16` | `4.8125` | `21.91 / 20.03` | `23.23 / 21.35` | `28.13 / 26.25` |
+| **`d_star_u64_bw16_g16`** | **`4.8125`** | **`22.39 / 20.51`** | **`26.30 / 24.41`** | **`34.99 / 33.11`** |
+| `d_star_id_silver_incenter_rvq_s3l4` | `4.7515` | `11.18 / 9.66` | `4.35 / 2.84` | `1.64 / 0.13` |
+| **`d_star_u64_silver_incenter_rvq_s3l4`** | **`4.7515`** | **`13.25 / 11.74`** | **`16.91 / 15.39`** | **`25.50 / 23.99`** |
+| `d_star_u64_silver_centroid_rvq_s3l4` | `4.7515` | `13.39 / 11.88` | `17.03 / 15.52` | `25.54 / 24.03` |
+| `d_star_id_silver_vtxinc_rvq_s3l4` | `4.7998` | `11.55 / 9.74` | `11.64 / 9.83` | `22.25 / 20.45` |
+| `d_star_u64_silver_incenter_d16x4_s2l2` | `4.2510` | `10.83 / 12.33` | `14.19 / 15.69` | `22.17 / 23.67` |
+| `ctrl_d_star_u64_wrong_inv` (negative control) | `4.8125` | `-0.13 / -2.02` | `2.29 / 0.41` | `5.22 / 3.33` |
+| *Low-rate (`ref=1.40625`)* `d_star_u64_sign1bit_s1l0` | `1.3755` | `4.80 / 4.99` | `7.68 / 7.87` | `16.03 / 16.22` |
+| *Low-rate* `d_star_u64_silver_incenter_s1l3` | `1.6567` | `4.96 / 3.45` | `7.92 / 6.41` | `16.40 / 14.89` |
+| *Low-rate* `d_star_u64_silver_centroid_s1l3` | `1.6567` | `5.16 / 3.65` | `8.22 / 6.71` | `16.85 / 15.34` |
+| *Low-rate* `d_star_u64_ternary_g64` | `1.9605` | `7.68 / 4.35` | `10.95 / 7.62` | `16.99 / 13.66` |
 
 ### Why $d = 64$ Silver-Incenter RVQ Fails for $L_2$ Weight Compression
 1. **Unsplit-outer-edge diameter ceiling:** After $L = 3..4$ stellar insertions in $d = 64$, $60+$ outer simplex edges remain unsplit, preventing $L_2$ diameter contraction (`max_diam = 1.0` on the unit-edge $(d+1)$-D embedding `I_{d+1}/\sqrt{2}`, corresponding to $\sqrt{2}$ on the orthant cross-polytope simplex `I_d` used in Arm B2).
-2. **Chebyshev maximin $\ne$ mean-square distortion (`2.427x` mean-inradius tradeoff):** Optimizing worst-case cell inradius shrinks mean inradius; `Silver-Centroid-RVQ` outperforms `Silver-Incenter-RVQ` on `3/3` regimes at both `4.50` bpw (`+0.04..+0.14` dB) and `1.41` bpw (`+0.19..+0.44` dB).
-3. **Rate overhead vs. lattice shaping:** Spending `1.0` bpw per residual orthant sign mask plus `L * log2(d)` stellar split indices underperforms flat `6.02` dB/bit scalar scaling and $\mathrm{BW}_{16}^{\mathrm{int}}$ Voronoi shaping by `-8.78` to `-9.12` dB net.
+2. **Chebyshev maximin $\ne$ mean-square distortion (`2.427x` mean-inradius tradeoff):** Optimizing worst-case cell inradius shrinks mean inradius; at identical bit budgets (`4.7515` bpw and `1.6567` bpw), `Silver-Centroid-RVQ` outperforms `Silver-Incenter-RVQ` on `3/3` regimes (`+0.04..+0.14` dB and `+0.19..+0.44` dB).
+3. **Rate overhead vs. lattice shaping:** Spending `1.0` bpw per residual orthant sign mask plus `L * log2(d)` stellar split indices underperforms $\mathrm{BW}_{16}^{\mathrm{int}}$ Voronoi shaping by `-8.78` to `-9.12` dB on the rate-normalized proxy (`-9.14` to `-9.49` dB raw at `4.7515` vs `4.8125` bpw).
 
 ---
 

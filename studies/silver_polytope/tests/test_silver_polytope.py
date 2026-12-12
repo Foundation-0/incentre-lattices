@@ -406,8 +406,13 @@ class TestSilverRvqBenchmarkAndControls(unittest.TestCase):
 
     def test_bpw_accounting_rate_adjust_and_verdict_branches(self) -> None:
         bpw_nv = compute_quantizer_bpw("nvfp4_g16", 128, 512)
+        self.assertAlmostEqual(bpw_nv["column_scale_bpw"], 0.0, places=6)
         self.assertAlmostEqual(bpw_nv["total_bpw"], 4.5625, places=6)
-        self.assertEqual(compute_quantizer_bpw("bw16_g16", 128, 512)["total_bpw"], bpw_nv["total_bpw"])
+        bpw_nv_ds = compute_quantizer_bpw("nvfp4_g16", 128, 512, uses_d_star=True)
+        self.assertAlmostEqual(bpw_nv_ds["column_scale_bpw"], 0.25, places=6)
+        self.assertAlmostEqual(bpw_nv_ds["total_bpw"], 4.8125, places=6)
+        self.assertEqual(compute_quantizer_bpw("bw16_g16", 128, 512, uses_d_star=True)["total_bpw"], bpw_nv_ds["total_bpw"])
+        self._expect_bench_code("STRICT_BOOL_REQUIRED", compute_quantizer_bpw, "nvfp4_g16", 128, 512, 64, 3, 4, False, 1)
 
         bpw_s4l4 = compute_quantizer_bpw("silver_rvq", 16, 64, 64, 4, 4, False)
         self.assertGreater(bpw_s4l4["total_bpw"], 5.9)
