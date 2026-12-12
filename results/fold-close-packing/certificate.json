@@ -3,8 +3,8 @@
   "fcc_regeneration_matches_stored_file_to_1e-9": true,
   "inputs": {
     "autoresearch-fold/best/path.npz": "510d0c79016068198b8f5af8b127067a200498557bcdb01e1da27ac4e78bddd5",
-    "autoresearch-fold/test_verify.py": "ebc7b38d36eb7696351a3ba4bd4b5d2a2b666bdd5929f38f9fa8be29769a844a",
-    "autoresearch-fold/verify.py": "05d2385dcd3ec5a4ec7fec5d23971c9df685c2ccedcea2edf43629ac813835cd",
+    "autoresearch-fold/test_verify.py": "32ed99c327778339b0b4bf2a750293508b0d27cf1700045344e2d47eaa70114d",
+    "autoresearch-fold/verify.py": "e449913320b1902175382376691399bd91115aa48b23a49ae87c169a19de9e42",
     "results/fold-close-packing/chk_independent.py": "03d27c2fe479e9b17df50c7deaa5260ef14f5ccc6c7d674f1b01f27d34d5744d",
     "results/fold-close-packing/make_fcc_path.py": "59f2a6249dc9b76f1a9cad4af0f4bc6fcb0b586403cd656897b7b79233b92138",
     "results/fold-close-packing/path_fcc.npz": "010bdabf40c8c7b23a8809bc3a4d107f3417d4e602b98b0723ef6cc7f2e717b1",
