@@ -100,7 +100,7 @@ The elastic calculation requires finite stiffness of the internal edges as well 
 PROOF.md obtains, with `e_i = eps_ii`,
 
     E_min = 2(n-2)/n sum_i e_i^2 + 2/n^2 (sum_i e_i)^2,
-    C11 = 4(n-1)^2/(n^2 2^n),    C12 = 4/(n^2 2^n),    C44 = 0.
+    C11 = 4(n-1)^2/(n^2 2^n),    C12 = 4/(n^2 2^n),    C44 = 0,    (C11 - C12)/2 = 2(n-2)/(n 2^n).
 
 These values follow from minimizing spring energy. Rigid-body kinematics alone does not supply finite `C11` or `C12`:
 it eliminates the internal distortions that carry some of that energy. With C44 = 0 the tensor is only

@@ -30,12 +30,14 @@ cross-polytope) and n *cross* bars X_i joining neighbouring cells. Each ball tou
   If exactly k of the q_i lie in pi Z there are n(n-1)/2 + k zero modes and n(n-3)/2 + k self-stresses. At q = 0 there are
   n(n+1)/2 zero modes and n(n-1)/2 self-stresses: for every w, tension w_ij on the four bars of the pair (i,j) and
   tension tau_i = sqrt2 (sum over j of w_ij) on X_i.
-* (c) Give every bar unit spring constant and relax all joints under a homogeneous strain eps. The energy per unit volume is
+* (c) Give every bar unit spring constant and relax all joints under a homogeneous strain eps. Two assumptions are used: the bars
+  carry no stress at rest (each rest length is its present length), and the constants are the relaxed ones, taken after the joints
+  settle. Before the joints settle the tensor obeys C12 = C44. The energy per unit volume is
   W(eps) = 2^-n [ (2(n-1)^2/n^2) sum_i eps_ii^2 + (2/n^2) sum_{i != j} eps_ii eps_jj ], independent of the off-diagonal
   strains. So C11 = 4(n-1)^2/(n^2 2^n), C12 = 4/(n^2 2^n), C44 = 0 (every stiffness component involving an
   off-diagonal strain eps_ij, i != j, vanishes), C11/C12 = (n-1)^2, and the Poisson ratio for uniaxial stress along a
   cube axis is **nu_100 = 1/(n^2 - n - 1)**: 1/5, 1/11, 1/19, 1/29, 1/41, 1/55 for n = 3..8. The other cubic shear
-  modulus is not zero: (C11 - C12)/2 = 2((n-1)^2 - 1)/(n^2 2^n) = 2(n-2)/(n 2^n) > 0 for n >= 3.
+  modulus is not zero for n >= 3: (C11 - C12)/2 = 2((n-1)^2 - 1)/(n^2 2^n) = 2(n-2)/(n 2^n) (zero only at n = 2, 1/12 at n = 3).
 
 Scope. Bars are ideal central-force springs, the framework is the infinite periodic one with one-cell periodic strain, and
 "zero mode" means a first-order (infinitesimal) flex. Nothing here is a statement about finite motions or real materials.
