@@ -17,7 +17,10 @@ Arithmetic: exact, in Q(sqrt2) built on flint.fmpq (no floating point anywhere i
 For general t the option --t p/q uses a rational t; then bars are found per class (see --t notes below).
 """
 import sys, itertools, argparse
-from flint import fmpq
+try:
+    from flint import fmpq
+except ImportError:
+    from fractions import Fraction as fmpq
 
 
 class Q2:
@@ -66,7 +69,11 @@ class Q2:
         return s.a == o.a and s.b == o.b
 
     def __hash__(s):
-        return hash((int(s.a.p), int(s.a.q), int(s.b.p), int(s.b.q)))
+        ap = getattr(s.a, "p", s.a.numerator)
+        aq = getattr(s.a, "q", s.a.denominator)
+        bp = getattr(s.b, "p", s.b.numerator)
+        bq = getattr(s.b, "q", s.b.denominator)
+        return hash((int(ap), int(aq), int(bp), int(bq)))
 
     def sign(s):
         """Exact sign of a + b sqrt2."""
@@ -351,6 +358,8 @@ if __name__ == "__main__":
     ap.add_argument("--t", default=None, help="rational t instead of 2 - sqrt2, e.g. 3/10")
     ap.add_argument("--corrupt", action="store_true", help="multiply C12 by 1.01: must FAIL")
     args = ap.parse_args()
+    if args.nmax < 2:
+        ap.error("--nmax must be at least 2")
     if args.t is None:
         t = Q2(2, -1)
         label = "t = 2 - sqrt2"

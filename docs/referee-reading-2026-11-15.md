@@ -6,7 +6,8 @@ Marks: **[F]** fact checked by the programs there, **[I]** inference.
 ## What was checked
 
 * [F] The elastic constants of `results/rigidity-nd` for n = 2 to 9, by separate exact code over Q(sqrt 2): C44 = 0, C11/C12 = (n-1)^2,
-  nu_100 = 1/(n^2-n-1), and (C11 - C12)/2 = 2(n-2)/(n 2^n). Status: VERIFIED for n = 2 to 9.
+  (C11 - C12)/2 = 2(n-2)/(n 2^n), and nu_100 = 1/(n^2-n-1) for n = 3 to 9 (at n = 2, the rank-one normal stiffness C11 = C12 = 1/4 cannot
+  carry a nonzero uniaxial stress, so `nu_100 = 1` is reported only as a formal lateral-strain ratio). Status: VERIFIED for n = 2 to 9.
 * [F] The fold of `results/fold-continuous-fcc`: no overlap for 6,516 pairs of translation and motif difference over the whole interval,
   a separate far-field bound, strict increase of density. Status: VERIFIED.
 * [I] The written proof of the general-n step reads as complete, given two assumptions it did not state. Both are now stated in
@@ -20,11 +21,18 @@ the shear that changes one axis against another. It does not resist the shears t
 
 ## Why C44 = 0 does not contradict C12 = C44
 
-Central forces between points often force C12 = C44 (the Cauchy relation). [F] Before the joints settle, this lattice obeys that rule
-exactly for every n from 2 to 9 (the `affine` values in `out_elastic_n2_9.txt`: A12 = A44). [F] The rule needs every point to be a centre of
-symmetry. No joint here is one, so the joints move when the lattice is strained. Each cross-polytope turns as a rigid body. That removes
-C44 and lowers C12. At n = 3, C12 falls from 3/2 - sqrt 2 = 0.0858 to 1/18. So the zero is a property of the relaxed constants,
-and the rule still holds for the unrelaxed ones.
+[F] Before the joints settle, the exact program checks that the unrelaxed (affine) elastic tensor of this framework obeys the Cauchy
+equality `A12 = A44` for every n from 2 to 9 (`out_elastic_n2_9.txt`). After full internal relaxation, `C44 = 0` while
+`C12 = 4/(n^2 2^n) > 0` (at n = 3, C12 moves from `3/2 - sqrt 2` ≈ 0.0858 to 1/18). Thus the Cauchy equality holds for the unrelaxed
+constants and fails for the relaxed ones.
+
+[I] Separate symmetry argument (not established by the program): in an unstressed central-force harmonic lattice, if every site is a
+centre of inversion symmetry—meaning the springs incident on each site come in antipodal pairs `±b` of equal stiffness—then any
+homogeneous affine strain produces equal and opposite first-order forces on each pair, leaving zero net force at every site; internal
+relaxation therefore vanishes and the relaxed constants equal the affine ones, preserving `C12 = C44`. That inversion-centre
+hypothesis is a sufficient condition for zero internal relaxation, not a proof that site inversion is necessary for the relaxed Cauchy
+relation in arbitrary frameworks. In the present framework, no joint is a centre of inversion, so internal displacements relax the
+energy (`C44 = 0` via transverse internal shifts cancelling off-diagonal shear, and radial breathing shifting the axial moduli).
 
 ## Zero modes and self-stresses
 

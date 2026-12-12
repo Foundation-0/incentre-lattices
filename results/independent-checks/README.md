@@ -13,8 +13,10 @@ Section 7 (same bar framework, no spring constants, a sketched fold with no pack
 
 `elastic_indep.py` builds the lattice 2Z^n with dots at +-c e_i, c = 2 - sqrt 2, finds the bars by a distance search, puts a unit
 spring with no pre-stress on every bar, relaxes the joints exactly, and compares with the closed forms. For every n from 2 to 9
-it gives C44 = 0, C11 = 4(n-1)^2/(n^2 2^n), C12 = 4/(n^2 2^n), C11/C12 = (n-1)^2, nu_100 = 1/(n^2-n-1), and
-(C11 - C12)/2 = 2(n-2)/(n 2^n). The last value is 0 at n = 2, 1/12 at n = 3 and positive for every n >= 3. So "every shear modulus is 0"
+it gives C44 = 0, C11 = 4(n-1)^2/(n^2 2^n), C12 = 4/(n^2 2^n), C11/C12 = (n-1)^2, (C11 - C12)/2 = 2(n-2)/(n 2^n), and
+nu_100 = 1/(n^2-n-1) for n = 3..9. At n = 2, the rank-one normal stiffness (C11 = C12 = 1/4) cannot carry a nonzero uniaxial stress,
+so `nu_100 = 1` is reported only as the formal lateral-strain ratio `C12 / (C11 + (n-2) C12)`, as the `poisson` fallback notes.
+The second shear modulus `(C11 - C12)/2` is 0 at n = 2, 1/12 at n = 3 and positive for every n >= 3. So "every shear modulus is 0"
 holds only at n = 2. The two assumptions are no stress in the bars at rest, and relaxed constants taken after the joints settle.
 Before the joints settle (the printed `affine` values) the tensor has C12 = C44 exactly for every n.
 
