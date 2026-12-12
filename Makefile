@@ -4,7 +4,8 @@
 #   make verify-fast     the quick targets only (about 30 seconds)
 #   make certificates    verify, then regenerate certificates/selected-results.json,
 #                        certificates/SHA256SUMS and commitment/ (run this after a deliberate change)
-#   make verify-<result> one result: rigidity, radius-ratio, cab6, fold2d, fold3d, fold-cp, fold-exact, fold-m1, fold-continuous, fold-tests
+#   make verify-<result> one result: rigidity, radius-ratio, cab6, fold2d, fold3d, fold-cp, fold-exact, fold-m1, fold-continuous,
+#                        fold-continuous-hand, fold-tests
 #   make verify-certificates-tests
 #                        certificate-index and checksum-manifest regression tests
 #   make check-hashes    certificate-index tests and hash checks only (no replay)
@@ -21,13 +22,13 @@ PY ?= python3
 export OPENBLAS_NUM_THREADS = 1
 export OMP_NUM_THREADS = 1
 
-FAST = verify-certificates-tests verify-rigidity verify-radius-ratio verify-cab6 verify-fold2d verify-fold-tests verify-fold-continuous
+FAST = verify-certificates-tests verify-rigidity verify-radius-ratio verify-cab6 verify-fold2d verify-fold-tests verify-fold-continuous verify-fold-continuous-hand
 SLOW = verify-fold3d verify-fold-cp verify-fold-exact verify-fold-m1   # fold3d about 1 minute; fold-cp about 3 minutes (independent checker interpolates 9 interior sub-states per step); fold-exact about 30 seconds; fold-m1 about 10 seconds
 
 .PHONY: verify verify-fast certificates check-hashes clean help lean $(FAST) $(SLOW)
 
 help:
-	@sed -n '2,15p' Makefile
+	@sed -n '2,17p' Makefile
 
 verify: $(FAST) $(SLOW)
 	$(PY) tools/build_certificates.py --check
@@ -78,6 +79,9 @@ verify-fold-m1:  # m = 1 paths to hcp and fcc (both checkers, exact end states, 
 
 verify-fold-continuous:  # exact all-parameter certificate; standard library only
 	$(PY) results/fold-continuous-fcc/verify.py
+
+verify-fold-continuous-hand:  # sympy identity check of the written proof HAND-PROOF.md; replayed, not hashed into the certificate
+	$(PY) results/fold-continuous-fcc/hand_proof_check.py
 
 verify-fold-tests:  # the locked checker's own unit tests, and its hash lock
 	$(PY) tools/sha256check.py autoresearch-fold/verify.sha256 autoresearch-fold --expect verify.py

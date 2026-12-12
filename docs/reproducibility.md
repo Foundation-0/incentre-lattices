@@ -33,6 +33,7 @@ are not committed, which `git diff` does not report: a certificate missing from 
 | `verify-fold2d` | `results/fold-2d` | numpy, sympy | seconds | |
 | `verify-fold-tests` | the locked fold checker's hash lock and 24 unit tests | numpy, scipy | 12 seconds | |
 | `verify-fold-continuous` | `results/fold-continuous-fcc` | standard library | a few seconds | |
+| `verify-fold-continuous-hand` | symbolic identity checks for `results/fold-continuous-fcc/HAND-PROOF.md` | sympy | a few seconds | |
 | `verify-fold3d` | `results/fold-3d-cubic` | numpy, scipy, sympy | about 1 minute | yes |
 | `verify-fold-cp` | `results/fold-close-packing` (both checkers, hcp and fcc paths) | numpy, scipy | about 3 minutes | yes |
 | `verify-fold-exact` | `results/fold-end-exact` (exact end states of the two m = 2 paths) | numpy | about 15 to 30 seconds | yes |
