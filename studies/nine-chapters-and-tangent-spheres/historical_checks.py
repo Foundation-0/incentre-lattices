@@ -8,8 +8,10 @@ ball diameter 2 sqrt(2) - 2 and the dot position t* = 2 - sqrt(2) that
 research/1-mechanics.md starts from.
 
 Part B. The tangent-sphere relation of Descartes, Soddy and Gosset,
-(sum of curvatures)^2 = n * (sum of squared curvatures), for n + 1 equal
-touching balls and the ball in their hole, reduces to
+(sum of signed curvatures)^2 = n * (sum of squared curvatures) (positive 1/r
+for externally tangent balls, negative -1/R for an enclosing ball), for n + 1
+mutually externally tangent unit balls and the ball externally tangent in their
+hole (all curvatures positive), reduces to
 (n + 1)(r + 1)^2 = 2n. For n = 2, 3, 4 it gives the hole/ball ratios printed
 in research/2-chemistry.md for the triangle, the tetrahedron and the 5-cell.
 
@@ -475,8 +477,8 @@ def part_b(chemistry: str, ratio_certificate: dict) -> dict:
             "the first dimension that prints as the cube's value is where the bound says")
 
     return {
-        "relation": "(sum of curvatures)^2 = n * (sum of squared curvatures), n + 2 mutually touching balls in n dimensions",
-        "reduced_form": "(n + 1)(r + 1)^2 = 2n for n + 1 unit balls and the ball of radius r in their hole",
+        "relation": "(sum of signed curvatures)^2 = n * (sum of squared curvatures), n + 2 mutually tangent balls in n dimensions (positive 1/r for external tangency, negative -1/R for an enclosing ball)",
+        "reduced_form": "(n + 1)(r + 1)^2 = 2n for n + 1 mutually externally tangent unit balls and the ball of radius r externally tangent in their hole (all curvatures positive)",
         "dimensions_checked": [2, 12],
         "r_plus_1_squared": {str(n): fstr(d2) for n, (d2, _, _) in rows.items()},
         "printed_in_chemistry_note": printed,

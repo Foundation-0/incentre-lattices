@@ -26,11 +26,11 @@ Three further facts are checked.
 
 ## B. The tangent-sphere relation returns the simplex rows of the radius-ratio table
 
-When n + 2 balls in n dimensions all touch one another, their curvatures (one over the radius) satisfy
+When n + 2 balls in n dimensions are mutually tangent, their signed curvatures (positive 1/r for externally tangent balls, and negative −1/R for an enclosing ball tangent internally to the others) satisfy
 
-> (sum of the curvatures)² = n × (sum of the squared curvatures).
+> (sum of the signed curvatures)² = n × (sum of the squared curvatures).
 
-Take n + 1 balls of radius 1 that all touch, and the small ball of radius r in the hole between them. The relation then reduces to
+For example, in n = 2 an enclosing circle tangent to three mutually tangent unit circles has radius 1 + 2/√3 and enters with negative curvature −1/(1 + 2/√3). Take n + 1 externally tangent balls of radius 1 and the small ball of radius r externally tangent to all of them in the hole between them; every curvature is positive (1 and 1/r), and the relation reduces to
 
 > (n + 1)(r + 1)² = 2n.
 
