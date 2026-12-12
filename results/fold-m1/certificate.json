@@ -1,13 +1,13 @@
 {
   "inputs": {
     "autoresearch-fold/verify.py": "e449913320b1902175382376691399bd91115aa48b23a49ae87c169a19de9e42",
-    "results/fold-close-packing/chk_independent.py": "03d27c2fe479e9b17df50c7deaa5260ef14f5ccc6c7d674f1b01f27d34d5744d",
-    "results/fold-end-exact/exact_end.py": "ef0c0cf61101daa3f2a89ca6024fff87bfb12975e6acdfada8b2488fc493cb3b",
+    "results/fold-close-packing/chk_independent.py": "39518aa0da6a4fbce16000205afe461335a0c68c377623a7f65ef3d94ca2b347",
+    "results/fold-end-exact/exact_end.py": "31fbc7736b9c63006ce0ff1988acfdec739225e26e29b86bba9c2ddcc5739960",
     "results/fold-m1/path_fcc_m1.npz": "79067d0479d905b8cfc9268ca01af9fb544c195ac96930710ff8198dd1033479",
     "results/fold-m1/path_hcp_m1.npz": "5f54326a2bdb8e386ce93589b993c20210946c3e68aa6f535110ee2083b7ab26",
     "results/fold-m1/search_fcc_m1.py": "8af1e289ee7d0d57a9ab9cf3ff4a628e120ea0dfa9aaeafe69c46595d8ce6b94",
     "results/fold-m1/search_hcp_m1.py": "f2476ba65a70e862cf8a2f7b3169f7388fead095e2186a881c1bf4dbb15406a9",
-    "results/fold-m1/verify.py": "52ecfe5d77bd200b7f227604121ee1ac0bd7e09d3452cf5994faf2248cfb80b5",
+    "results/fold-m1/verify.py": "564c4f7159f47c91e46dd10c4a3aa65e11fd4f6f4b8781056f96500fa26416f8",
     "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "model": "m = 1 (6 balls, 15 bars)",
@@ -22,6 +22,7 @@
     "locked checker: bars intact, steps <= 0.01, balls overlap (fold-continuous-fcc curve run past fcc to s = 1.1)",
     "independent checker: bars intact, steps <= 0.01, balls overlap (fold-continuous-fcc curve run past fcc to s = 1.1)",
     "locked checker: Ls longer than Xs by 34 lattice-only states (format)",
+    "independent checker: Ls longer than Xs by 34 lattice-only states (format)",
     "locked checker: first-order jamming test on the next-to-last fcc state"
   ],
   "paths": {
@@ -75,7 +76,7 @@
         "interp_max_bar_dev_over_2R": 1.626e-05,
         "interp_min_nonbonded_over_2R": 1.00011,
         "max_dot_step": 0.00421,
-        "max_lattice_step": 0.003665,
+        "max_lattice_step": 0.006033,
         "min_nonbonded_over_2R_at_least_1_minus_1e-9": true,
         "overlap_violations": 0,
         "start_density": 0.2232661157,
@@ -150,7 +151,7 @@
         "interp_max_bar_dev_over_2R": 1.888e-05,
         "interp_min_nonbonded_over_2R": 0.999996,
         "max_dot_step": 0.00421,
-        "max_lattice_step": 0.004821,
+        "max_lattice_step": 0.006042,
         "min_nonbonded_over_2R_at_least_1_minus_1e-9": true,
         "overlap_violations": 0,
         "start_density": 0.2232661157,

@@ -162,13 +162,17 @@ def main():
     certlib.require(rep["overlap_violations"] > 0 and chk.accepts(dict(rep, overlap_violations=0), interp=False),
                     "independent checker: the overlap control is not rejected by the overlap test alone")
     certlib.must_fail("independent checker: " + cname, chk.accepts(rep, interp=False), log)
-    # Ls longer than Xs: 34 extra lattice-only states, each 0.25% smaller than the last. chk_independent.py does
-    # not yet compare the lengths of Ls and Xs (it accepts this file), so only the locked checker is tested here.
+    # Ls longer than Xs: 34 extra lattice-only states, each 0.25% smaller than the last.
     L2 = np.concatenate([d["Ls"], d["Ls"][-1] * 0.9975 ** np.arange(1, 35)[:, None, None]])
     bad = locked.verify_arrays(1, L2, d["Xs"], want_rigidity=False)
     certlib.require(all(r.startswith("format: bad shapes") for r in bad["reasons"]),
                     f"locked checker: the length-mismatch control is not rejected by the format test alone: {bad['reasons']}")
     certlib.must_fail("locked checker: Ls longer than Xs by 34 lattice-only states (format)", bad["valid"], log)
+    rep = _independent(L2, d["Xs"])
+    certlib.require(rep == {"format_ok": False},
+                    f"independent checker: the length-mismatch control expected format_ok=False, got {rep}")
+    certlib.must_fail("independent checker: Ls longer than Xs by 34 lattice-only states (format)",
+                      chk.accepts(rep, interp=False), log)
     # The jamming test on a state that is not jammed: the fcc path's next-to-last state.
     I, J, S = locked.bar_graph(1)
     jam = locked.end_state_report(1, d["Ls"][-2], d["Xs"][-2], I, J, S)
