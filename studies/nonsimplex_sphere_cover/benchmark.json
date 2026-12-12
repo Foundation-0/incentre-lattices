@@ -1,0 +1,738 @@
+{
+  "layers": [
+    0,
+    14,
+    29
+  ],
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "prompt_ids_sha256": "835abc413b5b66d335d9be730d8aac8aa73d186ec467f5942b5ea61e20dc78c8",
+  "results": [
+    {
+      "attention": {
+        "cache_kl": 0.771313721,
+        "cache_output_mse": 0.124099248,
+        "projection_kl": 0.493391421,
+        "projection_output_mse": 0.160765619
+      },
+      "bpe": 2.75,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.793772635,
+        "maximum": 0.988348042,
+        "mse": 0.925357599,
+        "p999": 0.961375759
+      },
+      "m": 4,
+      "method": "axis",
+      "packet_widths": [
+        12,
+        8,
+        8,
+        8,
+        8
+      ],
+      "radix": 8,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.791264578,
+        "maximum": 0.979416428,
+        "mse": 0.31558699,
+        "p999": 0.955336259
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.788184941,
+        "maximum": 0.995897773,
+        "mse": 0.0154003081,
+        "p999": 0.960447892
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.739832789,
+        "cache_output_mse": 0.122460055,
+        "projection_kl": 0.460713848,
+        "projection_output_mse": 0.160334816
+      },
+      "bpe": 2.75,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.78814923,
+        "maximum": 1.10696373,
+        "mse": 0.947149633,
+        "p999": 1.06062417
+      },
+      "m": 4,
+      "method": "cover",
+      "packet_widths": [
+        12,
+        8,
+        8,
+        8,
+        8
+      ],
+      "radix": 8,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.785523201,
+        "maximum": 1.09501808,
+        "mse": 0.323997504,
+        "p999": 1.05553823
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.782576736,
+        "maximum": 1.11677845,
+        "mse": 0.0157783969,
+        "p999": 1.06166194
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.768407018,
+        "cache_output_mse": 0.124252029,
+        "projection_kl": 0.497864634,
+        "projection_output_mse": 0.159801466
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.793772635,
+        "maximum": 0.988348042,
+        "mse": 0.924061111,
+        "p999": 0.961375759
+      },
+      "m": 4,
+      "method": "axis",
+      "packet_widths": [
+        12,
+        9,
+        9,
+        9,
+        9
+      ],
+      "radix": 8,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.791264578,
+        "maximum": 0.979416428,
+        "mse": 0.315591799,
+        "p999": 0.955336259
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.788184941,
+        "maximum": 0.995897773,
+        "mse": 0.0153892164,
+        "p999": 0.960447892
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.738534815,
+        "cache_output_mse": 0.122936169,
+        "projection_kl": 0.471783057,
+        "projection_output_mse": 0.160511762
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.78814923,
+        "maximum": 1.10696373,
+        "mse": 0.945832466,
+        "p999": 1.06062417
+      },
+      "m": 4,
+      "method": "cover",
+      "packet_widths": [
+        12,
+        9,
+        9,
+        9,
+        9
+      ],
+      "radix": 8,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.785523201,
+        "maximum": 1.09501808,
+        "mse": 0.324018508,
+        "p999": 1.05553823
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.782576736,
+        "maximum": 1.11677845,
+        "mse": 0.0157676367,
+        "p999": 1.06166194
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.262360913,
+        "cache_output_mse": 0.0488361082,
+        "projection_kl": 0.184487289,
+        "projection_output_mse": 0.0860361096
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.923774597,
+        "maximum": 0.760229977,
+        "mse": 0.397020155,
+        "p999": 0.723576445
+      },
+      "m": 4,
+      "method": "axis2",
+      "packet_widths": [
+        24,
+        6,
+        6,
+        6,
+        6
+      ],
+      "radix": 64,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.92252105,
+        "maximum": 0.746150703,
+        "mse": 0.122327845,
+        "p999": 0.711348301
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.922855528,
+        "maximum": 0.768993415,
+        "mse": 0.00592628207,
+        "p999": 0.719779411
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.265071703,
+        "cache_output_mse": 0.0483898468,
+        "projection_kl": 0.173372654,
+        "projection_output_mse": 0.0860752068
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.921995387,
+        "maximum": 0.803610014,
+        "mse": 0.404222751,
+        "p999": 0.766451161
+      },
+      "m": 4,
+      "method": "cover2",
+      "packet_widths": [
+        24,
+        6,
+        6,
+        6,
+        6
+      ],
+      "radix": 64,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.920753326,
+        "maximum": 0.803289142,
+        "mse": 0.124940943,
+        "p999": 0.754579432
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.921102749,
+        "maximum": 0.823073133,
+        "mse": 0.00604352127,
+        "p999": 0.762885808
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.05220374,
+        "cache_output_mse": 0.165899816,
+        "projection_kl": 0.953325953,
+        "projection_output_mse": 0.855281811
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.688844943,
+        "maximum": 1.21088518,
+        "mse": 1.86687612,
+        "p999": 1.19308355
+      },
+      "m": 4,
+      "method": "simplex",
+      "packet_widths": [
+        10,
+        10,
+        10,
+        9,
+        9
+      ],
+      "radix": 5,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.692569204,
+        "maximum": 1.21576296,
+        "mse": 0.453012575,
+        "p999": 1.2054941
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.693173091,
+        "maximum": 1.22111374,
+        "mse": 0.0233168761,
+        "p999": 1.17628717
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.495489932,
+        "cache_output_mse": 0.0795315892,
+        "projection_kl": 0.287218155,
+        "projection_output_mse": 0.113207043
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.888729223,
+        "maximum": 0.752092221,
+        "mse": 0.836407874,
+        "p999": 0.733669411
+      },
+      "m": 4,
+      "method": "D4",
+      "packet_widths": [
+        19,
+        8,
+        7,
+        7,
+        7
+      ],
+      "radix": 24,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.889883695,
+        "maximum": 0.754892229,
+        "mse": 0.161089663,
+        "p999": 0.739442752
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.894043967,
+        "maximum": 0.761010138,
+        "mse": 0.00821873385,
+        "p999": 0.724965675
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.947472008,
+        "cache_output_mse": 0.150009307,
+        "projection_kl": 0.764134871,
+        "projection_output_mse": 0.954867276
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 18432,
+        "cosine": 0.727605601,
+        "maximum": 1.28890794,
+        "mse": 1.85868341,
+        "p999": 1.2466661
+      },
+      "m": 4,
+      "method": "gaussian",
+      "packet_widths": [
+        12,
+        9,
+        9,
+        9,
+        9
+      ],
+      "radix": 8,
+      "values": {
+        "blocks": 18432,
+        "cosine": 0.721140898,
+        "maximum": 1.27711893,
+        "mse": 0.405562477,
+        "p999": 1.24848969
+      },
+      "weights": {
+        "blocks": 1327104,
+        "cosine": 0.721177061,
+        "maximum": 1.29044129,
+        "mse": 0.0215184798,
+        "p999": 1.2461309
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.1027227,
+        "cache_output_mse": 0.153608419,
+        "projection_kl": 0.92669408,
+        "projection_output_mse": 0.194287478
+      },
+      "bpe": 1.5,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.693448068,
+        "maximum": 1.08048351,
+        "mse": 1.42199207,
+        "p999": 1.05716135
+      },
+      "m": 8,
+      "method": "axis",
+      "packet_widths": [
+        16,
+        8,
+        8,
+        8,
+        8
+      ],
+      "radix": 16,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.683651383,
+        "maximum": 1.07080324,
+        "mse": 0.494518293,
+        "p999": 1.05154182
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.665279202,
+        "maximum": 1.11384166,
+        "mse": 0.0246924351,
+        "p999": 1.05581421
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.02896315,
+        "cache_output_mse": 0.147286813,
+        "projection_kl": 1.07112803,
+        "projection_output_mse": 0.210228358
+      },
+      "bpe": 1.5,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.684207196,
+        "maximum": 1.19041413,
+        "mse": 1.45790668,
+        "p999": 1.15746661
+      },
+      "m": 8,
+      "method": "cover",
+      "packet_widths": [
+        16,
+        8,
+        8,
+        8,
+        8
+      ],
+      "radix": 16,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.67377504,
+        "maximum": 1.17586912,
+        "mse": 0.510265438,
+        "p999": 1.1358396
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.654314164,
+        "maximum": 1.20369698,
+        "mse": 0.0254692526,
+        "p999": 1.14640684
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.10131339,
+        "cache_output_mse": 0.15278501,
+        "projection_kl": 0.927228718,
+        "projection_output_mse": 0.193817357
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.693448068,
+        "maximum": 1.08048351,
+        "mse": 1.42063715,
+        "p999": 1.05716135
+      },
+      "m": 8,
+      "method": "axis",
+      "packet_widths": [
+        16,
+        20,
+        20,
+        20,
+        20
+      ],
+      "radix": 16,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.683651383,
+        "maximum": 1.07080324,
+        "mse": 0.494284455,
+        "p999": 1.05154182
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.665279202,
+        "maximum": 1.11384166,
+        "mse": 0.0246824934,
+        "p999": 1.05581421
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.031515,
+        "cache_output_mse": 0.14689801,
+        "projection_kl": 1.06396865,
+        "projection_output_mse": 0.210809955
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.684207196,
+        "maximum": 1.19041413,
+        "mse": 1.45657452,
+        "p999": 1.15746661
+      },
+      "m": 8,
+      "method": "cover",
+      "packet_widths": [
+        16,
+        20,
+        20,
+        20,
+        20
+      ],
+      "radix": 16,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.67377504,
+        "maximum": 1.17586912,
+        "mse": 0.510014474,
+        "p999": 1.1358396
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.654314164,
+        "maximum": 1.20369698,
+        "mse": 0.0254597417,
+        "p999": 1.14640684
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.460586868,
+        "cache_output_mse": 0.0844022623,
+        "projection_kl": 0.434977393,
+        "projection_output_mse": 0.14780092
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.828555764,
+        "maximum": 0.914782668,
+        "mse": 0.818052358,
+        "p999": 0.890621576
+      },
+      "m": 8,
+      "method": "axis2",
+      "packet_widths": [
+        32,
+        16,
+        16,
+        16,
+        16
+      ],
+      "radix": 256,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.824004648,
+        "maximum": 0.898566813,
+        "mse": 0.27386934,
+        "p999": 0.888427235
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.817374244,
+        "maximum": 0.97282707,
+        "mse": 0.0133137506,
+        "p999": 0.885216165
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.454412796,
+        "cache_output_mse": 0.0851981345,
+        "projection_kl": 0.447688249,
+        "projection_output_mse": 0.150757167
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.821204242,
+        "maximum": 1.00439149,
+        "mse": 0.84630479,
+        "p999": 0.961334764
+      },
+      "m": 8,
+      "method": "cover2",
+      "packet_widths": [
+        32,
+        16,
+        16,
+        16,
+        16
+      ],
+      "radix": 256,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.816223185,
+        "maximum": 0.975246212,
+        "mse": 0.286081692,
+        "p999": 0.935783586
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.809014717,
+        "maximum": 1.06083871,
+        "mse": 0.0139024246,
+        "p999": 0.947421391
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.42984733,
+        "cache_output_mse": 0.236416628,
+        "projection_kl": 1.28720291,
+        "projection_output_mse": 0.784210919
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.580153326,
+        "maximum": 1.28243008,
+        "mse": 2.42318073,
+        "p999": 1.26613508
+      },
+      "m": 8,
+      "method": "simplex",
+      "packet_widths": [
+        13,
+        21,
+        21,
+        21,
+        20
+      ],
+      "radix": 9,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.578911949,
+        "maximum": 1.27598336,
+        "mse": 0.622205955,
+        "p999": 1.27265808
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.579483267,
+        "maximum": 1.28552946,
+        "mse": 0.0318072455,
+        "p999": 1.20894744
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 0.583958082,
+        "cache_output_mse": 0.107146415,
+        "projection_kl": 0.284463823,
+        "projection_output_mse": 0.464054398
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.85061044,
+        "maximum": 0.706190165,
+        "mse": 0.931248505,
+        "p999": 0.686812376
+      },
+      "m": 8,
+      "method": "E8",
+      "packet_widths": [
+        32,
+        16,
+        16,
+        16,
+        16
+      ],
+      "radix": 240,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.848001023,
+        "maximum": 0.736956434,
+        "mse": 0.224568765,
+        "p999": 0.735225797
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.85029592,
+        "maximum": 0.730486471,
+        "mse": 0.0113776292,
+        "p999": 0.682880595
+      }
+    },
+    {
+      "attention": {
+        "cache_kl": 1.23252739,
+        "cache_output_mse": 0.217740998,
+        "projection_kl": 1.71185053,
+        "projection_output_mse": 2.11609465
+      },
+      "bpe": 3.0,
+      "keys": {
+        "blocks": 9216,
+        "cosine": 0.627400012,
+        "maximum": 1.28119848,
+        "mse": 2.32195023,
+        "p999": 1.18477539
+      },
+      "m": 8,
+      "method": "gaussian",
+      "packet_widths": [
+        16,
+        20,
+        20,
+        20,
+        20
+      ],
+      "radix": 16,
+      "values": {
+        "blocks": 9216,
+        "cosine": 0.619667019,
+        "maximum": 1.26000744,
+        "mse": 0.570072832,
+        "p999": 1.22272612
+      },
+      "weights": {
+        "blocks": 663552,
+        "cosine": 0.619094119,
+        "maximum": 1.31616987,
+        "mse": 0.0291627668,
+        "p999": 1.21505065
+      }
+    }
+  ],
+  "sha256": {
+    "config.json": "1d556eab73b69c7f11f64c557a2f9c6f440bd4c6b89bb2584a6b498c92603843",
+    "model.safetensors": "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "tau": "1292/5473",
+  "tokens": 128
+}
