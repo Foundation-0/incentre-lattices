@@ -1,7 +1,8 @@
 # The cab contact framework folds to close packing (m = 2 supercell)
 
 Evidence label: **VERIFIED (finite check). The path is certified only by sampled continuity (consecutive states differ by at most 0.01
-in every dot position, as a Euclidean distance, and in the lattice, as the Frobenius norm of the change of L) with a midpoint check
+in every dot position, as a Euclidean distance, and in the lattice: Frobenius norm of the change of L in the locked checker `verify.py`,
+entrywise maximum `abs(dL).max()` in the independent checker `chk_independent.py` on this head until #43 lands) with a midpoint check
 and a linear interpolation at 9 interior sub-states (each step split into 10 equal parts, u = 0.1, ..., 0.9, midpoint included)
 between every pair of states.
 It is not a proof of a continuous overlap-free motion. The fcc extension is NEW WORK, checked by two checkers.**
@@ -48,11 +49,11 @@ adds no independent confirmation of the certificate.
    break one property only: the lattice step, the dot step, the midpoint determinant and the midpoint overlap (these two with the step limits lifted),
    and a simulated failure of the end-state analysis, which must make the path invalid; and a brute-force check of the overlap search's image range on
    a sheared lattice).
-   It builds the bar graph itself, checks bar lengths, overlaps (with a midpoint check), step size at most 0.01, the initial state, and
+   It builds the bar graph itself, checks bar lengths, overlaps (with a midpoint check), step size at most 0.01 (Euclidean dot step and Frobenius-norm lattice step), the initial state, and
    the end-state contacts and first-order rigidity.
 2. **Independent checker** `chk_independent.py`, a re-implementation (numpy only, no import of `verify.py`) of
    `autoresearch-fold/independent/chk.py`, taking the path as an argument. It rebuilds the bar graph with fixed integer lattice shifts, checks all 120
-   bar lengths in all states, the minimum non-bonded distance over all periodic images in all states (the image-shift block is derived from each state's lattice and dots, as in the locked checker's `_image_cloud`, not fixed), step sizes, a
+   bar lengths in all states, the minimum non-bonded distance over all periodic images in all states (the image-shift block is derived from each state's lattice and dots, as in the locked checker's `_image_cloud`, not fixed), step sizes (Euclidean dot step and, on this head until #43 lands, entrywise lattice step `abs(dL).max()`), a
    linear interpolation at 9 interior sub-states of every step (u = 0.1, ..., 0.9, midpoint included), and the density, contacts and common-neighbour analysis of the end state. On the hcp path
    it reproduces the numbers of the original `chk.py` (same maximum bar error 8.1e-14 relative, same minimum interpolated distance 0.999994 * 2R).
    Both this file and the path generator `make_fcc_path.py` are sha256-pinned in `checkers.sha256`; `make verify-fold-cp` checks the pins (and the locked checker's) before it runs, so weakening either file and rerunning `make certificates` fails `make verify` and CI. A deliberate change to either file means re-pinning by hand (`shasum -a 256 chk_independent.py make_fcc_path.py > checkers.sha256`) in the same commit.
