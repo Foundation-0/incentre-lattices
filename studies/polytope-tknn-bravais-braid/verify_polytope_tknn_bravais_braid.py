@@ -4,21 +4,22 @@ Exact Rational & Integer Certificate Verifier for `PolytopeTknnBravaisBraid`.
 
 Verifies across exact `int` and `fractions.Fraction` arithmetic (zero floats,
 zero bare asserts, zero true-division operators):
-  1. Pick-Ehrhart Lattice Polytope & Reeve Tetrahedron Obstruction:
-     2D Pick area law `2 A = 2 I + B - 2` and shared-edge gluing additivity,
+  1. Pick-Ehrhart Count Identities & Reeve Tetrahedron Obstruction:
+     algebraic 2D Pick count functional `2 I + B - 2` on supplied rectangle counts
+     and shared-edge count updates (not a geometric polygon area-to-count proof),
      3D Macdonald-Ehrhart reciprocity even-part identity
      `6 (L(t) - L^circ(t)) = 12 (c_2 t^2 + 1)`, direct integer lattice-point
      enumeration of Reeve tetrahedra `T_r = conv{(0,0,0),(1,0,0),(0,1,0),(1,1,r)}`
      confirming constant `(I, B) = (0, 4)` at `t = 1` with `Vol(T_r) = r/6` and
      Stanley `h*(T_r) = (1, 0, r - 1, 0)`, and strict negativity of the linear
      Ehrhart coefficient `c_1(r) = (12 - r)/6 < 0 <-> r >= 13`.
-  2. TKNN / Hofstadter Diophantine Chern Quantization & Tensor-Inversion Paradox:
+  2. TKNN / Hofstadter Diophantine Relations & Tensor-Inversion Paradox:
      exact 2D Hall matrix inversion `rho * sigma = I_2` proving simultaneous
      `sigma_xx = 0 /\ rho_xx = 0` whenever `sigma_xy != 0`, TKNN Diophantine
      uniqueness `r = s_r q + t_r p` inside `2 |t_r| < q`, particle-hole
-     antisymmetry `t_{q-r} = -t_r`, telescoping zero-sum total Chern conservation
-     `\sum_{k=1}^q C_k = 0`, and even-`q` half-filling `r = q/2` Dirac-point
-     sign-ambiguity obstruction.
+     antisymmetry `t_{q-r} = -t_r`, telescoping zero-sum conservation
+     `\sum_{k=1}^q C_k = 0`, and even-`q` half-filling `r = q/2` arithmetic
+     open-window exclusion and opposite-sign boundary pairing.
   3. Bravais Reciprocal Metric & Unimodular Basis-Change Invariance:
      `3 x 3` Cauchy-Binet determinant multiplicativity, unimodular Gram
      invariance `det(U^T G U) = det(G)` for `det(U) = +-1`, exact rational

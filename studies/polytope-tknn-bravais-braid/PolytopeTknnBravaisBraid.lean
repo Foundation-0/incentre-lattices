@@ -7,17 +7,19 @@
   zero Classical.choice, zero native_decide, zero unused Prop hypotheses.
 
   Braids three discrete lattice-geometry and topological band-quantization laws:
-    1. Pick-Ehrhart Lattice Polytope & Reeve Tetrahedron Obstruction:
-       2D Pick area law 2 A = 2 I + B - 2 and edge-gluing additivity, 3D Macdonald-Ehrhart
-       reciprocity even-part identity 6(L(t) - L^circ(t)) = 12(c_2 t^2 + 1), Reeve tetrahedron
-       volume r/6 & Stanley h* = (1, 0, r - 1, 0) at constant (I, B) = (0, 4), and strict
-       negativity of the linear Ehrhart coefficient c_1 = (12 - r)/6 for all r >= 13.
-    2. TKNN / Hofstadter Diophantine Chern Quantization & Tensor-Inversion Paradox:
+    1. Pick-Ehrhart Count Identities & Reeve Tetrahedron Obstruction:
+       Algebraic 2D Pick functional 2 I + B - 2 checked on supplied rectangle counts and
+       shared-edge count updates (not a geometric polygon area-to-count proof of Pick's
+       theorem), 3D polynomial reciprocity even-part identity 6(L(t) - L^circ(t)) = 12(c_2 t^2 + 1),
+       Reeve tetrahedron polynomial volume r/6 & h* = (1, 0, r - 1, 0) at constant (I, B) = (0, 4),
+       and strict negativity of the linear Ehrhart coefficient c_1 = (12 - r)/6 for all r >= 13.
+    2. TKNN / Hofstadter Diophantine Relations & Tensor-Inversion Paradox:
        2D Hall tensor inverse rho * sigma = I_2 proving simultaneous sigma_xx = 0 /\ rho_xx = 0
        whenever sigma_xy != 0 (contrasted with 1D Ohmic impossibility), TKNN Diophantine
        uniqueness inside |t_r| < q/2, particle-hole antisymmetry t_{q-r} = -t_r, telescoping
-       zero-sum total Chern conservation \sum_{k=1}^q C_k = 0, and even-q half-filling r = q/2
-       Dirac-point sign-ambiguity obstruction.
+       zero-sum conservation \sum_{k=1}^q C_k = 0, and even-q half-filling r = q/2 arithmetic
+       parity obstruction (open-window exclusion and opposite-sign boundary pairing; no
+       Hamiltonian or spectral gap is formalized).
     3. Bravais Reciprocal Metric & Unimodular Basis-Change Invariance:
        3D determinant multiplicativity det(A B) = det(A) det(B), unimodular Gram invariance
        det(U^T G U) = det(G) for det(U) = ±1, reciprocal lattice dual pairing A B^T = I_3,
@@ -1036,17 +1038,19 @@ end RatQ
 
 /-! ## Section 1: Pillar 1 — Pick-Ehrhart Lattice Polytope & Reeve Tetrahedron Obstruction -/
 
-/-- Exact 2D Pick doubled-area formula `2 A = 2 I + B - 2`. -/
+/-- Algebraic 2D Pick count functional `2 I + B - 2` defined from supplied counts `(I, B)`
+    (the lemmas below verify algebraic count-substitution identities, not a geometric
+    area-to-count proof of Pick's theorem for general lattice polygons). -/
 def pickDoubleArea (iCount bCount : Int) : Int :=
   2 * iCount + bCount - 2
 
-/-- Primitive lattice triangle (`I = 0, B = 3`) has `2 A = 1`, and unit square (`I = 0, B = 4`) has `2 A = 2`. -/
+/-- Primitive-triangle counts `(I = 0, B = 3)` evaluate to `1`, and unit-square counts `(I = 0, B = 4)` evaluate to `2`. -/
 theorem pick_primitive_and_unit_square :
     pickDoubleArea 0 3 = 1 ∧ pickDoubleArea 0 4 = 2 :=
   ⟨rfl, rfl⟩
 
-/-- Exact 2D Pick consistency on every `w x h` axis-aligned integer lattice rectangle
-    (`I = (w - 1)(h - 1)`, `B = 2(w + h)`): `2 I + B - 2 = 2 w h`. -/
+/-- Algebraic consistency on supplied `w x h` axis-aligned rectangle counts
+    (`I = (w - 1)(h - 1)`, `B = 2(w + h)`): `pickDoubleArea I B = 2 w h`. -/
 theorem pick_rectangle_grid_identity (w h : Int) :
     pickDoubleArea ((w - 1) * (h - 1)) (2 * (w + h)) = 2 * (w * h) :=
   zring_eq (env2 w h)
@@ -1056,9 +1060,8 @@ theorem pick_rectangle_grid_identity (w h : Int) :
     (.mul (.const 2) (.mul (.var 0) (.var 1)))
     rfl
 
-/-- Exact 2D Pick edge-gluing additivity: gluing two simple lattice polygons along a shared boundary
-    segment containing `eInt` strictly interior lattice points (`I_12 = I_1 + I_2 + eInt`,
-    `B_12 = B_1 + B_2 - 2 eInt - 2`) preserves `2 A_12 = 2 A_1 + 2 A_2`. -/
+/-- Algebraic additivity of `pickDoubleArea` under the shared-edge count-update rule
+    (`I_12 = I_1 + I_2 + eInt`, `B_12 = B_1 + B_2 - 2 eInt - 2`). -/
 theorem pick_shared_edge_additivity (i1 b1 i2 b2 eInt : Int) :
     pickDoubleArea (i1 + i2 + eInt) (b1 + b2 - 2 * eInt - 2) =
     pickDoubleArea i1 b1 + pickDoubleArea i2 b2 :=
@@ -1070,8 +1073,8 @@ theorem pick_shared_edge_additivity (i1 b1 i2 b2 eInt : Int) :
           (.sub (.add (.mul (.const 2) (.var 2)) (.var 3)) (.const 2)))
     rfl
 
-/-- 2D Ehrhart polynomial `2 L_2(t) = 2 A t^2 + B t + 2` and Macdonald reciprocity `2 L_2^circ(t) = 2 L_2(-t)`:
-    evaluating at `t = 1` (`L_2(1) = I + B`, `L_2^circ(1) = I`) recovers Pick's theorem `2 A = 2 I + B - 2`. -/
+/-- Polynomial evaluation identities for `2 L_2(t) = doubleA * t^2 + B t + 2` and `2 L_2(-t)`
+    when `doubleA = pickDoubleArea I B`. -/
 def ehrhart2dScaled2 (doubleA bCount t : Int) : Int :=
   doubleA * (t * t) + bCount * t + 2
 
@@ -1532,9 +1535,10 @@ theorem two_mul_ne_one (s : Int) : 2 * s ≠ 1 := by
             exact ih b (Nat.succ.inj (Nat.succ.inj h0))
   exact hpar p n hc
 
-/-- Even-`q` (`q = 2 m`, `m > 0`) half-filling (`r = m`) Dirac-point sign-ambiguity obstruction:
-    (1) NO TKNN Diophantine solution exists inside the open window `-m < t < m` (`|t| < q/2`), and
-    (2) any boundary solution `(s, +m)` has an equally valid opposite-sign boundary partner `(1 - s, -m)` with `-m != +m`! -/
+/-- Even-`q` (`q = 2 m`, `m > 0`) half-filling (`r = m`) arithmetic parity obstruction in the
+    Diophantine equation `r = s q + t p` (no Hamiltonian or spectral gap is formalized):
+    (1) no integer solution exists inside the open window `-m < t < m` (`|t| < q/2`), and
+    (2) any boundary solution `(s, +m)` pairs with `(1 - s, -m)` with `-m != +m`. -/
 theorem tknn_even_q_half_filling_dirac_obstruction {p m u v : Int}
     (hm : 0 < m) (hbez : u * p + v * (2 * m) = 1) :
     (¬ ∃ (s t : Int), isTknnSolution p (2 * m) m s t ∧ -m < t ∧ t < m) ∧
