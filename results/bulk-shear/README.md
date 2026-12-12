@@ -24,7 +24,7 @@ Take $b_0=0$, $b_1=(0,1,1)$, $b_2=(1,0,1)$, $b_3=(1,1,0)$. The last three vector
 The joint equilibrium condition under dilation is $\sum A n=0$. The replacement preserves it and the full second moment of the bars. Under a general strain the four arms together measure one weighted combination of the original six edge strains. The other five edges still measure their own strains, so a zero-energy motion cannot hide the missing sixth. The energy lost to relaxation is a weighted variance, which yields three consequences.
 
 * Repetition inside nested tetrahedra realizes $3N+3$ bars for any finite $N$ with no extra infinitesimal modes. A uniform feature size or stiffness floor as $N$ grows has not been established.
-* Among one-split cells with this fixed FCC support, hydrostatic decoupling and at most a 2-to-1 **arm spring** ratio, the displayed cell maximizes the relaxed tensor in quadratic-form order. Unrestricted alternatives can be stiffer.
+* Among one-split cells with this fixed FCC support, attaining the affine bulk bound with hydrostatic decoupling and at most a 2-to-1 **arm spring** ratio, the displayed cell maximizes the relaxed tensor in quadratic-form order. Unrestricted alternatives can be stiffer.
 * Arbitrarily reworking a cell's interior cannot fix the original three axial crossings. They limit elastic rank to three. Separately, local equilibrium at degree-four vertices restricts the stress space and forces a quantitative shear penalty.
 
 ## Reproduce offline
