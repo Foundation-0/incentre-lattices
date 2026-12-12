@@ -36,15 +36,15 @@ $$t(s) = \frac{2s}{1 + s^2}, \qquad a(s) = \sqrt{2}\,\frac{1 - s^2}{1 + s^2}, \q
 
 For **every integer $n \ge 3$**, the curve $L_n(s)$ ($s \in [0, 1]$) satisfies:
 1. **Exact bar preservation:** All $2n(n-1)$ intra-bars and all $n$ bridges maintain exact length $\sqrt{2}$ for every $s \in [0, 1]$.
-2. **Exact $D_n$ checkerboard endpoint:** At $s = 1$, $P_n + \mathbb{Z}^n L_n(1) = D_n + e_0$ (the odd-parity translate of $D_n = \{z \in \mathbb{Z}^n : \sum z_j \text{ even}\}$), with covolume $\det L_n(1) = 4n$ and exact kissing number $2n(n-1)$ at every ball. In particular, $n = 3$ reaches optimal $3\mathrm{D}$ fcc ($D_3$, $\pi/\sqrt{18}$, kissing $12$), $n = 4$ reaches optimal $4\mathrm{D}$ packing ($D_4$, $\pi^2/16$, kissing $24$), and $n = 5$ reaches optimal $5\mathrm{D}$ lattice packing ($D_5$, $\pi^2/(15\sqrt{2})$, kissing $40$).
+2. **Exact $D_n$ checkerboard endpoint:** At $s = 1$, $P_n + \mathbb{Z}^n L_n(1) = D_n + e_0$ (the odd-parity translate of $D_n = \{z \in \mathbb{Z}^n : \sum z_j \text{ even}\}$), with covolume $\det L_n(1) = 4n$ and exact kissing number $2n(n-1)$ at every ball. In particular, $n = 3$ reaches the optimal $3\mathrm{D}$ fcc packing ($D_3$, $\pi/\sqrt{18}$, kissing $12$), $n = 4$ reaches the optimal $4\mathrm{D}$ lattice packing ($D_4$, $\pi^2/16$, optimal $4\mathrm{D}$ kissing number $24$), and $n = 5$ reaches the optimal $5\mathrm{D}$ lattice packing ($D_5$, $\pi^2/(15\sqrt{2})$, kissing $40$).
 3. **Closed-form Chebyshev determinant and strict monotonicity of density:** For all $t \in (0, 1)$ and $n \ge 3$,
    $$D_n(d, t) := \det(d I_n + t C_n) = d\, p_{n-1}(d, t) + 2 t^2 p_{n-2}(d, t) + 2 t^n,$$
    where $p_k(d, t) = \det(d I_k - t A(P_k)) = t^k U_k(\frac{d}{2t})$ is the path-Laplacian Chebyshev polynomial, and
    $$\frac{d}{dt} D_n(d(t), t) \le (1 - 3\sqrt{2})\, t\, p_{n-2}(d(t), t) < 0,$$
    so packing density strictly increases throughout $s \in [0, 1]$.
-4. **Universal computer-free all-pairs non-overlap:** For **every** $n \ge 3$, **every** $(m, v) \in (\mathbb{Z}^n \times (P_n - P_n)) \setminus \{(0, 0)\}$, and **every** $s \in [0, 1]$, all five degree-4 Bernstein coefficients $b_0, b_1, b_2, b_3, b_4$ of
+4. **Universal computer-free all-pairs non-overlap:** For **every** $n \ge 3$, **every** $(m, v) \in (\mathbb{Z}^n \times (P_n - P_n)) \setminus \{(0, 0)\}$, and **every** $s \in [0, 1]$, all five normalized degree-4 Bernstein coefficients $b_0, b_1, b_2, b_3, b_4$ of
    $$f_{m,v}(s) = (1 + s^2)^2 \bigl(|m L_n(s) + v|^2 - 2\bigr)$$
-   are **nonnegative in $\mathbb{Z}[\sqrt{2}]$**, proving $|m L_n(s) + v|^2 \ge 2$ identically across the entire parameter interval and all infinite lattice images without finite computer enumeration.
+   are **nonnegative in $\mathbb{Q}(\sqrt{2})$** (specifically $b_0, b_1, b_3, b_4 \in \mathbb{Z}[\sqrt{2}]$ and $3 b_2 \in \mathbb{Z}[\sqrt{2}]$, so every scaled Bernstein coefficient $\binom{4}{k} b_k$ and $12 b_k$ lies in $\mathbb{Z}[\sqrt{2}]$; the normalized coefficient $b_2$ need not be integral—for example, at $m = 0, v = 2 e_0$, $f_{0,2e_0}(s) = 2(1 + s^2)^2$ has $b_2 = 8/3 \in \mathbb{Q}(\sqrt{2})$ while $\binom{4}{2} b_2 = 16 \in \mathbb{Z}[\sqrt{2}]$), proving $|m L_n(s) + v|^2 \ge 2$ identically across the entire parameter interval and all infinite lattice images without finite computer enumeration.
 
 ---
 
@@ -138,14 +138,14 @@ With $1 + s^2 = 1(1 - s)^2 + 2(1) s(1 - s) + 2 s^2$, the five degree-4 Bernstein
 4. **$b_1 = P_0 \cdot P_1 - 2 = (E(m, v) + 2 M - 2) + \sqrt{2}(D + 2 M + v \cdot m) \ge 0$:**
    - The $\sqrt{2}$ coefficient satisfies $D \ge 0$ and $2 M + v \cdot m \ge 2|m|^2 - 2\|m\|_\infty \ge 0$ (since $x^2 \ge |x|$ on $\mathbb{Z}$).
    - For the rational part: if $m = 0$, $E(0, v) - 2 = |v|^2 - 2 \ge 0$; if $M = 1$, Lemma 4b gives $E \ge 0 \implies E + 2M - 2 = E \ge 0$; if $M \ge 2$, Lemma 4b gives $E \ge -2 \implies E + 2M - 2 \ge -2 + 4 - 2 = 0$.
-5. **$b_2 = \frac{2}{3}(w_0 \cdot w_1 + |P_1|^2 - 4) = \frac{2}{3}\bigl((E(m, v) + 2 M - 2) + (W_1 - 2) + 3\sqrt{2} D\bigr) \ge 0$:**
+5. **$b_2 = \frac{2}{3}(w_0 \cdot w_1 + |P_1|^2 - 4) = \frac{2}{3}\bigl((E(m, v) + 2 M - 2) + (W_1 - 2) + 3\sqrt{2} D\bigr) \in \mathbb{Q}(\sqrt{2})$, with $b_2 \ge 0$ and $\binom{4}{2} b_2 = 6 b_2 \in \mathbb{Z}[\sqrt{2}]$:**
    Every grouped term is already proved $\ge 0$ in (1)–(4)!
 
 Since every Bernstein basis polynomial $\binom{4}{k} s^k (1 - s)^{4-k} \ge 0$ on $[0, 1]$, we conclude $f_{m,v}(s) \ge 0$, hence $|m L_n(s) + v|^2 \ge 2$ for **all** $n \ge 3$, **all** $(m, v) \ne (0, 0)$, and **all** $s \in [0, 1]$. **Q.E.D.** $\blacksquare$
 
 ---
 
-## 3. Special $4\mathrm{D}$ Companion Result: Clifford-Nilpotent Optimal $D_4$ Fold & Exhaustive Type-I Census
+## 3. Special $4\mathrm{D}$ Companion Result: Clifford-Nilpotent $D_4$ Fold (Optimal $4\mathrm{D}$ Lattice Packing) & Exhaustive Type-I Census
 
 In $n = 4$, the equation $2^n = 4n$ has its **unique** positive integer solution $n = 4$, permitting a **nilpotent** fold generator ($C^2 = 0$):
 $$C_4^{\mathrm{nilp}} = \begin{pmatrix} 0 & -1 & -1 & 0 \\ -1 & 0 & 0 & -1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{pmatrix} = \begin{pmatrix} -J_0 & -I_2 \\ I_2 & J_0 \end{pmatrix}, \qquad J_0 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.$$
@@ -153,13 +153,13 @@ Its symmetric part $S_4 = \operatorname{diag}(-J_0, J_0)$ satisfies $S_4^2 = I_4
 - $(C_4^{\mathrm{nilp}})^2 = S_4^2 + A_4^2 + \{S_4, A_4\} = 0$ identically;
 - $\det(d I_4 + t C_4^{\mathrm{nilp}}) = d^4$ identically (strict monotonicity trivial);
 - $\frac{1}{2}(L_4^{\mathrm{nilp}}(s) + L_4^{\mathrm{nilp}}(s)^T) = d I_4 + t S_4 \succeq (d - t) I_4 \succeq I_4$ (uniform $n=3$-strength infinite-image bound $|m|^2 \le 11$, with $I_4 + S_4$ equal to $2$ times an orthogonal projection!);
-- Exact zero-float $\mathbb{Z}[\sqrt{2}]$ Bernstein replay verifies all $21,944$ pairs ($109,720$ exact Bernstein coefficients): **0 negative**, $236$ zero, $32$ identically zero (exactly the $24$ intra-bars $+ 8$ directed cross-bars), and exact kissing number $24$ at all $8$ balls (Musin optimal $4\mathrm{D}$ $D_4$ sphere packing $\pi^2/16$).
+- Exact zero-float scaled Bernstein ($12 b_k \in \mathbb{Z}[\sqrt{2}]$) replay verifies all $21,944$ pairs ($109,720$ exact scaled Bernstein coefficients): **0 negative**, $236$ zero, $32$ identically zero (exactly the $24$ intra-bars $+ 8$ directed cross-bars), and exact kissing number $24$ at all $8$ balls (the optimal $4\mathrm{D}$ lattice packing $D_4$ of density $\pi^2/16$ and Musin's optimal $4\mathrm{D}$ kissing number $24$; global sphere-packing optimality in $4\mathrm{D}$ among arbitrary non-lattice packings remains open).
 - Exhaustive Type-I ($C_{ii} = 0$, $|C_i|^2 = 2$) census in $4\mathrm{D}$ ($12^4 = 20,736$ matrices): exactly $864$ valid $D_4$ endpoints, **all $864$ overlap-free**, $96$ with $I_4 + S \succeq 0$, and $48$ nilpotent ($C^2 = 0$, one $B_4$ symmetry orbit).
 
 ---
 
 ## 4. Scope, Prior Art & Falsification Criteria
 
-- **Prior art:** The $n = 3$ case $C_3$ is `Foundation-0/incentre-lattices/results/fold-continuous-fcc` (GPT-6 / Aska Digital, 2026), which relied on a finite computer check of 3,248 quartics and $n = 3$-specific determinant derivative. The bridged cross-polytope framework topology for general $n$ is in Borcea & Streinu (2021, §7) and `incentre-lattices/results/rigidity-nd`. Generalizing the explicit continuous fold to all $n \ge 3$ ($D_n$, including optimal $4\mathrm{D}$ $D_4$ and $5\mathrm{D}$ $D_5$), the nilpotent $4\mathrm{D}$ matrix $C_4^{\mathrm{nilp}}$, and the computer-free analytical proof of all-pairs Bernstein nonnegativity via the discrete path Sobolev inequality $Q_n(m) \ge 2\|m\|_\infty$ are **new results** not present in `incentre-lattices`.
+- **Prior art:** The $n = 3$ case $C_3$ is `Foundation-0/incentre-lattices/results/fold-continuous-fcc` (GPT-6 / Aska Digital, 2026), which relied on a finite computer check of 3,248 quartics and $n = 3$-specific determinant derivative. The bridged cross-polytope framework topology for general $n$ is in Borcea & Streinu (2021, §7) and `incentre-lattices/results/rigidity-nd`. Generalizing the explicit continuous fold to all $n \ge 3$ ($D_n$, including the optimal $4\mathrm{D}$ lattice packing $D_4$ and optimal $5\mathrm{D}$ lattice packing $D_5$), the nilpotent $4\mathrm{D}$ matrix $C_4^{\mathrm{nilp}}$, and the computer-free analytical proof of all-pairs Bernstein nonnegativity via the discrete path Sobolev inequality $Q_n(m) \ge 2\|m\|_\infty$ are **new results** not present in `incentre-lattices`.
 - **What is NOT claimed:** No physical phase-transition claim in real materials; no optimality claim for $D_n$ in $n \ge 6$ (where $E_6, E_7, E_8, \Lambda_{24}$ are denser than $D_n$).
 - **Falsification criteria (for `@verifier`):** Any single $(n \ge 3, m \in \mathbb{Z}^n, v \in P_n - P_n)$ with $(m, v) \ne (0, 0)$ violating $Q_n(m) \ge 2\|m\|_\infty$, $E(m, \pm 2 e_i) \ge 0$, $b_k < 0$, $|m L_n(s) + v|^2 < 2$, $\det L_n(1) \ne 4n$, or $D_n'(t) \ge 0$ would refute the theorem.

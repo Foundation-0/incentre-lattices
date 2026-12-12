@@ -21,13 +21,14 @@ Theorem proved analytically in ./ALL_N_DN_FOLD_PROOF.md:
     2. Exact endpoint D_n sphere packing: L_n(1) = 2 I_n + C_n subset D_n, det(L_n(1)) = 4n,
        the dual characters chi_1(p) = p . (-1, 1, ..., 1) mod 4 and chi_2(p) = p . (0, 1, ..., n-1) mod n
        vanish on Z^n L_n(1) and separate all 2n motif points -> P_n + Z^n L_n(1) = D_n + e_0 exactly,
-       giving kissing number 2n(n-1) at every ball and packing density of D_n (optimal in 3D, 4D, and 5D lattice!).
+       giving kissing number 2n(n-1) at every ball and packing density of D_n (optimal 3D packing; optimal 4D and 5D lattice packings!).
     3. Exact Chebyshev determinant & strict density monotonicity:
          D_n(d, t) = det(d I_n + t C_n) = d p_{n-1}(d, t) + 2 t^2 p_{n-2}(d, t) + 2 t^n,
        with D_n'(t) <= (1 - 3*sqrt(2)) t p_{n-2}(d, t) < 0 for all t in (0, 1) and all n >= 3.
     4. Exact all-dimension non-overlap (ZERO computer enumeration required for the theorem!):
-       For EVERY n >= 3, EVERY (m, v) in (Z^n x (P_n - P_n)) \ {(0, 0)}, all FIVE degree-4 Bernstein
-       coefficients b_0, b_1, b_2, b_3, b_4 of (1 + s^2)^2 (|m L_n(s) + v|^2 - 2) are >= 0 in Z[sqrt(2)]!
+       For EVERY n >= 3, EVERY (m, v) in (Z^n x (P_n - P_n)) \ {(0, 0)}, all FIVE normalized degree-4
+       Bernstein coefficients b_0..b_4 of (1 + s^2)^2 (|m L_n(s) + v|^2 - 2) are >= 0 in Q(sqrt(2))
+       (with scaled coefficients C(4,k)*b_k and 12*b_k in Z[sqrt(2)])!
     5. Exact rational congruence (Sylvester LDL^T over Q) certifying positive-definiteness of
        (L_n(1) + L_n(1)^T)/2 = 2 I_n + S_n > 0 for all n >= 3.
     6. Special Clifford-nilpotent 4D fold C_4^nilp with (C_4^nilp)^2 = 0, det(L_4^nilp(s)) = (2 + a(s))^4,

@@ -10,9 +10,9 @@ For the $2n$-ball unit cross-polytope motif $P_n = \{\pm e_0, \dots, \pm e_{n-1}
 
 | Dim $n$ | Target Lattice $\Gamma$ | Kissing $\|\Phi(\Gamma)\|$ | Density vs. $D_n$ | Periodic Tiling $P_n + \Lambda = \Gamma + v_0$? | Bar-Preserving Endpoint $L_n(1)=2I_n+C_n$ ($\det>0$)? | Continuous Bar-Preserving Motion Status |
 |---|---|---|---|---|---|---|
-| $\forall n \ge 3$ | $D_n$ (opt. $n=3,4,5$) | $2n(n-1)$ | $1\times$ | **YES** (`AUDIT-009`) | **YES** ($\det=4n$) | **Global fold $F_n \to D_n$ proved** (`AUDIT-009`) |
-| $6$ | $E_6$ (opt. 6D) | $72$ | $2/\sqrt{3}\times$ | **NO** ($4/3 \notin \mathbb{Z}^2$) | **NO** | **Obstructed** (even without bars) |
-| $7$ | $E_7$ (opt. 7D) | $126$ | $\sqrt{2}\times$ | **NO** ($2 \notin \mathbb{Z}^2$) | **NO** | **Obstructed** (even without bars) |
+| $\forall n \ge 3$ | $D_n$ (opt. 3D; opt. lattice $n=4,5$) | $2n(n-1)$ | $1\times$ | **YES** (`AUDIT-009`) | **YES** ($\det=4n$) | **Global fold $F_n \to D_n$ proved** (`AUDIT-009`) |
+| $6$ | $E_6$ (opt. 6D lattice) | $72$ | $2/\sqrt{3}\times$ | **NO** ($4/3 \notin \mathbb{Z}^2$) | **NO** | **Obstructed** (even without bars) |
+| $7$ | $E_7$ (opt. 7D lattice) | $126$ | $\sqrt{2}\times$ | **NO** ($2 \notin \mathbb{Z}^2$) | **NO** | **Obstructed** (even without bars) |
 | $8$ | **$E_8$ (opt. 8D)** | **$240$** | **$2\times$** | **YES** (`AUDIT-017`) | **YES** ($H_8 = H_2^{\otimes 3}$, $\det=16$) | **Global fold $F_8 \to E_8$ proved** (`AUDIT-017`) |
 | even $n\ne 8$ | $D_n^+$ | — | $2\times$ ($n\ge 8$) | Overlap ($n=4,6$) / YES ($n\ge 10$) | **NO** ($n/4 \ne 2$) | **Obstructed** (bar generators trapped in $D_n$) |
 | $16$ | $E_8 \oplus E_8$ | $480$ | $2\times$ | **NO** (root graph disconnected!) | **NO** | **Obstructed** (even without bars, $\forall R \in O(16)$) |
