@@ -565,8 +565,73 @@ static int test_packets(void)
     return 0;
 }
 
+static int test_cells(void)
+{
+    const double tau = 1292.0 / 5473.0;
+    unsigned count = 0;
+    for (unsigned mask = 0; mask < 16; mask++) {
+        int s[4], parity = 1;
+        for (unsigned t = 0; t < 4; t++) {
+            s[t] = (mask >> t) & 1 ? -1 : 1;
+            parity *= s[t];
+        }
+        int e[4] = {parity, parity, -parity, -parity};
+        double w[4];
+        for (unsigned t = 0; t < 4; t++)
+            w[t] = 1.0 + tau * e[t];
+        for (unsigned k = 0; k < 4; k++) {
+            double b[4] = {1.0, 1.0, 1.0, 1.0};
+            double p[4] = {1.0, 1.0, 1.0, 1.0};
+            b[k] = e[k] > 0 ? 0.72 : 0.32;
+            b[k ^ 1u] = e[k] > 0 ? 1.48 : 0.68 + tau;
+            p[k] = 0.06 * e[k];
+            p[k ^ 1u] = 1.25;
+            for (unsigned i = 0; i < 4; i++) {
+                if (i == k)
+                    continue;
+                for (unsigned j = i + 1; j < 4; j++) {
+                    if (j == k)
+                        continue;
+                    unsigned pair[2] = {i, j};
+                    for (unsigned idx = 0; idx < 2; idx++) {
+                        unsigned winner = pair[idx];
+                        double r[4] = {0.0, 0.0, 0.0, 0.0};
+                        r[i] = 1.0;
+                        r[j] = 1.0;
+                        r[winner] += 0.5;
+                        for (int half = 0; half < 2; half++) {
+                            float v4[4], v8l[8], v8r[8];
+                            for (unsigned t = 0; t < 4; t++) {
+                                double inside = half == 0 ? w[t] + 2.0 * b[t] + r[t]
+                                                          : b[t] + 10.0 * p[t] + r[t];
+                                v4[t] = (float)(inside * s[t]);
+                                v8l[t] = v4[t];
+                                v8l[t + 4] = 0.5f * v4[t];
+                                v8r[t] = 0.5f * v4[t];
+                                v8r[t + 4] = v4[t];
+                            }
+                            uint8_t want = (uint8_t)(2 * winner + (s[winner] < 0));
+                            uint8_t got = 255;
+                            CHECK(antipodal_encode(v4, 1, 4, 1, 0, &got));
+                            CHECK(got == want);
+                            CHECK(antipodal_encode(v8l, 1, 8, 1, 0, &got));
+                            CHECK(got == want);
+                            CHECK(antipodal_encode(v8r, 1, 8, 1, 0, &got));
+                            CHECK(got == (uint8_t)(want + 8));
+                            count++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    CHECK(count == 768);
+    return 0;
+}
+
 int main(void)
 {
+    CHECK(test_cells() == 0);
     uint32_t state = 1;
     for (unsigned m = 4; m <= 8; m += 4)
         for (int refine = 0; refine <= 1; refine++)

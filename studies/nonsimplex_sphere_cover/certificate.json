@@ -15,6 +15,17 @@
     "pairs": 32768,
     "tight": 64
   },
+  "codec": {
+    "C": "28284465/63245986",
+    "L": "34961521/63245986",
+    "a_squared": "34961521/126491972",
+    "block_facets": 1536,
+    "cells": 8,
+    "cone_pairs": 73728,
+    "distinct_framed_pairs": 2304,
+    "generator_pairs": 1179648,
+    "tight": 2304
+  },
   "edge_obstruction": {
     "C": "374/615",
     "height": "11/51",

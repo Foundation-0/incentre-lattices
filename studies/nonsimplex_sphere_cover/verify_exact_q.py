@@ -1,4 +1,5 @@
 """Exhaustive sphere-cover checks. Exact arithmetic, stdlib only."""
+import ctypes as ct
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from functools import cache, lru_cache
@@ -607,6 +608,8 @@ def main():
     block = certify(p, q)
     require(Q(block["L"]) == Q(11257501249, 20365011074) > Q(11, 20) > Q(anchor["L"]),
             "bound regression")
+    codec = certify(1292, 5473)
+    require(Q(codec["C"]) == Q(28284465, 63245986), "codec cosine bound")
     endpoint = certify(Quadratic(-2, 1), 1)
     lift = certify(p, q, True)
     walls = [obstructions(m, t) for m in (6, 8) for t in (Q(1, 8), Q(1, 4))]
@@ -615,7 +618,7 @@ def main():
     single, double = certify6(ONE, ONE_AXES), certify6(TWO, TWO_AXES)
     require(Q(double["L"]) == Q(1797945, 3219178) > Q(single["L"]) == Q(483, 866),
             "split bounds")
-    print(json.dumps(dict(baseline=anchor, rational=block, algebraic=endpoint,
+    print(json.dumps(dict(baseline=anchor, codec=codec, rational=block, algebraic=endpoint,
                           harmonic=harmonic(), six_single=single, six=double,
                           edge_obstruction=edge_obstruction(),
                           product=lift, single_tier=walls, odd_proxy=proxy,
@@ -638,10 +641,88 @@ def check_search(path):
         print("C search verified", record["t"], "with", len(axes6), "axes")
 
 
+def check_codec(path):
+    """Weight-free check of the C11 codec on all 768 interior cone vectors."""
+    lib = ct.CDLL(str(Path(path).resolve()))
+    lib.antipodal_encode.argtypes = [
+        ct.POINTER(ct.c_float), ct.c_size_t, ct.c_uint, ct.c_int, ct.c_int,
+        ct.POINTER(ct.c_uint8),
+    ]
+    lib.antipodal_encode.restype = ct.c_int
+    lib.antipodal_decode.argtypes = [
+        ct.POINTER(ct.c_uint8), ct.c_size_t, ct.c_uint, ct.c_int,
+        ct.POINTER(ct.c_float),
+    ]
+    lib.antipodal_decode.restype = ct.c_int
+
+    tau = 1292 / 5473
+    scale = 100 * 5473
+    cells = fan(1292, 5473)
+    points, expected = [], []
+    for (winner, sign_w), pieces in sorted(cells.items()):
+        code = 2 * winner + (sign_w < 0)
+        for idx, (_, rays) in enumerate(pieces):
+            # Even pieces are (w, b, pair, axis); odd pieces are (b, p, pair, axis).
+            weights = (Q(1), Q(2), Q(1), Q(1, 2)) if idx % 2 == 0 else (Q(1), Q(10), Q(1), Q(1, 2))
+            exact_pt = tuple(sum(w * r[coord] for w, r in zip(weights, rays, strict=True))
+                             for coord in range(4))
+            require(coordinates(rays, exact_pt) == list(weights), "interior cone mismatch")
+            points.append(tuple(float(v / scale) for v in exact_pt))
+            expected.append(code)
+    require(len(points) == 768, "expected 768 ordered cones")
+
+    # Cross-check that the float points match bench_smollm2_sphere.check_cells().
+    direct = []
+    for signs in product((-1, 1), repeat=4):
+        e = [prod(signs) * x for x in (1, 1, -1, -1)]
+        w = [1.0 + tau * x for x in e]
+        for k in range(4):
+            b, p = [1.0] * 4, [1.0] * 4
+            b[k], b[k ^ 1] = (0.72, 1.48) if e[k] > 0 else (0.32, 0.68 + tau)
+            p[k], p[k ^ 1] = 0.06 * e[k], 1.25
+            for i, j in combinations([t for t in range(4) if t != k], 2):
+                for winner in (i, j):
+                    r = [0.0] * 4
+                    r[i] = r[j] = 1.0
+                    r[winner] += 0.5
+                    for inside in ([w[t] + 2 * b[t] + r[t] for t in range(4)],
+                                   [b[t] + 10 * p[t] + r[t] for t in range(4)]):
+                        direct.append((tuple(inside[t] * signs[t] for t in range(4)),
+                                       2 * winner + (signs[winner] < 0)))
+    require(len(direct) == 768, "direct cone count")
+
+    for label, pts, exp in (("fan", points, expected),
+                            ("direct", [p for p, _ in direct], [c for _, c in direct])):
+        for m, build_row, offset in (
+            (4, lambda v: v, 0),
+            (8, lambda v: (*v, *(x * 0.5 for x in v)), 0),
+            (8, lambda v: (*(x * 0.5 for x in v), *v), 8),
+        ):
+            flat = [coord for v in pts for coord in build_row(v)]
+            x_buf = (ct.c_float * len(flat))(*flat)
+            ids = (ct.c_uint8 * len(pts))()
+            require(lib.antipodal_encode(x_buf, len(pts), m, 1, 0, ids) == 1,
+                    f"encode failed ({label}, m={m}, offset={offset})")
+            got = list(ids)
+            want = [c + offset for c in exp]
+            require(got == want, f"cone label mismatch ({label}, m={m}, offset={offset})")
+            y_buf = (ct.c_float * len(flat))()
+            require(lib.antipodal_decode(ids, len(pts), m, 0, y_buf) == 1,
+                    f"decode failed ({label}, m={m}, offset={offset})")
+    # Negative control: unsupported dimension must fail cleanly.
+    dummy_x = (ct.c_float * 4)(1.0, 0.0, 0.0, 0.0)
+    dummy_id = (ct.c_uint8 * 1)()
+    require(lib.antipodal_encode(dummy_x, 1, 5, 1, 0, dummy_id) == 0,
+            "accepted invalid dimension")
+    print("C11 codec verified on all 768 interior cone vectors (m=4 and both m=8 halves)")
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         main()
     elif len(sys.argv) == 3 and sys.argv[1] == "--check-search":
         check_search(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == "--check-codec":
+        check_codec(sys.argv[2])
     else:
-        raise SystemExit("usage: verify_exact_q.py [--check-search PATH]")
+        raise SystemExit("usage: verify_exact_q.py [--check-search PATH | --check-codec PATH]")

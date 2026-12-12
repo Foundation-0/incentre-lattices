@@ -161,15 +161,18 @@ it solves the two equations at $k$ and another coordinate $j$, checks
 nonnegative coefficients and picks the larger remaining residual.
 Ties use the first match. Numerical branch tests allow $64$ double epsilons
 times the input block's 1-norm. The diameter proof concerns the exact
-partition. The benchmark checks interior points of all 768 ordered cones
-and stops if any input lacks a match.
+partition. Both `make check` (`verify_exact_q.py --check-codec build/quant.so`
+and `build/quant_san`) and the manual benchmark check interior points of all 768
+ordered cones (in $m=4$ and both $m=8$ halves) and stop if any input lacks a
+match or returns an unexpected label.
 
 For $m=8$ choose the four-block of larger norm, taking the first in a tie.
 If two unit inputs share a cell, write $a,b$ for their selected block
 norms. Their negative dot product is at most
 $Cab+\sqrt{(1-a^2)(1-b^2)}\le(1+C)/2$ by the arithmetic–geometric mean
 and $a^2,b^2\ge1/2$. Thus $C_4=C$ and $C_8=(1+C)/2$ suffice. Here
-$C=(1-\tau^2)/(2+2\tau^2)$ and $\tau=1292/5473$.
+$C=(1-\tau^2)/(2+2\tau^2)=28284465/63245986$ at $\tau=1292/5473$, directly
+certified under `"codec"` in [the exact receipt](certificate.json).
 
 | $m$ | Cover diameter bound | Axis diameter | Simplex diameter | Root diameter | Cover decoder error bound | Axis decoder error |
 |---:|---:|---:|---:|---:|---:|---:|

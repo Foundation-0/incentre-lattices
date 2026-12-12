@@ -9,9 +9,9 @@ export PYTHONDONTWRITEBYTECODE := 1
 STRICT := -std=c11 -Wall -Wextra -Werror -pedantic
 SAN := -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
 
-.PHONY: check search exact sanitize benchmark clean
+.PHONY: check search exact codec sanitize benchmark clean
 
-check: exact search sanitize
+check: exact search codec sanitize
 
 build:
 	mkdir -p $@
@@ -40,6 +40,11 @@ define replay
 	  cmp $(3).json build/$(3).json; \
 	done
 endef
+
+codec: build/quant.so
+	set -e; for mode in '-I -B' '-I -O -B' '-I -B -W error'; do \
+	  $(PY) $$mode verify_exact_q.py --check-codec build/quant.so; \
+	done
 
 exact: | build
 	$(call replay,$(PY),verify_exact_q,certificate)

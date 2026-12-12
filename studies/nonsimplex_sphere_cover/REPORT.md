@@ -176,10 +176,11 @@ less than $1/200000$. Attainment at the root is unresolved.
 
 Index coordinates from 0 to 3, with mates $0,1$ and $2,3$. Take
 $\eta=(1,1,-1,-1)$, $s\in\{\pm1\}^4$, $\epsilon=\prod s_i$ and
-$w_j=s_j(1+t\epsilon\eta_j)$. The two replays use
+$w_j=s_j(1+t\epsilon\eta_j)$. The committed replays use
 
 | Arithmetic | $t$ | $C=(1-t^2)/(2+2t^2)$ |
 |---|---:|---:|
+| Codec rational | $1292/5473$ | $28284465/63245986$ |
 | Rational | $23184/98209$ | $9107509825/20365011074$ |
 | Quadratic | $\sqrt5-2$ | $1/\sqrt5$ |
 
@@ -265,7 +266,8 @@ $a+b\sqrt5$ with unlike signs is the sign of $a$ times that of $a^2-5b^2$.
 | Replay | Ordered cone pairs | Generator pairs | Zeros |
 |---|---:|---:|---:|
 | Earlier $t=1/8$ | 512 | 32,768 | 64 |
-| Rational split | 73,728 | 1,179,648 | 2,304 |
+| Codec rational ($t=1292/5473$) | 73,728 | 1,179,648 | 2,304 |
+| Rational split ($t=23184/98209$) | 73,728 | 1,179,648 | 2,304 |
 | Algebraic split | 73,728 | 1,179,648 | 6,784 |
 | Eight-dimensional lift | 147,456 | 2,359,296 families | 0 |
 
@@ -399,8 +401,8 @@ signed-axis decoders. This comparison gives no rank guarantee for the model.
 
 From this directory run **make check** with Python 3.11 or later and a
 C11 compiler supporting AddressSanitizer and UndefinedBehaviorSanitizer.
-It runs the search, both sanitizer harnesses and three isolated exact
-replays against the recorded JSON. **make benchmark** additionally needs
+It runs the search, the weight-free 768-cone codec check, both sanitizer
+harnesses and three isolated exact replays against the recorded JSON. **make benchmark** additionally needs
 the pinned local model and WikiText-2 test file as described in
 [the protocol](BENCHMARK.md), and an interpreter with NumPy, tokenizers
 and PyArrow, selectable via ML_PY. **make clean** removes local
