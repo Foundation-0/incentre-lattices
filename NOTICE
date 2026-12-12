@@ -2,7 +2,8 @@ Incentre lattice
 Copyright (c) 2026 Ahraz Arifuddin, Aska Digital, and contributors.
 Code: MIT License (see LICENSE). Text, figures and site content: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-This repository was produced with substantial AI assistance (Claude models by Anthropic, PBC); see CONTRIBUTORS.md.
+This repository was produced with substantial AI assistance (Claude models by Anthropic, PBC; GPT-6 and GPT-6.1 models by OpenAI; and Muse, an AI agent by Meta, for review, proofreading
+and audits). The GitHub user abu-aska proofread the work. See CONTRIBUTORS.md.
 
 Third-party material and what it is licensed under. Nothing below is relicensed by this repository's own licence.
 
@@ -15,6 +16,7 @@ Third-party material and what it is licensed under. Nothing below is relicensed 
      from which the data were obtained."  This is an attribution condition for scientific use, not a public-domain or CC0
      dedication. These files must not be assumed to be CC0, and redistribution outside scientific use is not covered by
      that wording. The journal article of each entry is named in the file (_journal_name_full, _publ_author_name, _journal_year).
+     The articles behind these 25 files are listed, with DOIs, in the "Data sources" table of research/2-chemistry.md.
    Keep every file's header intact. If the repository is meant to be freely reusable, replace the 25 IUCr-provided files with
    download instructions (the fetch script already does this) or check the terms with IUCr and the COD.
    This notice is based on the file headers only; the current terms on the COD website were not re-read.
@@ -43,7 +45,8 @@ Third-party material and what it is licensed under. Nothing below is relicensed 
    Optional, for research notes and figures only: pandas (BSD-3-Clause), ase (LGPL-2.1-or-later) and certifi (MPL-2.0) for scripts
    in research/chemistry; matplotlib (Matplotlib licence, PSF-based) for the README and paper figure scripts.
 
-The preprint is part of this repository: v1 (DOI 10.5281/zenodo.23322080) as papers/incentre-lattice-v1.pdf and v2
-(DOI 10.5281/zenodo.23340326) as papers/incentre-lattice.pdf, with the LaTeX and figure sources of v2 in papers/source/ (those of
-v1 are in the git history, commit 4d8488e). Its text and figures are under CC BY 4.0 and its figure scripts under MIT. The working
-notes in the git-ignored folder paper/ (including VERIFY.md and PRIOR-ART.md) are not public.
+The preprint archive retains v1 (10.5281/zenodo.23322080), v2
+(10.5281/zenodo.23340326) and v3 (10.5281/zenodo.23841188), with the current
+source in papers/source/. The versioned PDFs are unchanged by this notice.
+Text and figures are CC BY 4.0; figure scripts are MIT. See CITATION.cff and
+the README for current version and citation information.
