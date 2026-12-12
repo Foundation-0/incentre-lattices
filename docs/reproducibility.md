@@ -11,12 +11,18 @@ python3 -m venv .venv
 pip install -r requirements.txt     # numpy, scipy, sympy, mpmath, all pinned
 make verify                         # about 4 to 6 minutes on a laptop
 git diff --exit-code -- results certificates commitment   # must print nothing
+git status --porcelain --untracked-files=all -- results certificates commitment   # must print nothing
 ```
 
 `make verify` runs the verifiers below, rewriting each `results/<name>/certificate.json`, then checks that `certificates/selected-results.json`,
 `certificates/SHA256SUMS` and `commitment/` still match those files. If anything differs, the command fails. `make verify-fast` runs the quick
 targets only (about 30 seconds). `make certificates` is the same as `make verify` but then regenerates the certificate index, the checksum list and
 the commitment; run it only after a deliberate change, and review the diff.
+
+After `make verify`, the two `git` lines check the working tree. `git diff` shows a certificate that changed. `git status` also lists files that
+are not committed, which `git diff` does not report: a certificate missing from the commit is rewritten by `make verify` as an untracked file, and
+`make verify` and `git diff` then both pass. The continuous-integration job runs both lines, and before `make verify` it also runs
+`python tools/sha256check.py commitment/SHA256SUMS` on the checkout as committed.
 
 | Target | Result | Tools | Time | Slow |
 |---|---|---|---|---|
@@ -25,7 +31,7 @@ the commitment; run it only after a deliberate change, and review the diff.
 | `verify-radius-ratio` | `results/radius-ratio` | numpy, scipy | a few seconds | |
 | `verify-cab6` | `results/cab6-packing` | numpy, scipy, sympy | a few seconds | |
 | `verify-fold2d` | `results/fold-2d` | numpy, sympy | seconds | |
-| `verify-fold-tests` | the locked fold checker's hash lock and 16 unit tests | numpy, scipy | 12 seconds | |
+| `verify-fold-tests` | the locked fold checker's hash lock and 24 unit tests | numpy, scipy | 12 seconds | |
 | `verify-fold-continuous` | `results/fold-continuous-fcc` | standard library | a few seconds | |
 | `verify-fold3d` | `results/fold-3d-cubic` | numpy, scipy, sympy | about 1 minute | yes |
 | `verify-fold-cp` | `results/fold-close-packing` (both checkers, hcp and fcc paths) | numpy, scipy | about 3 minutes | yes |
@@ -60,7 +66,7 @@ inputs are the files whose hashes are recorded. It does not mean that any statem
   pin, scipy 1.15.3, failed to import on a recent macOS because of a linker-section problem in that wheel; scipy 1.16.3 imports fine. Linux was
   not affected, but the pin must work on the machines of people who replay it.)
 * `autoresearch-fold/verify.py` is the locked checker. Its sha256 is in `autoresearch-fold/verify.sha256` and is checked by `verify-fold-tests`.
-  Do not edit it; changes are reviewed separately from results.
+  Search agents must not edit it. Maintainer changes follow the existing-checker policy in CONTRIBUTING.md; hash history is in docs/checker-history.md.
 * `results/fold-close-packing/checkers.sha256` holds the sha256 of the second checker (`chk_independent.py`) and of the fcc path generator
   (`make_fcc_path.py`); `verify-fold-cp` checks it before the replay.
 * The stored paths are `autoresearch-fold/best/path.npz` (hcp, 793 states, 0.97 MB), `results/fold-close-packing/path_fcc.npz` (hcp plus two layer
@@ -74,8 +80,10 @@ inputs are the files whose hashes are recorded. It does not mean that any statem
 
 ## Commitment
 
-`commitment/SHA256SUMS` lists the hashes of every certificate, `certificates/*` and both path files; `commitment/ROOT` is the sha256 of that
-list. `commitment/README.md` explains how to check it. The commitment was posted 2026-10-12 as a public gist (see `commitment/README.md`).
+`commitment/SHA256SUMS` lists the hashes of every certificate, `certificates/*` and all four stored path files; `commitment/ROOT` is the sha256
+of that list. `commitment/README.md` explains how to check it. An earlier commitment (root `213275970171...`, commit `e84a128`) was posted
+publicly on 2026-10-12 as a gist. The current root covers more files, some files bound by the earlier root have changed since, and it is not
+separately timestamped (see `commitment/README.md`).
 
 ## Optional: Lean
 
