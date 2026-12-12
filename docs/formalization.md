@@ -1,6 +1,6 @@
 # Formalization: an open track
 
-Nothing in this repository is formally verified. This page lists which statements are good targets for a proof assistant (Lean 4), what is already
+The headline geometry and rigidity theorems have not been formally verified in full. This page lists which statements are good targets for a proof assistant (Lean 4), what is already
 in `formal/`, and what would be needed. The reference repository Swapnil-jain/gf2m-circuits ships Lean 4 kernel proofs for its identities; that is the
 bar to aim at.
 
@@ -10,6 +10,8 @@ bar to aim at.
 bookkeeping around the rigidity result: (zero modes) - (self-stresses) = n per cell, (n-1)^2 + (n-2) = n^2 - n - 1, and the bar count 2n(n-1) + n = 2n^2 - n, plus the six values of
 the denominator of nu_100. **This is counting arithmetic only. It says nothing about rigidity, ranks or elasticity.** Its value is that the numbers quoted in the
 write-ups are the ones the formulas give.
+
+`formal/KappaKernel.lean` checks one block of the [rigidity proof, §2(a)](../results/rigidity-nd/PROOF.md): for `n ≥ 3`, if `x i + x j = 0` on every edge of the complete graph, all `x i` vanish. The scalar assumptions are an additive commutative group and `a + a = 0 → a = 0`. The file includes a rational specialization, a rational counterexample for `n = 2`, and `#print axioms` for each theorem. Check with core Lean 4.36.0 (no Mathlib) using `lean formal/KappaKernel.lean` or `make lean`. Neither the full rigidity-matrix rank nor the elastic constants are formalized here.
 
 ## Good targets, easiest first
 

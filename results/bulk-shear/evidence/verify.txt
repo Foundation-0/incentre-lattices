@@ -1,0 +1,22 @@
+F3 unbraced: gap identity, equal-area ratio and graded t=1/2 passed, dev rank 2/5
+Local 15-DOF split: compatibility, variance and comparison constant (23-sqrt(217))/52 passed
+FCC seed: 14/14 nonconstant phase equality partitions span R^3
+Nested family: N=1..6, exact augmented rank 3N+3, unit fabric and balance passed
+nine: all 36 normalized entries agree, K=1/9, pivots 23/312 11/184 1/44 1/24 1/24
+cube: all 36 normalized entries agree, K=1/9, pivots 2/9 1/6 1/18 1/18 1/18
+fcc_stars: all 36 normalized entries agree, K=1/9, pivots 1/5 3/20 1/20 1/20 1/20
+9/9 single-orbit deletions: augmented rank 8, relaxed full strain rank 5
+Doubled-gain control: same Gamma tensor, 3 zero modes at (-1,1,1) phases
+Interpreter normal
+   dual.py --defect unbalance exit 1 REJECT: unbalanced dilation
+   dual.py --defect tetra exit 1 REJECT: nonpositive deviatoric stiffness
+   dual.py --defect loose exit 1 REJECT: extra Gamma mode
+   dual.py --defect drop exit 1 REJECT: self-stress overlap rank below six
+   equal_area.py --shift-pin exit 1 REJECT: dilatation is not balanced
+Interpreter optimized
+   dual.py --defect unbalance exit 1 REJECT: unbalanced dilation
+   dual.py --defect tetra exit 1 REJECT: nonpositive deviatoric stiffness
+   dual.py --defect loose exit 1 REJECT: extra Gamma mode
+   dual.py --defect drop exit 1 REJECT: self-stress overlap rank below six
+   equal_area.py --shift-pin exit 1 REJECT: dilatation is not balanced
+PASS

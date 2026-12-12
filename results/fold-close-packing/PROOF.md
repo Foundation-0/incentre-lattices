@@ -74,7 +74,7 @@ a step limit). Three more break one property each, and the replay asserts which 
 most 0.01; the independent checker fails only its overlap clause, the locked checker gives only overlap and midpoint-overlap reasons); one
 dot displaced by 2e-6 in one state (the independent checker fails only its bar clause; the locked checker gives bar and overlap reasons,
 since its overlap search includes bonded pairs and so counts the shortened bar); and Ls longer than Xs by 34 lattice-only states (the locked
-checker gives only a format reason; the independent checker does not compare the two lengths and is not run on this control). The stored
+checker gives only a format reason; the independent checker returns `format_ok=False` and rejects it), together with malformed-dtype controls on the independent checker (`m = 1.5`, complex `Xs`, complex `Ls`). The stored
 `path_fcc.npz` is regenerated from the hcp path in every replay and must agree to 1e-9.
 
 ## Known limits
