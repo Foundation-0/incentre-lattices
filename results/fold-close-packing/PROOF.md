@@ -122,9 +122,10 @@ Full notes in `autoresearch-fold/PRIOR-ART-FOLD.md` (opus novelty judgment, 2026
 The search, the stored hcp path and the locked checker (`autoresearch-fold/`) were added in `18dcb6e`; this note, `verify.py`,
 `chk_independent.py`, `make_fcc_path.py` and `path_fcc.npz` in `e84a128`. Both commits, and the later edits to this note in PRs #2,
 #7, #10, #19 and #21, were made with Claude (Anthropic), via Claude Code. PRs #19 and #21 answer issues #14 and #16, which say "Audit
-by Muse". PR #11 (squash `aea9dd6`) did not change this note. Its first commit, `3495907`, has no co-author trailer, and the PR body
-names Muse as the model. That commit changed `verify.py` here (a check of the locked checker's pin, the half-way-blend control in
+by Muse" (identified in `CONTRIBUTORS.md` and `docs/review-ledger.md` as Meta's AI agent). PR #11 (squash `aea9dd6`) did not change this note. Its first commit, `3495907`, has no co-author trailer, and the PR body
+credits Muse as the model. That commit changed `verify.py` here (a check of the locked checker's pin, the half-way-blend control in
 both checkers, the recorded end-state lattice cosines) and `make_fcc_path.py` (a sqrt precondition), and recorded `end_state_report` exceptions as reasons. It still set validity before that report,
-so it did not fail closed. PR #50 (`3d52aa8`) moved validity below the end-state analysis and updated the pin. The PR's later commits, which carry the
-Claude co-author trailer, are a merge with `main` and a change to how `verify.py` rounds those cosines (`e9c4e95`). What Muse is,
-and how it is credited, is a pending maintainer decision. Both checkers were written inside the project; no outside review.
+so it did not fail closed; PR #50 (`3d52aa8`) later moved validity below the end-state analysis and updated the pin. PR #11's later commits, which carry the
+Claude co-author trailer, are a merge with `main` and a change to how `verify.py` rounds those cosines (`e9c4e95`). `CONTRIBUTORS.md`
+and `docs/review-ledger.md` identify Muse as Meta's AI agent and credit its work on PR #11, while noting that how the work in PR #11
+was split between Muse and Claude is not recorded. Both checkers were written inside the project; no outside review.

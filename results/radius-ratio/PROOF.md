@@ -103,5 +103,7 @@ evidence only.
 
 This note, `radius_ratio.py` and `verify.py` were added in `e84a128`, written with Claude (Anthropic), via Claude Code. PR #20, also
 made with Claude, added the premise, number and H1 checks to the replay and their description above. It answers issue #15, which
-says "Audit by Muse"; what Muse is, and how it is credited, is a pending maintainer decision. Reviews so far are internal AI reviews
+says "Audit by Muse"; `CONTRIBUTORS.md` and `docs/review-ledger.md` identify Muse as Meta's AI agent and credit its audit work
+(including PR #11 and issues #12–#16), while noting that how the work in PR #11 and PR #31 was split between Muse and Claude is not
+recorded. Reviews so far are internal AI reviews
 (`docs/review-ledger.md`); no person has re-derived the H1 and H2 proofs.
