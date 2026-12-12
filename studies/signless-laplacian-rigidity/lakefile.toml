@@ -1,0 +1,11 @@
+name = "f0_signless_laplacian_rigidity"
+defaultTargets = ["SignlessLaplacianRigidity", "VerifyAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "SignlessLaplacianRigidity"
+
+[[lean_lib]]
+name = "VerifyAxioms"
