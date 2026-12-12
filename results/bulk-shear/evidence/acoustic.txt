@@ -1,0 +1,6 @@
+PASS r=2, alpha=1 - sqrt(2)/2, positive coefficients (24, 115, 321), corner equality
+PASS r=sqrt(3)/2 + 3/2, alpha=3/4 - sqrt(3)/4, positive coefficients (24, 206, 1706), corner equality
+
+Deliberate overclaim with -O, exit 1
+PASS r=2, alpha=1 - sqrt(2)/2, positive coefficients (24, 115, 321), corner equality
+FAIL q=(pi,pi,0) violates the proposed lower bound

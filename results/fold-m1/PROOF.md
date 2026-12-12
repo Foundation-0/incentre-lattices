@@ -65,10 +65,12 @@ From the repository root, with `autoresearch-fold/.venv` set up as in its README
     cp results/fold-m1/search_fcc_m1.py autoresearch-fold/search.py && (cd autoresearch-fold && ./run.sh)
     autoresearch-fold/.venv/bin/python -c "import numpy as n;a=n.load('autoresearch-fold/out/path.npz');b=n.load('results/fold-m1/path_fcc_m1.npz');assert int(a['m'])==int(b['m']) and n.array_equal(a['Xs'],b['Xs']) and n.array_equal(a['Ls'],b['Ls']);print('identical')"
 
-The same goes for `search_hcp_m1.py` and `path_hcp_m1.npz`. Both search files pin BLAS to one thread. Each search is bounded by
-a step count (`MAX_STEPS`) and a stall count (`STALL_KICKS`), not by time, and finishes in a few seconds. `WALL_LIMIT` (3000 s)
-is a safety limit only: if it is hit, the search writes no path and exits with code 2 (`search INCOMPLETE`), so a slow machine
-cannot silently produce a truncated path (`run.sh` stops any search at 300 s, also with no path written). On one 2-core Linux
+The same goes for `search_hcp_m1.py` and `path_hcp_m1.npz`. Both m = 1 search files (changed here, separate from the shared
+runner `autoresearch-fold/run.sh`) pin BLAS to one thread. Each is bounded by a step count (`MAX_STEPS`) and a stall count
+(`STALL_KICKS`), not by time, and finishes in a few seconds. `WALL_LIMIT` (3000 s) is a safety watchdog only: if it is hit,
+the search writes no path and exits with code 2 (`search INCOMPLETE`), so a slow machine cannot silently produce a truncated
+path. The shared runner `autoresearch-fold/run.sh` sets an outer timeout `CAP=3300` s (above the 3000 s watchdog so slow runs
+return exit code 2 cleanly; if the outer timeout kills a run, no path is written either). On one 2-core Linux
 machine (numpy 2.5.4, scipy 1.18.1) both reruns reproduced the stored paths byte for byte. That was with the earlier versions
 of these files, which stopped on a 240 s time budget instead; on another machine (numpy 2.3.5 / scipy 1.16.3 and numpy 2.5.4 /
 scipy 1.18.1) the current and earlier versions wrote byte-identical paths to each other, but neither reproduced the stored paths
@@ -86,7 +88,7 @@ reached.
 * Free descent at m = 2 reached π/√18 for 4 of 10 seeds (all hcp). The others jammed at 0.6187 (4 seeds), 0.5977 and 0.5766. None of
   these free runs ended in fcc (session notes; not recorded in `autoresearch-fold/results.tsv` or replayed).
 * Matching only the lattice metric of fcc, without fractional coordinates, fell into hcp.
-* Free descent at m = 3 and m = 4 had not finished within the 300 s cap (0.549 and 0.297, still rising).
+* Free descent at m = 3 and m = 4 had not finished within that earlier session's 300 s cap (0.549 and 0.297, still rising).
 
 ## Known limits
 
