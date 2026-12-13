@@ -1,0 +1,57 @@
+name: verify-dn-e8-folds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "results/expedition-dn-e8-folds/**"
+      - ".github/workflows/verify-dn-e8-folds.yml"
+  pull_request:
+    paths:
+      - "results/expedition-dn-e8-folds/**"
+      - ".github/workflows/verify-dn-e8-folds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay-dn-e8-folds:
+    name: Deterministic Exact-Q Replay (expedition-dn-e8-folds)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Replay all three exact-arithmetic scripts and check certificate parity
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          cd results/expedition-dn-e8-folds
+          python3 -I -B verify_all_n_dn_fold.py > /tmp/dn1.json
+          python3 -I -O -B -W error verify_all_n_dn_fold.py > /tmp/dn2.json
+          python3 -I -B - << 'PY'
+          import json, pathlib
+          def strip_times(obj):
+              if isinstance(obj, dict):
+                  return {k: strip_times(v) for k, v in obj.items() if k not in ("elapsed_s", "total_elapsed_s")}
+              if isinstance(obj, list):
+                  return [strip_times(x) for x in obj]
+              return obj
+          d1 = strip_times(json.loads(pathlib.Path("/tmp/dn1.json").read_text()))
+          d2 = strip_times(json.loads(pathlib.Path("/tmp/dn2.json").read_text()))
+          dc = strip_times(json.loads(pathlib.Path("all_n_dn_fold_certificate.json").read_text()))
+          if d1 != d2 or d1 != dc:
+              raise SystemExit("verify_all_n_dn_fold certificate mismatch")
+          print("verify_all_n_dn_fold: 2-mode + committed certificate EXACT MATCH")
+          PY
+          python3 -I -B verify_e8_spinor_fold.py
+          python3 -I -O -B -W error verify_e8_spinor_fold.py
+          python3 -I -B verify_bw16_leech24.py
+          python3 -I -O -B -W error verify_bw16_leech24.py
+          git diff --exit-code -- all_n_dn_fold_certificate.json e8_spinor_fold_certificate.json bw16_leech24_certificate.json
