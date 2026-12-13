@@ -30,11 +30,13 @@
     },
     {
       "certificate": "results/radius-ratio/certificate.json",
-      "certificate_sha256": "7036a71fe2157cffdb37e3e1cd54b19d3f0c266ad83b5574adbe8ae8cff94b0e",
+      "certificate_sha256": "716806f7d233d9c14efb6e99eef64cce1b41a4983ebcf4dba17f749f1fc9f0bd",
       "evidence_label": "PROVEN under H1 or H2 (written proof); VERIFIED (finite check) on 20 polytopes plus 4 counterexample controls",
       "id": "radius-ratio",
       "input_hashes": {
-        "results/radius-ratio/radius_ratio.py": "ae4a1efff4fca7ffdfefe848b24046e13ba240cb5d1cd2c8c1c2652e65c0851f"
+        "results/radius-ratio/radius_ratio.py": "65eff5a233e56ea404b8224b4599fc63d5511864c97d291d34d3474b0798159d",
+        "results/radius-ratio/verify.py": "7bc8ff9c59e395fcceb22feb185c868ed13fa898732e154913c58b024057694e",
+        "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
       },
       "prior_art": "NOT FOUND as a statement; the ingredients (Wythoff construction, classical radius-ratio rule, polar duality) are KNOWN and the proof is elementary.",
       "statement": "For a convex polytope P (origin inside) whose pyramids over the facets each have an inscribed ball (the dots), if every wall is a mirror of P (H1), or P has an insphere centred at the origin and all dihedral angles are equal (H2), then all dots have equal radius and equal distance D from the origin, adjacent balls touch, and hole/ball = (D-r)/r equals the classical radius-ratio limit of the dot polytope.",

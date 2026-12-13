@@ -226,23 +226,34 @@
       "adjacent_max_over_2r": 1.0168,
       "adjacent_min_over_2r": 1.0,
       "all_pyramids_have_inscribed_ball": true,
+      "contacts_closed": 8,
+      "facet_transitive_under_D4d_generators": true,
       "h1_walls_are_mirrors": false,
+      "h2_holds": false,
+      "insphere_centred_at_O": true,
       "name": "trapezohedron (dual of stretched x0.7 antiprism)",
-      "r_spread_above_1e-3": false
+      "r_spread_above_1e-3": false,
+      "ridges": 16
     },
     {
       "adjacent_max_over_2r": 1.0059,
       "adjacent_min_over_2r": 1.0,
       "all_pyramids_have_inscribed_ball": true,
+      "contacts_closed": 8,
+      "facet_transitive_under_D4d_generators": true,
       "h1_walls_are_mirrors": false,
+      "h2_holds": false,
+      "insphere_centred_at_O": true,
       "name": "trapezohedron (dual of stretched x1.3 antiprism)",
-      "r_spread_above_1e-3": false
+      "r_spread_above_1e-3": false,
+      "ridges": 16
     },
     {
       "adjacent_max_over_2r": 1.2495,
       "adjacent_min_over_2r": 0.91107,
       "all_pyramids_have_inscribed_ball": true,
       "h1_walls_are_mirrors": false,
+      "h2_holds": false,
       "name": "triangular prism (square sides)",
       "pyramid_inradii_unit_edge": [
         0.134,
@@ -255,6 +266,7 @@
       "adjacent_min_over_2r": 1.1181,
       "all_pyramids_have_inscribed_ball": true,
       "h1_walls_are_mirrors": false,
+      "h2_holds": false,
       "name": "cuboctahedron (not facet-transitive)",
       "r_spread_above_1e-3": true
     }
@@ -280,13 +292,22 @@
     "H2": "P has an insphere centred at O and all dihedral angles are equal"
   },
   "inputs": {
-    "results/radius-ratio/radius_ratio.py": "ae4a1efff4fca7ffdfefe848b24046e13ba240cb5d1cd2c8c1c2652e65c0851f"
+    "results/radius-ratio/radius_ratio.py": "65eff5a233e56ea404b8224b4599fc63d5511864c97d291d34d3474b0798159d",
+    "results/radius-ratio/verify.py": "7bc8ff9c59e395fcceb22feb185c868ed13fa898732e154913c58b024057694e",
+    "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
+  },
+  "inscribed_ball_test_control": {
+    "all_pyramids_have_inscribed_ball": false,
+    "facets": 6,
+    "name": "cuboid 2x4x6 (no inscribed ball)",
+    "pyramids_with_inscribed_ball": 0
   },
   "must_fail_controls_rejected": [
     "counterexample: trapezohedron (dual of stretched x0.7 antiprism)",
     "counterexample: trapezohedron (dual of stretched x1.3 antiprism)",
     "counterexample: triangular prism (square sides)",
-    "counterexample: cuboctahedron (not facet-transitive)"
+    "counterexample: cuboctahedron (not facet-transitive)",
+    "inscribed-ball test: cuboid 2x4x6 (no inscribed ball)"
   ],
   "result": "radius-ratio",
   "tolerance": 1e-06
