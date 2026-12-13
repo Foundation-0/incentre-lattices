@@ -55,9 +55,9 @@ and is pending review.
 | Claim | Label | Checked by |
 |---|---|---|
 | Generic-q zero modes n(n-1)/2 and self-stresses n(n-3)/2; cross-polytope rigid; q = 0 and plane counts; C11, C12, C44 = 0, nu_100 = 1/(n^2-n-1) | PROVEN for all n >= 3 (`PROOF.md`) | the written proof; replay only supports it |
-| The same for n = 3..8; at n = 2 the elastic constants and the separate counts (2, 0) at generic q and (3, 1) at q = 0 | VERIFIED | `rigidity_nd.py`: SVD ranks of the Bloch rigidity matrix at fixed-seed random q, tolerance 1e-9; elastic tensor by full relaxation (Schur complement), 1e-12 |
+| The same for n = 3..8 (requiring plane rows k = 0..n); at n = 2 the elastic constants and the separate counts (2, 0) at generic q, (3, 1) at q = 0, plane rows k = 0..2 and cross-polytope (4, 4, 4, 0) | VERIFIED | `rigidity_nd.py`: SVD ranks of the Bloch rigidity matrix at fixed-seed random q, tolerance 1e-9; elastic tensor by full relaxation (Schur complement), C11, C12, off-diagonal shear C44 and normal-shear coupling to 1e-12 |
 | Steps 1 to 3 of the proof | VERIFIED symbolically for n = 2..8 | `proof_steps.py` (sympy) |
-| Controls | must be rejected | n >= 3 counts at n = 2; wrong Poisson formula; wrong C11/C12; deleting a cross bar; wrong stress-basis dimension |
+| Controls | must be rejected | n >= 3 generic zero-mode count at n = 2; C11 without internal relaxation (P = I) at n = 4; q = 0 and plane q_1 = 0 counts after moving dot p(1,+) off its axis at n = 4; deleting a cross bar at n = 5 |
 
 Known limits: numerical ranks depend on an SVD threshold; the proof has had internal review only; n = 2 is outside the theorem and is reported separately;
 the model is ideal central-force springs, so a shear modulus C44 of exactly zero says nothing about real crystals.

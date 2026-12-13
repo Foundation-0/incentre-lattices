@@ -149,14 +149,16 @@ has one internal flex, which couples to the translations through the cross bars 
 
 `rigidity_nd.py` builds the Bloch rigidity matrix and the spring-network elastic tensor directly from coordinates, without
 using the block decomposition (fixed seed). For each n = 3..8 it checks: the counts at three random generic q, at q = 0 and
-on the planes q_1 = ... = q_k = 0; that the cross-polytope is rigid with n(n-3)/2 stresses; that the explicit stress basis
+on every plane q_1 = ... = q_k = 0 (k = 0..n); that the cross-polytope is rigid with n(n-3)/2 stresses; that the explicit stress basis
 spans the generic stresses; the explicit q = 0 stresses; and that the generic zero modes span the cluster rotations. For
-n = 2 it checks only the generic counts (2, 0) at the three random q and the q = 0 counts (3, 1); the n = 2 plane and
-cross-polytope counts are recorded in the certificate but not asserted. For each n = 2..8 it checks the elastic constants
-(C11, C12 to 1e-12, shear and normal-shear coupling below 1e-12, nu_100 to 1e-10) for c = 2 - sqrt2 and c = 0.3, 0.75.
+n = 2 it checks the generic counts (2, 0) at the three random q, the q = 0 counts (3, 1), the plane counts for k = 0..2,
+and the cross-polytope counts (4, 4, 4, 0). For each n = 2..8 it checks the elastic constants
+(C11, C12 to 1e-12, off-diagonal shear C44 and normal-shear coupling below 1e-12, nu_100 to 1e-10; for n >= 3 the normal
+block has (C11 - C12)/2 > 0) for c = 2 - sqrt2 and c = 0.3, 0.75.
 `proof_steps.py` verifies Lemma 1, equation (*) and the minimisation symbolically (sympy) for n = 2..8.
-Must-fail controls: the n >= 3 counts at n = 2, a wrong Poisson formula, a wrong C11/C12 ratio, deleting a cross bar
-(which must add a zero mode), and a wrong stress-basis dimension are all rejected.
+Must-fail controls: the n >= 3 generic zero-mode count n(n-1)/2 = 1 claimed at n = 2; C11 without internal relaxation
+(P = I) at n = 4; the q = 0 counts and the plane q_1 = 0 counts unchanged after moving dot p(1,+) by 0.05 along e_2 at
+n = 4; and deleting a cross bar at n = 5 (which must add a zero mode) are all rejected.
 
 These are finite checks. They corroborate the proof for n <= 8; they do not replace it for larger n.
 

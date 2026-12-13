@@ -7,7 +7,8 @@
     "generic_q_zero_modes_per_cell": "n(n-1)/2",
     "nu100": "1/(n^2-n-1)",
     "q0_self_stresses": "n(n-1)/2",
-    "q0_zero_modes": "n(n+1)/2"
+    "q0_zero_modes": "n(n+1)/2",
+    "scope": "n >= 3; n = 2 values in counts_by_n and elastic_by_n"
   },
   "counts_by_n": [
     {
@@ -420,8 +421,8 @@
       "n": 2,
       "nu100_exact": "1",
       "nu100_value": 1.0,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "2/9",
@@ -435,8 +436,8 @@
       "n": 3,
       "nu100_exact": "1/5",
       "nu100_value": 0.2,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "9/64",
@@ -450,8 +451,8 @@
       "n": 4,
       "nu100_exact": "1/11",
       "nu100_value": 0.09090909091,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "2/25",
@@ -465,8 +466,8 @@
       "n": 5,
       "nu100_exact": "1/19",
       "nu100_value": 0.05263157895,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "25/576",
@@ -480,8 +481,8 @@
       "n": 6,
       "nu100_exact": "1/29",
       "nu100_value": 0.03448275862,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "9/392",
@@ -495,8 +496,8 @@
       "n": 7,
       "nu100_exact": "1/41",
       "nu100_value": 0.0243902439,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     },
     {
       "C11_exact": "49/4096",
@@ -510,24 +511,26 @@
       "n": 8,
       "nu100_exact": "1/55",
       "nu100_value": 0.01818181818,
-      "numerical_agreement": "C11, C12 to 1e-12; shear and normal-shear coupling below 1e-12; nu100 to 1e-10",
-      "shear_moduli_zero": true
+      "numerical_agreement": "C11, C12 to 1e-12; off-diagonal shear C44 and normal-shear coupling below 1e-12; nu100 to 1e-10",
+      "off_diagonal_shear_C44_zero": true
     }
   ],
   "evidence": {
     "proven": "all n >= 3 (written proof, PROOF.md)",
-    "verified": "n = 2..8 (finite numerical rank checks)"
+    "verified": "counts n = 3..8; n = 2 counts separately; elastic n = 2..8 (finite numerical checks)"
   },
   "inputs": {
     "results/rigidity-nd/proof_steps.py": "4f7bed89024d02133291542327b09e5ce8f410a41daf4bb783f6a396190604e0",
-    "results/rigidity-nd/rigidity_nd.py": "4a113d40e26c871441e4a8d5bf086950af1810d43962beb67e25d8ac028dccb2"
+    "results/rigidity-nd/rigidity_nd.py": "327c9efa35e0df26704903925d1694b605ab664e38fc0f354bedb6f4e5572fe2",
+    "results/rigidity-nd/verify.py": "e95f8eb1bad4c709abdb739a5da2baec487b424cb6c0bfdb3173cabee88138f2",
+    "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "must_fail_controls_rejected": [
-    "n >= 3 generic counts claimed at n = 2",
-    "wrong Poisson formula 1/(n^2 - n) at n = 4",
-    "wrong C11/C12 ratio n^2 at n = 4",
-    "generic zero-mode count unchanged after deleting a cross bar (n = 5; cross bars carry no generic-q stress)",
-    "wrong stress-basis dimension n(n-3)/2 + 1 at n = 5"
+    "n >= 3 generic zero-mode count n(n-1)/2 = 1 claimed at n = 2",
+    "C11 = 4(n-1)^2/(n^2 2^n) without internal relaxation (P = I) at n = 4",
+    "q = 0 counts unchanged after moving dot p(1,+) by 0.05 along e_2 (n = 4)",
+    "plane q_1 = 0 counts unchanged after moving dot p(1,+) by 0.05 along e_2 (n = 4)",
+    "generic zero-mode count unchanged after deleting a cross bar (n = 5; cross bars carry no generic-q stress)"
   ],
   "numerical_tolerances": {
     "elastic": 1e-12,
