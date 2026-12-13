@@ -3,10 +3,13 @@
   "fcc_regeneration_matches_stored_file_to_1e-9": true,
   "inputs": {
     "autoresearch-fold/best/path.npz": "510d0c79016068198b8f5af8b127067a200498557bcdb01e1da27ac4e78bddd5",
+    "autoresearch-fold/test_verify.py": "32ed99c327778339b0b4bf2a750293508b0d27cf1700045344e2d47eaa70114d",
     "autoresearch-fold/verify.py": "e449913320b1902175382376691399bd91115aa48b23a49ae87c169a19de9e42",
-    "results/fold-close-packing/chk_independent.py": "03d27c2fe479e9b17df50c7deaa5260ef14f5ccc6c7d674f1b01f27d34d5744d",
+    "results/fold-close-packing/chk_independent.py": "39518aa0da6a4fbce16000205afe461335a0c68c377623a7f65ef3d94ca2b347",
     "results/fold-close-packing/make_fcc_path.py": "59f2a6249dc9b76f1a9cad4af0f4bc6fcb0b586403cd656897b7b79233b92138",
-    "results/fold-close-packing/path_fcc.npz": "010bdabf40c8c7b23a8809bc3a4d107f3417d4e602b98b0723ef6cc7f2e717b1"
+    "results/fold-close-packing/path_fcc.npz": "010bdabf40c8c7b23a8809bc3a4d107f3417d4e602b98b0723ef6cc7f2e717b1",
+    "results/fold-close-packing/verify.py": "f0a89109773ddbbc37b7936b6a62f5d2b6fc71e1f344faa0a694e42c00fca350",
+    "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
   },
   "model": "m = 2 (48 balls, 120 bars)",
   "must_fail_controls_rejected": [
@@ -15,7 +18,16 @@
     "locked checker: lattice scaled by 0.97 in one state (overlaps and bar lengths broken)",
     "independent checker: lattice scaled by 0.97 in one state (overlaps and bar lengths broken)",
     "locked checker: state replaced by a half-way blend (bars not preserved)",
-    "independent checker: state replaced by a half-way blend (bars not preserved)"
+    "independent checker: state replaced by a half-way blend (bars not preserved)",
+    "locked checker: cubic [111] path continued to 1.25 rad (overlaps only)",
+    "independent checker: cubic [111] path continued to 1.25 rad (overlaps only)",
+    "locked checker: one dot displaced by 2e-6 (bar lengths broken, far below the step limit)",
+    "independent checker: one dot displaced by 2e-6 (bar lengths broken, far below the step limit)",
+    "locked checker: Ls longer than Xs by 34 lattice-only states (format)",
+    "independent checker: Ls longer than Xs by 34 lattice-only states (format)",
+    "independent checker: non-integer m = 1.5 with two canonical m = 1 states (format)",
+    "independent checker: complex Xs with nonzero imaginary component on two canonical m = 1 states (format)",
+    "independent checker: complex Ls with nonzero imaginary component on two canonical m = 1 states (format)"
   ],
   "paths": {
     "fcc": {
@@ -36,7 +48,7 @@
         "interp_max_bar_dev_over_2R": 1.54e-05,
         "interp_min_nonbonded_over_2R": 0.999994,
         "max_dot_step": 0.005874,
-        "max_lattice_step": 0.004869,
+        "max_lattice_step": 0.006014,
         "min_density_during_slides": 0.729419,
         "min_nonbonded_over_2R_at_least_1_minus_1e-9": true,
         "overlap_violations": 0,
@@ -85,7 +97,7 @@
         "interp_max_bar_dev_over_2R": 1.54e-05,
         "interp_min_nonbonded_over_2R": 0.999994,
         "max_dot_step": 0.005874,
-        "max_lattice_step": 0.004869,
+        "max_lattice_step": 0.006014,
         "min_nonbonded_over_2R_at_least_1_minus_1e-9": true,
         "overlap_violations": 0,
         "start_density": 0.2232661157,

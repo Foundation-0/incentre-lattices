@@ -108,7 +108,7 @@ a jam. Grid adjacency is not a continuous path.
 | A 1193-state extension by two layer slides to pure fcc (576 (4,2,1)) | NEW-COMPUTATION, VERIFIED by the same two checkers | `make_fcc_path.py` generates it; both checkers accept it |
 | The checker itself | 24 unit tests including must-fail cases; hash lock | `autoresearch-fold/test_verify.py`, `verify.sha256` |
 | The second checker and the fcc path generator are part of the lock | sha256 pins, checked by `make verify-fold-cp` (so by `make verify` and CI) | `results/fold-close-packing/checkers.sha256` pins `chk_independent.py` and `make_fcc_path.py`; the second checker derives its image-shift block from the lattice of each state |
-| Controls | must be rejected | displaced dot; lattice scaled in one state; a half-way blend of two states |
+| Controls | must be rejected; for the isolated controls the replay also asserts which clauses reject them | displaced dot; lattice scaled in one state; a half-way blend of two states (each breaks two or three properties); the cubic [111] path past 60 degrees (overlap only; bars 2R up to rounding); one dot displaced by 2e-6 (bars only, for the independent checker); Ls longer than Xs (format, both checkers); non-integer m = 1.5 and complex Xs/Ls (format, independent checker) |
 
 Known limits (the important ones):
 
@@ -139,7 +139,7 @@ Known limits: the end states only, not the path; the image-shift box for the ove
 | A 333-state path from the open cab state to hcp at m = 1 (free density descent, no target) | VERIFIED (finite, sampled), NEW-COMPUTATION | locked `autoresearch-fold/verify.py` and `results/fold-close-packing/chk_independent.py` (10 sub-states) |
 | A 268-state path to pure fcc at m = 1 (steered to an explicit end state), det L strictly decreasing at every step | VERIFIED (finite, sampled), NEW-COMPUTATION | the same two checkers; monotonicity at the samples only |
 | Both end states exact (12 contacts, density pi/sqrt18, hcp / fcc) | PROVEN (integer arithmetic) | `results/fold-end-exact/exact_end.py` |
-| Controls | must be rejected | displaced dot; scaled lattice; 100 deleted states; monotone test on the hcp path |
+| Controls | must be rejected | displaced dot; scaled lattice; 100 deleted states; monotone test on the hcp path; bars exact and steps within 0.01 but balls overlapping (the `results/fold-continuous-fcc` curve run past fcc), rejected by each checker's overlap test alone; Ls longer than Xs, rejected by each checker's format test alone; the jamming test on the next-to-last fcc state, which must report it not jammed |
 
 Known limits: sampled continuity as for m = 2; the lift to larger m is an argument, not a replayed check, and needs subdivided paths (the locked checker rejects the unsubdivided lifts, only on the continuity step limit); searches reproduce byte for byte on one machine only.
 

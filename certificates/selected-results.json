@@ -74,11 +74,13 @@
     },
     {
       "certificate": "results/fold-2d/certificate.json",
-      "certificate_sha256": "d39ea9a2b0908402745bc2f58b9f72515ac2416d5d82bcd0ef2f18d272c4050e",
+      "certificate_sha256": "9b6f0e3b8cb9ba91df03023262058d3fba408e908bb698c5d6137fedbd8aefff",
       "evidence_label": "KNOWN linkage; corollary numbers PROVEN (exact, sympy); uniqueness of the incentre among c VERIFIED on a scan only",
       "id": "fold-2d",
       "input_hashes": {
-        "results/fold-2d/fold2d.py": "52d508dea82c9dc05ecc0d7c88d47baa4ae48430c3adc5ad8b8071de6f582200"
+        "results/fold-2d/fold2d.py": "2cc380fda79206cc1380020eb70632e367447af602a805cfae8c78fe55fbad43",
+        "results/fold-2d/verify.py": "c71225a369855453e31a3a8cef9f3a57534e294340a8cb29a19cad66f773be7c",
+        "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
       },
       "prior_art": "KNOWN: Flores (Hinged tilings) crediting Stuart (1963); rotating squares, Grima and Evans (2000). The ball-packing numbers are trivial corollaries.",
       "statement": "The 4.8.8 hinged-squares linkage read as a ball framework: along the symmetric fold the period is L = 2R + 2c cos(theta), the first new contact is at theta = pi/4 for the incentre c = 2-sqrt2, where L = 4R, the linear strain is -(sqrt2-1)^2 and the density rises from pi(sqrt2-1)^2 = 0.5390 to pi/4.",
@@ -91,11 +93,13 @@
     },
     {
       "certificate": "results/fold-3d-cubic/certificate.json",
-      "certificate_sha256": "51c8d2785e96e5f72f834c21d30fff5ab26bf0ffa40c6888d0f094affdb0aa22",
+      "certificate_sha256": "b9ebd4c79a8f14a7c09e1b04332cffe95cb06dd1f64d4b162ca4388befc3b5f9",
       "evidence_label": "VERIFIED (finite check; exact algebra at 60 degrees, grid scan elsewhere); not a proof of any path",
       "id": "fold-3d-cubic",
       "input_hashes": {
-        "results/fold-3d-cubic/fold3d.py": "4f3c51d467cc91e76a243cd7de389d5211fbb591e934d89831ad4b27f48fe6ea"
+        "results/fold-3d-cubic/fold3d.py": "1609d762cc61135927a76f23ddd6f0da2a0fd46c201261dd566ec88cc6881838",
+        "results/fold-3d-cubic/verify.py": "c8fad863b17d079042e053ea965df5f82c1e1b2f98d6d74c92a9d38f98165a91",
+        "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
       },
       "prior_art": "PARTIALLY KNOWN: Prussian-blue topology and a-a-a- tilts known; the 60-degree end net matches RCSR sms in its first 10 coordination-sequence terms (not an isomorphism proof).",
       "statement": "In the 3D framework, rotating the octahedra alternately by +-theta about [111] with the lattice kept cubic reaches a=8c/3 at theta = 60 degrees with six contacts per ball and density 27 pi sqrt2/256 = 0.4686; this is not a jam, because trigonal lattices keep every bar and reach density 0.6477 on a grid scan.",
@@ -107,15 +111,18 @@
     },
     {
       "certificate": "results/fold-close-packing/certificate.json",
-      "certificate_sha256": "2f06a9d148915319735c955a2fdfd6f4a14bc8c9041df09ebb519acc46906293",
+      "certificate_sha256": "1b672cae9f0aade4bfcb98cfa04288dd80235838f15f04ab7d239875a6c1555c",
       "evidence_label": "VERIFIED (finite check): continuity certified only by sampling at step <= 0.01 with midpoint / 10-substate interpolation; hcp path checked by two checkers; the fcc extension is NEW-COMPUTATION, checked by the same two checkers",
       "id": "fold-close-packing",
       "input_hashes": {
         "autoresearch-fold/best/path.npz": "510d0c79016068198b8f5af8b127067a200498557bcdb01e1da27ac4e78bddd5",
+        "autoresearch-fold/test_verify.py": "32ed99c327778339b0b4bf2a750293508b0d27cf1700045344e2d47eaa70114d",
         "autoresearch-fold/verify.py": "e449913320b1902175382376691399bd91115aa48b23a49ae87c169a19de9e42",
-        "results/fold-close-packing/chk_independent.py": "03d27c2fe479e9b17df50c7deaa5260ef14f5ccc6c7d674f1b01f27d34d5744d",
+        "results/fold-close-packing/chk_independent.py": "39518aa0da6a4fbce16000205afe461335a0c68c377623a7f65ef3d94ca2b347",
         "results/fold-close-packing/make_fcc_path.py": "59f2a6249dc9b76f1a9cad4af0f4bc6fcb0b586403cd656897b7b79233b92138",
-        "results/fold-close-packing/path_fcc.npz": "010bdabf40c8c7b23a8809bc3a4d107f3417d4e602b98b0723ef6cc7f2e717b1"
+        "results/fold-close-packing/path_fcc.npz": "010bdabf40c8c7b23a8809bc3a4d107f3417d4e602b98b0723ef6cc7f2e717b1",
+        "results/fold-close-packing/verify.py": "f0a89109773ddbbc37b7936b6a62f5d2b6fc71e1f344faa0a694e42c00fca350",
+        "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
       },
       "prior_art": "NOT FOUND as a statement. Closest: ReO3 to VF3 a-a-a- tilt towards hcp anions (O'Keeffe and Hyde 1977; Glazer 1972); sequential-LP packing methods (Torquato and Jiao 2010). See autoresearch-fold/PRIOR-ART-FOLD.md.",
       "statement": "In the 2x2x2 supercell (48 balls, 120 bars of length 2R, free lattice) there is a sampled path of 793 states from the open cab state, keeping every bar length and with no overlap, to an hcp packing of density pi/sqrt18; two further rigid layer slides (400 states) reach pure fcc. Both paths are accepted by two independent checkers.",
@@ -161,17 +168,19 @@
     },
     {
       "certificate": "results/fold-m1/certificate.json",
-      "certificate_sha256": "dbed4fca9c40dbb3ebc7e4ce1984b5abeb1709101eccb9b3e7f42f7aa71fb406",
+      "certificate_sha256": "cef3c41a3fd361ed142d667d2560a77a4a9d490a76a9be98f83cb25132fa7e8e",
       "evidence_label": "VERIFIED (finite check, sampled continuity), NEW-COMPUTATION; monotonicity at the fcc samples only; endpoints PROVEN (integer arithmetic); interpolation is not exactly bar-preserving",
       "id": "fold-m1",
       "input_hashes": {
         "autoresearch-fold/verify.py": "e449913320b1902175382376691399bd91115aa48b23a49ae87c169a19de9e42",
-        "results/fold-close-packing/chk_independent.py": "03d27c2fe479e9b17df50c7deaa5260ef14f5ccc6c7d674f1b01f27d34d5744d",
+        "results/fold-close-packing/chk_independent.py": "39518aa0da6a4fbce16000205afe461335a0c68c377623a7f65ef3d94ca2b347",
         "results/fold-end-exact/exact_end.py": "31fbc7736b9c63006ce0ff1988acfdec739225e26e29b86bba9c2ddcc5739960",
         "results/fold-m1/path_fcc_m1.npz": "79067d0479d905b8cfc9268ca01af9fb544c195ac96930710ff8198dd1033479",
         "results/fold-m1/path_hcp_m1.npz": "5f54326a2bdb8e386ce93589b993c20210946c3e68aa6f535110ee2083b7ab26",
         "results/fold-m1/search_fcc_m1.py": "8af1e289ee7d0d57a9ab9cf3ff4a628e120ea0dfa9aaeafe69c46595d8ce6b94",
-        "results/fold-m1/search_hcp_m1.py": "f2476ba65a70e862cf8a2f7b3169f7388fead095e2186a881c1bf4dbb15406a9"
+        "results/fold-m1/search_hcp_m1.py": "f2476ba65a70e862cf8a2f7b3169f7388fead095e2186a881c1bf4dbb15406a9",
+        "results/fold-m1/verify.py": "564c4f7159f47c91e46dd10c4a3aa65e11fd4f6f4b8781056f96500fa26416f8",
+        "tools/certlib.py": "64e9264d9ecac4c90b92725abae44fcb120c2baeec8fd883c5d6689cfb1d9606"
       },
       "prior_art": "No separate search for m = 1; see autoresearch-fold/PRIOR-ART-FOLD.md for the fold search. Checkers and endpoint implementation are internal, with no outside review.",
       "statement": "In the m = 1 cell (6 balls, 15 bars, free lattice), a 333-state sampled path reaches hcp and a 268-state sampled path reaches fcc from the open cab state. Both pass the locked and independent checkers. The fcc density rises at every sample; both closed-form endpoints have exact bars, no overlap, 12 contacts per ball and density pi/sqrt18.",
