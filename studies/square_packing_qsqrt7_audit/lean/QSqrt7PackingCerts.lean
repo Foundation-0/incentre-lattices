@@ -65,8 +65,9 @@ theorem intLtBool_asym (x y : Int) (h : intLtBool x y = true) :
 
 def intEqBool : Int → Int → Bool
   | Int.ofNat a, Int.ofNat b => Nat.ble a b && Nat.ble b a
+  | Int.negSucc _, Int.ofNat _ => false
+  | Int.ofNat _, Int.negSucc _ => false
   | Int.negSucc a, Int.negSucc b => Nat.ble a b && Nat.ble b a
-  | _, _ => false
 
 /-! ## Section 2: Exact Scaled Quadratic Ring Z[sqrt(d)] & Sign Exclusivity -/
 
