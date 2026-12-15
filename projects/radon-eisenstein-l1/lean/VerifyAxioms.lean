@@ -1,0 +1,94 @@
+import RadonEisensteinL1
+
+-- RadonSpectralGap
+#print axioms tan3_sq
+#print axioms tan3_triple_numerator
+#print axioms tan4_sq
+#print axioms tan4_double_denominator
+#print axioms tan6_triple_denominator
+#print axioms oddform_g3_sq
+#print axioms oddform_g4_sq
+#print axioms oddform_g6_sq
+#print axioms diff_sq_cleared
+#print axioms cform_neg_half
+#print axioms cform_zero
+#print axioms cform_pos_half
+#print axioms eta4_sq
+#print axioms eta6_sq
+#print axioms eta4_sq_irrational
+#print axioms eta6_sq_irrational
+#print axioms eta4_ne_half
+#print axioms eta6_ne_oddform
+#print axioms refute_sqrt2_three_halves
+#print axioms refute_sqrt3_twelve_sevenths
+#print axioms eta4_lt_half_witness
+#print axioms eta6_lt_oddform_witness
+#print axioms radon_k3_eig
+#print axioms radon_k3_spectrum
+#print axioms radon_k4_eig0
+#print axioms radon_k4_eig2
+#print axioms radon_k4_eig1
+#print axioms radon_k6_eig0
+#print axioms radon_k6_eig3
+#print axioms radon_k6_eta
+#print axioms radon_k4_eta
+
+-- EisensteinPolyiamondBifurcation
+#print axioms yCoeff_eq
+#print axioms hCoeff_eq
+#print axioms gapCoeff_eq
+#print axioms areaY_eq
+#print axioms areaH_eq
+#print axioms bifurcation_gap
+#print axioms gap_pos
+#print axioms refute_2m_minus_1
+#print axioms rho_cubed
+
+-- FiniteL1CutObstruction
+#print axioms sign_grid_unsat
+#print axioms sum_reindex
+#print axioms pvsnp_grid_unsat
+#print axioms h4_orthogonal
+#print axioms cut_certificate
+#print axioms sq_nonneg
+#print axioms schoenberg_identity
+#print axioms schoenberg_negative_type
+#print axioms padding_mod3_blocked
+#print axioms hadamard_order4_mod4
+
+-- Arithmetic helpers
+#print axioms AFInt.nat_add_sub_add_right
+#print axioms AFInt.nat_perm4
+#print axioms AFInt.D_add_k
+#print axioms AFInt.D_of_nat
+#print axioms AFInt.D_zero_left
+#print axioms AFInt.repr
+#print axioms AFInt.D_eq
+#print axioms AFInt.rel
+#print axioms AFInt.cadd
+#print axioms AFInt.D_add
+#print axioms AFInt.cneg
+#print axioms AFInt.D_neg
+#print axioms AFInt.add_comm
+#print axioms AFInt.add_assoc
+#print axioms AFInt.zero_add
+#print axioms AFInt.add_neg_self
+#print axioms AFInt.neg_add
+#print axioms AFInt.add_left_comm
+#print axioms AFInt.add_sub_cancel
+#print axioms AFInt.sub_sub_cancel
+#print axioms AFInt.zero_mul
+#print axioms AFInt.mul_comm
+#print axioms AFInt.succ_mul
+#print axioms AFInt.neg_negOfNat
+#print axioms AFInt.negSucc_mul
+#print axioms AFInt.ofNat_mul_add
+#print axioms AFInt.mul_add
+#print axioms AFInt.add_mul
+#print axioms AFInt.neg_mul
+#print axioms AFInt.mul_sub
+#print axioms AFInt.sub_mul
+#print axioms AFInt.mul_self_nonneg
+#print axioms AFInt.nonneg_of_le
+#print axioms AFInt.add_nonneg
+#print axioms AFInt.neg_ofNat_mul_nonpos
