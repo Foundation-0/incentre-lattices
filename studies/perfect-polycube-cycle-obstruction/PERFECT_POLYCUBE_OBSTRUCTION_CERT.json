@@ -1,0 +1,691 @@
+{
+  "checks": 15616,
+  "failures": 0,
+  "kurz": [
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "corner": 7,
+      "doubled_projections": [
+        4,
+        4,
+        4
+      ],
+      "fixed": 86,
+      "maximum": 86,
+      "order": null,
+      "scaled": 85,
+      "volume": "85/6",
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          3
+        ]
+      ],
+      "corner": 12,
+      "doubled_projections": [
+        4,
+        6,
+        6
+      ],
+      "fixed": 108,
+      "maximum": 108,
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "scaled": 108,
+      "volume": "18",
+      "widths": [
+        2,
+        2,
+        3
+      ]
+    }
+  ],
+  "path_cases": 243,
+  "planar": [
+    {
+      "cyclic": 0,
+      "free": 1,
+      "maximal": 1,
+      "n": 1,
+      "translations": 1
+    },
+    {
+      "cyclic": 0,
+      "free": 1,
+      "maximal": 1,
+      "n": 2,
+      "translations": 2
+    },
+    {
+      "cyclic": 0,
+      "free": 2,
+      "maximal": 1,
+      "n": 3,
+      "translations": 6
+    },
+    {
+      "cyclic": 0,
+      "free": 4,
+      "maximal": 3,
+      "n": 4,
+      "translations": 18
+    },
+    {
+      "cyclic": 1,
+      "free": 10,
+      "maximal": 5,
+      "n": 5,
+      "translations": 51
+    },
+    {
+      "cyclic": 4,
+      "free": 21,
+      "maximal": 11,
+      "n": 6,
+      "translations": 134
+    },
+    {
+      "cyclic": 17,
+      "free": 49,
+      "maximal": 9,
+      "n": 7,
+      "translations": 328
+    },
+    {
+      "cyclic": 49,
+      "free": 104,
+      "maximal": 26,
+      "n": 8,
+      "translations": 758
+    },
+    {
+      "cyclic": 136,
+      "free": 227,
+      "maximal": 22,
+      "n": 9,
+      "translations": 1677
+    }
+  ],
+  "spatial": [
+    {
+      "cyclic": 0,
+      "free": 1,
+      "maximal": 1,
+      "n": 1,
+      "translations": 1
+    },
+    {
+      "cyclic": 0,
+      "free": 1,
+      "maximal": 1,
+      "n": 2,
+      "translations": 3
+    },
+    {
+      "cyclic": 0,
+      "free": 2,
+      "maximal": 1,
+      "n": 3,
+      "translations": 15
+    },
+    {
+      "cyclic": 0,
+      "free": 6,
+      "maximal": 2,
+      "n": 4,
+      "translations": 83
+    },
+    {
+      "cyclic": 1,
+      "free": 19,
+      "maximal": 9,
+      "n": 5,
+      "translations": 450
+    },
+    {
+      "cyclic": 9,
+      "free": 72,
+      "maximal": 31,
+      "n": 6,
+      "translations": 2295
+    },
+    {
+      "cyclic": 76,
+      "free": 287,
+      "maximal": 48,
+      "n": 7,
+      "translations": 10834
+    },
+    {
+      "cyclic": 477,
+      "free": 1128,
+      "maximal": 260,
+      "n": 8,
+      "translations": 47175
+    }
+  ],
+  "star_cases": 256,
+  "unit_families": [
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "corner": 3,
+      "doubled_projections": [
+        3
+      ],
+      "fixed": 14,
+      "maximum": 14,
+      "order": null,
+      "scaled": 13,
+      "volume": "13/2",
+      "widths": [
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "corner": 4,
+      "doubled_projections": [
+        4
+      ],
+      "fixed": 14,
+      "maximum": 14,
+      "order": [
+        0,
+        1
+      ],
+      "scaled": 14,
+      "volume": "7",
+      "widths": [
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          1,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "corner": 4,
+      "doubled_projections": [
+        4
+      ],
+      "fixed": 14,
+      "maximum": 14,
+      "order": [
+        1,
+        0
+      ],
+      "scaled": 14,
+      "volume": "7",
+      "widths": [
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "corner": 7,
+      "doubled_projections": [
+        4,
+        4,
+        4
+      ],
+      "fixed": 86,
+      "maximum": 86,
+      "order": null,
+      "scaled": 85,
+      "volume": "85/6",
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "corner": 8,
+      "doubled_projections": [
+        4,
+        4,
+        4
+      ],
+      "fixed": 86,
+      "maximum": 86,
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "scaled": 86,
+      "volume": "43/3",
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          1
+        ]
+      ],
+      "corner": 8,
+      "doubled_projections": [
+        4,
+        4,
+        4
+      ],
+      "fixed": 86,
+      "maximum": 86,
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "scaled": 86,
+      "volume": "43/3",
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "arrows": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "cells": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "corner": 8,
+      "doubled_projections": [
+        4,
+        4,
+        4
+      ],
+      "fixed": 86,
+      "maximum": 86,
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "scaled": 86,
+      "volume": "43/3",
+      "widths": [
+        2,
+        2,
+        2
+      ]
+    }
+  ]
+}
