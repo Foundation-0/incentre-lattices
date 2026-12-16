@@ -1,0 +1,7 @@
+name = "polycube"
+defaultTargets = ["Polycube"]
+[[lean_lib]]
+name = "Polycube"
+
+[[lean_lib]]
+name = "VerifyAxioms"
