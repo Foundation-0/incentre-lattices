@@ -134,7 +134,8 @@
     "collapsed_bridge",
     "missing_cone",
     "nonisometry",
-    "overshot_tau"
+    "overshot_tau",
+    "truncated_axes"
   ],
   "single_tier": [
     {

@@ -587,6 +587,7 @@ def controls():
     wrong = ((1, 0), (0, 2))
     folded = ONE._replace(positive=(ONE.shared,))
     tests = {"collapsed_bridge": lambda: coverage6(folded),
+             "truncated_axes": lambda: certify6(TWO, TWO_AXES[:-1]),
              "missing_cone": lambda: coverage(damaged),
              "nonisometry": lambda: orthogonal(wrong, 1),
              "overshot_tau": lambda: certify(1, 4)}

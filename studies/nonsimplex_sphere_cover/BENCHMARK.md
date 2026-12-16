@@ -2,7 +2,7 @@
 
 ## Packed KV cache over 30 layers
 
-**WIN against the centered axis and raw cover.** On 512 next-token predictions,
+**`sampled` WIN against the centered axis and raw cover, on one slice.** This is an observation on one contiguous 512-token WikiText-2 slice of one model, with one codebook seed and no interval or margin fixed before the run. On 512 next-token predictions,
 the centered Hadamard crown lowers perplexity and logit KL at both rates
 compared with either control. Its three-layer cache KL falls by 39.9% at
 2.25 bits per scalar and 50.6% at 3 bits against the centered axis. The raw

@@ -13,10 +13,11 @@ construction below. That obstruction explains why the optimum suggested
 by the corners alone cannot be attained this way. The unrestricted
 asymptotic constant remains open.
 
-**VERIFIED finite computations, with a written reduction pending
-independent mathematical review.** The [exact replay](verify_exact_q.py)
-checks the full fan and integer reflections without floating point.
-Its default mode needs no [search](SEARCH.md) output. The
+**`exact` finite certificate, with a written reduction pending review; novelty `N0`.** The [exact replay](verify_exact_q.py)
+checks the full fan and integer reflections without floating point: these are
+finite per-input certificates replayed by one Python checker. The step to the
+asymptotic constant is a written reduction pending independent mathematical
+review. Its default mode needs no [search](SEARCH.md) output. The
 [certificate](certificate.json) records both constructions. The
 [model experiment](BENCHMARK.md) measures different decoders and makes
 no use of the asymptotic bound.
