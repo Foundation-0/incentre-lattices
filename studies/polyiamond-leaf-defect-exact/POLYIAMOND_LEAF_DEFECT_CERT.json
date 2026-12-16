@@ -1,0 +1,678 @@
+{
+  "checks": {
+    "classical": 2504,
+    "corner": 3631,
+    "coverage": 1,
+    "equality": 1,
+    "fork_gain": 84,
+    "integral": 1252,
+    "leaf": 1252,
+    "lower_fixed": 409,
+    "minimal": 7,
+    "obstruction": 1,
+    "qualified": 3604,
+    "restored": 1,
+    "sharp": 1923,
+    "singleton": 516,
+    "strict": 1,
+    "support": 3631,
+    "support_hexagon": 1252,
+    "survivor": 134
+  },
+  "cut": {
+    "area": 17,
+    "cells": [
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        -1,
+        1
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "defect": 1,
+    "edge_counts": [
+      4,
+      3,
+      4
+    ],
+    "hull": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "leaf_data": [
+      {
+        "cell": [
+          -1,
+          0,
+          1
+        ],
+        "multiplicity": 1,
+        "remaining_area": 15,
+        "side": 2,
+        "slack": 0
+      },
+      {
+        "cell": [
+          0,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 16,
+        "side": 1,
+        "slack": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 16,
+        "side": 3,
+        "slack": 0
+      },
+      {
+        "cell": [
+          1,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 17,
+        "side": 1,
+        "slack": 2
+      },
+      {
+        "cell": [
+          2,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 16,
+        "side": 1,
+        "slack": 1
+      },
+      {
+        "cell": [
+          2,
+          0,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 15,
+        "side": 3,
+        "slack": 0
+      }
+    ],
+    "leaves": 6,
+    "psi": 18,
+    "up_degrees": [
+      2,
+      3,
+      3,
+      3
+    ]
+  },
+  "enumeration": [
+    {
+      "extra_contacts": 0,
+      "figures": 3,
+      "leaves": 6,
+      "n": 2,
+      "trees": 3
+    },
+    {
+      "extra_contacts": 0,
+      "figures": 6,
+      "leaves": 12,
+      "n": 3,
+      "trees": 6
+    },
+    {
+      "extra_contacts": 0,
+      "figures": 14,
+      "leaves": 30,
+      "n": 4,
+      "trees": 14
+    },
+    {
+      "extra_contacts": 0,
+      "figures": 36,
+      "leaves": 84,
+      "n": 5,
+      "trees": 36
+    },
+    {
+      "extra_contacts": 6,
+      "figures": 94,
+      "leaves": 252,
+      "n": 6,
+      "trees": 99
+    },
+    {
+      "extra_contacts": 36,
+      "figures": 250,
+      "leaves": 780,
+      "n": 7,
+      "survivor_savings": 24,
+      "trees": 280
+    },
+    {
+      "extra_contacts": 162,
+      "figures": 675,
+      "leaves": 2448,
+      "n": 8,
+      "survivor_savings": 108,
+      "trees": 810,
+      "unqualified_failures": 6
+    }
+  ],
+  "equality": {
+    "area": 18,
+    "cells": [
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        1
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        -1,
+        1
+      ],
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ]
+    ],
+    "defect": 1,
+    "edge_counts": [
+      4,
+      4,
+      4
+    ],
+    "hull": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        3,
+        -1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        -1,
+        2
+      ]
+    ],
+    "leaf_data": [
+      {
+        "cell": [
+          -1,
+          0,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 17,
+        "side": 2,
+        "slack": 0
+      },
+      {
+        "cell": [
+          -1,
+          1,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 17,
+        "side": 2,
+        "slack": 0
+      },
+      {
+        "cell": [
+          0,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 17,
+        "side": 1,
+        "slack": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 17,
+        "side": 3,
+        "slack": 0
+      },
+      {
+        "cell": [
+          1,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 18,
+        "side": 1,
+        "slack": 2
+      },
+      {
+        "cell": [
+          2,
+          -1,
+          1
+        ],
+        "multiplicity": 3,
+        "remaining_area": 17,
+        "side": 1,
+        "slack": 1
+      },
+      {
+        "cell": [
+          2,
+          0,
+          1
+        ],
+        "multiplicity": 2,
+        "remaining_area": 16,
+        "side": 3,
+        "slack": 0
+      }
+    ],
+    "leaves": 7,
+    "psi": 19,
+    "up_degrees": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "failures": 0,
+  "moved": {
+    "area": 11,
+    "cells": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    "defect": 0,
+    "edge_counts": [
+      2,
+      2,
+      3
+    ],
+    "hull": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "leaf_data": [
+      {
+        "cell": [
+          0,
+          0,
+          0
+        ],
+        "multiplicity": 1,
+        "remaining_area": 10,
+        "side": 3,
+        "slack": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          0
+        ],
+        "multiplicity": 2,
+        "remaining_area": 9,
+        "side": 2,
+        "slack": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          0
+        ],
+        "multiplicity": 2,
+        "remaining_area": 9,
+        "side": 2,
+        "slack": 0
+      }
+    ],
+    "leaves": 3,
+    "psi": 11,
+    "up_degrees": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "obstruction": {
+    "area": 10,
+    "cells": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    "defect": 1,
+    "edge_counts": [
+      2,
+      3,
+      2
+    ],
+    "hull": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "leaf_data": [
+      {
+        "cell": [
+          1,
+          0,
+          0
+        ],
+        "multiplicity": 3,
+        "remaining_area": 9,
+        "side": 2,
+        "slack": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          0
+        ],
+        "multiplicity": 3,
+        "remaining_area": 10,
+        "side": 2,
+        "slack": 2
+      },
+      {
+        "cell": [
+          1,
+          2,
+          0
+        ],
+        "multiplicity": 3,
+        "remaining_area": 9,
+        "side": 2,
+        "slack": 1
+      }
+    ],
+    "leaves": 3,
+    "psi": 11,
+    "up_degrees": [
+      1,
+      1,
+      1,
+      2,
+      2
+    ]
+  },
+  "total": 20204
+}
