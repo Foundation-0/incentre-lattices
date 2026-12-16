@@ -65,8 +65,9 @@ jobs:
           lake build -R
           lake env lean -DwarningAsError=true SilverPolytope.lean
           lake env lean -DwarningAsError=true VerifyAxioms.lean > /tmp/silver_axioms.txt
-          if grep -E "Classical\.choice|sorryAx|ofReduceBool|trustCompiler" /tmp/silver_axioms.txt; then
-            echo "Disallowed axiom detected in SilverPolytope!"
+          cat /tmp/silver_axioms.txt
+          if grep "depends on axioms:" /tmp/silver_axioms.txt | grep -vE '\[(propext|Quot\.sound)(, (propext|Quot\.sound))*\][[:space:]]*$'; then
+            echo "Axiom outside the allowlist {propext, Quot.sound} detected in SilverPolytope!"
             exit 1
           fi
           DECL_COUNT=$(grep -cE "does not depend on any axioms|depends on axioms:" /tmp/silver_axioms.txt)
