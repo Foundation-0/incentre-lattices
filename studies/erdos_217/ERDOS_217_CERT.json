@@ -1,0 +1,1138 @@
+{
+  "checks_total": 25006,
+  "controls": {
+    "eisenstein": [
+      {
+        "histogram": {
+          "1": 3,
+          "3": 1,
+          "7": 2
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      },
+      {
+        "histogram": {
+          "1": 3,
+          "3": 2,
+          "4": 1,
+          "7": 4
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            0,
+            -2
+          ]
+        ]
+      },
+      {
+        "histogram": {
+          "1": 5,
+          "3": 3,
+          "4": 2,
+          "7": 4,
+          "19": 1
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            -2,
+            -1
+          ]
+        ]
+      },
+      {
+        "histogram": {
+          "1": 2,
+          "3": 6,
+          "4": 4,
+          "7": 5,
+          "9": 1,
+          "13": 3
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            -1
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            2,
+            -2
+          ]
+        ]
+      },
+      {
+        "histogram": {
+          "1": 1,
+          "3": 4,
+          "4": 5,
+          "7": 6,
+          "13": 7,
+          "19": 2,
+          "21": 3
+        },
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -2,
+            -1
+          ],
+          [
+            1,
+            -3
+          ],
+          [
+            3,
+            -2
+          ]
+        ]
+      }
+    ],
+    "gaussian_six": [
+      [
+        0,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "rejected": {
+      "circle": [
+        0,
+        1
+      ],
+      "forum": [
+        1,
+        2
+      ],
+      "line": [
+        4,
+        0
+      ],
+      "regular hexagon": [
+        0,
+        15
+      ],
+      "wrong spectrum": [
+        0,
+        0
+      ]
+    }
+  },
+  "crosschecks": 9039,
+  "diameter_search": [
+    {
+      "diameter_squared_bound": 20,
+      "lattice": "square",
+      "max_defects": 0,
+      "n": 5,
+      "palette_replay_bound": 20,
+      "palette_replay_count": 34,
+      "rooted_hits": [],
+      "rooted_spectra": 34
+    },
+    {
+      "diameter_squared_bound": 40,
+      "lattice": "square",
+      "max_defects": 0,
+      "n": 7,
+      "palette_replay_bound": 40,
+      "palette_replay_count": 67,
+      "rooted_hits": [],
+      "rooted_spectra": 67
+    },
+    {
+      "diameter_squared_bound": 81,
+      "lattice": "triangular",
+      "max_defects": 0,
+      "n": 8,
+      "palette_replay_bound": 21,
+      "palette_replay_count": 902,
+      "rooted_hits": [
+        [
+          21,
+          0,
+          0,
+          6
+        ],
+        [
+          63,
+          0,
+          0,
+          6
+        ]
+      ],
+      "rooted_spectra": 2938
+    },
+    {
+      "diameter_squared_bound": 81,
+      "lattice": "triangular",
+      "max_defects": 3,
+      "n": 9,
+      "palette_replay_bound": 21,
+      "palette_replay_count": 1526,
+      "rooted_hits": [
+        [
+          21,
+          1,
+          2,
+          2
+        ],
+        [
+          63,
+          1,
+          2,
+          2
+        ]
+      ],
+      "rooted_spectra": 4859
+    }
+  ],
+  "extensions": {
+    "added_for_thirteen": [
+      [
+        -3,
+        4
+      ],
+      [
+        -1,
+        5
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        -2
+      ]
+    ],
+    "irrational_before_position_test": {
+      "by_cost": {
+        "6": 2092
+      },
+      "irrational": 2092,
+      "max_rational": 1,
+      "six_pairs": 0
+    },
+    "minimisers": {
+      "1": [
+        [
+          [
+            "-4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "4"
+          ]
+        ]
+      ],
+      "2": [
+        [
+          [
+            "-4",
+            "1"
+          ],
+          [
+            "-3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "-2"
+          ],
+          [
+            "-3",
+            "4"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ]
+      ],
+      "3": [
+        [
+          [
+            "-4",
+            "1"
+          ],
+          [
+            "-3",
+            "-2"
+          ],
+          [
+            "-3",
+            "4"
+          ]
+        ]
+      ],
+      "4": [
+        [
+          [
+            "-4",
+            "1"
+          ],
+          [
+            "-3",
+            "-2"
+          ],
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          [
+            "-4",
+            "1"
+          ],
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "-1",
+            "5"
+          ],
+          [
+            "5",
+            "-2"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "-1",
+            "5"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "4",
+            "1"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "-1",
+            "5"
+          ],
+          [
+            "1",
+            "3"
+          ],
+          [
+            "5",
+            "-2"
+          ]
+        ],
+        [
+          [
+            "-3",
+            "4"
+          ],
+          [
+            "-1",
+            "5"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "-2"
+          ]
+        ]
+      ]
+    },
+    "rational_candidates": 696,
+    "rational_extension_counts": [
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        3
+      ],
+      [
+        1,
+        4,
+        4
+      ],
+      [
+        1,
+        5,
+        19
+      ],
+      [
+        1,
+        6,
+        296
+      ],
+      [
+        2,
+        3,
+        3
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        5,
+        13
+      ],
+      [
+        2,
+        6,
+        6
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        5,
+        8
+      ],
+      [
+        3,
+        6,
+        10
+      ],
+      [
+        4,
+        6,
+        5
+      ]
+    ]
+  },
+  "mutants_rejected": [
+    "orthogonal",
+    "obtuse",
+    "double product",
+    "missing square",
+    "wrong displacement",
+    "unsigned area",
+    "wrong base",
+    "first cofactor",
+    "second cofactor",
+    "third cofactor",
+    "fourth cofactor",
+    "omit lift",
+    "Gram sign",
+    "permanent",
+    "Gale sign",
+    "edge centring",
+    "incidence sign"
+  ],
+  "rigidity": {
+    "8": {
+      "certificates": [
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": null,
+          "gale_rank": 6,
+          "minor_rank": 81,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            1
+          ],
+          "gale_rank": 7,
+          "minor_rank": 116,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            2
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            3
+          ],
+          "gale_rank": 7,
+          "minor_rank": 116,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            4
+          ],
+          "gale_rank": 7,
+          "minor_rank": 116,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            5
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 116,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            0,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 116,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            2
+          ],
+          "gale_rank": 7,
+          "minor_rank": 112,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            3
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            4
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            5
+          ],
+          "gale_rank": 7,
+          "minor_rank": 112,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            1,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 108,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            2,
+            3
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            2,
+            6,
+            0,
+            1,
+            6
+          ],
+          "free_edge": [
+            2,
+            4
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            2,
+            5
+          ],
+          "gale_rank": 6,
+          "minor_rank": 81,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            2,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 112,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            2,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            1
+          ],
+          "free_edge": [
+            3,
+            4
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            3,
+            5
+          ],
+          "gale_rank": 7,
+          "minor_rank": 108,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            1
+          ],
+          "free_edge": [
+            3,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 108,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            1
+          ],
+          "free_edge": [
+            3,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            4,
+            5
+          ],
+          "gale_rank": 7,
+          "minor_rank": 112,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            1
+          ],
+          "free_edge": [
+            4,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            1
+          ],
+          "free_edge": [
+            4,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 113,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            1
+          ],
+          "free_edge": [
+            5,
+            6
+          ],
+          "gale_rank": 7,
+          "minor_rank": 111,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            1,
+            0,
+            5,
+            0,
+            3,
+            7
+          ],
+          "free_edge": [
+            5,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 111,
+          "velocity_rank": 12
+        },
+        {
+          "factor": [
+            0,
+            7
+          ],
+          "free_edge": [
+            6,
+            7
+          ],
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 12
+        }
+      ],
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          -1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          1,
+          -3
+        ],
+        [
+          3,
+          -2
+        ]
+      ],
+      "top_colour": {
+        "edges": 7,
+        "form": [
+          [
+            126,
+            -56
+          ],
+          [
+            -56,
+            126
+          ]
+        ],
+        "signless_rank": 6,
+        "squared_length": 13
+      }
+    },
+    "9": {
+      "certificates": [
+        {
+          "factor": [
+            0,
+            4
+          ],
+          "free_edge": null,
+          "gale_rank": 7,
+          "minor_rank": 114,
+          "velocity_rank": 14
+        }
+      ],
+      "points": [
+        [
+          4,
+          -2
+        ],
+        [
+          4,
+          -3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "top_colour": {
+        "edges": 8,
+        "form": [
+          [
+            160,
+            -64
+          ],
+          [
+            -64,
+            176
+          ]
+        ],
+        "signless_rank": 8,
+        "squared_length": 7
+      }
+    }
+  },
+  "sharp_example": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -4,
+      -2
+    ],
+    [
+      -3,
+      -2
+    ],
+    [
+      -4,
+      -1
+    ],
+    [
+      2,
+      -6
+    ],
+    [
+      3,
+      -6
+    ],
+    [
+      2,
+      -5
+    ]
+  ],
+  "shell": {
+    "affine_matches": 116,
+    "bisector_intersections": 578,
+    "bisectors": 192,
+    "connected_counts": [
+      1,
+      6,
+      13,
+      0
+    ],
+    "diamond_extra_points": 0,
+    "diamond_fixed": 8,
+    "diamond_lines": 4,
+    "diamond_surviving_trajectories": 4,
+    "diamond_trajectories": 796,
+    "isolated_matches": 8337,
+    "path_intersections_covered": 4,
+    "shifts_at_norm_three": 346,
+    "triangle_full_tests": 1767,
+    "triangle_lines": 12,
+    "triangle_parameter_pairs": 8552
+  }
+}
