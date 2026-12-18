@@ -102,7 +102,7 @@ For every index in $T(v)$ at that scale record the following for each digit $x$ 
 1. Record $\lfloor100n^2 x/L\rfloor\bmod (200n^2)$.
 2. Partition the line at the points $8jL\pm2L$ for all integers $j$, treating each boundary as a singleton. Record the cell index modulo one period $P$. For open cells record the floors of the binary logarithms of the two positive distances to the ends.
 
-This costs $O(n\log n)$ bits per block, since there are $O(n)$ cells per period and each logarithm floor is $O(1+\log q)$. The indices are recoverable from the scores.
+This costs $O(n\log n)$ bits per block, since there are $O(n)$ cells per period and each logarithm floor has value $O(1+\log q)$, hence bit length $O(\log(2+\log q))=O(\log n)$. The indices are recoverable from the scores.
 
 The list lemma supplies a block with $b_i\ge a_i+2$ recorded on at least one side. Equality of colours within that pair gives identical digit records. Since the separation within the pair is at most $L$, the first record forces separation below $L/(100n^2)$. Thus every $|\Delta_r|<3L/(100n^2)$, even if the recording pair was inner.
 
