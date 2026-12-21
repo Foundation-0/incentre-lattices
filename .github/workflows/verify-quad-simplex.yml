@@ -1,0 +1,114 @@
+name: verify-quad-simplex
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formal/IncentreQuadSimplex.lean"
+      - "results/quad-simplex-incentre/**"
+      - ".github/workflows/verify-quad-simplex.yml"
+  pull_request:
+    paths:
+      - "formal/IncentreQuadSimplex.lean"
+      - "results/quad-simplex-incentre/**"
+      - ".github/workflows/verify-quad-simplex.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-quad-simplex:
+    name: Lean 4.36.0 Kernel Check (formal/IncentreQuadSimplex.lean)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Same pinned toolchain and cache key as verify-kappa-kernel.yml.
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "${TMP_ARCHIVE:?}" "${LEAN_TARBALL_URL:?}"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "${LEAN_DIR:?}"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Compile with no output, then audit the axioms of every theorem
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          LEAN_NUM_THREADS: "1"
+          SRC: formal/IncentreQuadSimplex.lean
+        run: |
+          set -euo pipefail
+          export PATH="$LEAN_DIR/bin:$PATH"
+          lean --version | grep -Fq "version 4.36.0,"
+          if grep -nwE "sorry|admit|native_decide" "$SRC" || grep -nE "^(axiom|import) " "$SRC"; then
+            echo "Disallowed token in $SRC"
+            exit 1
+          fi
+          [ "$(grep -c '^#guard_msgs in #print axioms ' "$SRC")" -eq 31 ]
+          lean "$SRC" 2>&1 | tee "$RUNNER_TEMP/lean.txt"
+          [ ! -s "$RUNNER_TEMP/lean.txt" ]
+          # The 31 guards cover the main theorems. Repeat the audit for every theorem in the file.
+          total="$(grep -c '^theorem ' "$SRC")"
+          {
+            sed '$d' "$SRC"
+            sed -nE 's/^theorem ([^ ]+).*/#print axioms \1/p' "$SRC"
+            tail -n 1 "$SRC"
+          } > "$RUNNER_TEMP/audit.lean"
+          lean "$RUNNER_TEMP/audit.lean" > "$RUNNER_TEMP/axioms.txt"
+          [ "$(wc -l < "$RUNNER_TEMP/axioms.txt")" -eq "$total" ]
+          [ "$(grep -c 'does not depend on any axioms$' "$RUNNER_TEMP/axioms.txt")" -eq "$total" ]
+          echo "$total theorems, no axioms"
+
+  python-quad-simplex:
+    name: Exact Python checks in 3 modes (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Identical output in all 3 modes, matching the recorded SHA-256
+        env:
+          SCRIPT: results/quad-simplex-incentre/quad_simplex_check.py
+          STDOUT_SHA256: "9b73557a57870de6880c6a7105e7454c04e6d075f0e5c7482213ad8a08260e9d"
+        run: |
+          set -euo pipefail
+          i=0
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            i=$((i + 1))
+            # flags is split into words on purpose
+            python3 $flags "$SCRIPT" > "$RUNNER_TEMP/out$i.txt" 2> "$RUNNER_TEMP/err$i.txt"
+            [ ! -s "$RUNNER_TEMP/err$i.txt" ]
+            printf '%s  %s\n' "$STDOUT_SHA256" "$RUNNER_TEMP/out$i.txt" | sha256sum -c -
+          done
+          tail -n 1 "$RUNNER_TEMP/out1.txt"
