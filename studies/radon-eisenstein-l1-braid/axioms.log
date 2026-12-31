@@ -1,0 +1,49 @@
+'tan3_sq' does not depend on any axioms
+'tan3_triple_numerator' does not depend on any axioms
+'tan4_sq' does not depend on any axioms
+'tan4_double_denominator' does not depend on any axioms
+'tan6_triple_denominator' does not depend on any axioms
+'oddform_g3_sq' does not depend on any axioms
+'oddform_g4_sq' does not depend on any axioms
+'oddform_g6_sq' does not depend on any axioms
+'diff_sq_cleared' depends on axioms: [propext, Quot.sound]
+'cform_neg_half' does not depend on any axioms
+'cform_zero' does not depend on any axioms
+'cform_pos_half' does not depend on any axioms
+'eta4_sq' does not depend on any axioms
+'eta6_sq' does not depend on any axioms
+'eta4_sq_irrational' does not depend on any axioms
+'eta6_sq_irrational' does not depend on any axioms
+'eta4_ne_half' does not depend on any axioms
+'eta6_ne_oddform' does not depend on any axioms
+'refute_sqrt2_three_halves' does not depend on any axioms
+'refute_sqrt3_twelve_sevenths' does not depend on any axioms
+'eta4_lt_half_witness' does not depend on any axioms
+'eta6_lt_oddform_witness' does not depend on any axioms
+'radon_k3_eig' does not depend on any axioms
+'radon_k3_spectrum' does not depend on any axioms
+'radon_k4_eig0' does not depend on any axioms
+'radon_k4_eig2' does not depend on any axioms
+'radon_k4_eig1' does not depend on any axioms
+'radon_k6_eig0' does not depend on any axioms
+'radon_k6_eig3' does not depend on any axioms
+'radon_k6_eta' does not depend on any axioms
+'radon_k4_eta' does not depend on any axioms
+'yCoeff_eq' does not depend on any axioms
+'hCoeff_eq' does not depend on any axioms
+'gapCoeff_eq' does not depend on any axioms
+'areaY_eq' depends on axioms: [propext]
+'areaH_eq' depends on axioms: [propext]
+'bifurcation_gap' depends on axioms: [propext, Quot.sound]
+'gap_pos' depends on axioms: [propext, Quot.sound]
+'refute_2m_minus_1' depends on axioms: [propext, Quot.sound]
+'rho_cubed' depends on axioms: [propext, Quot.sound]
+'sum_reindex' depends on axioms: [propext, Quot.sound]
+'pvsnp_grid_unsat' depends on axioms: [propext, Quot.sound]
+'h4_orthogonal' does not depend on any axioms
+'cut_certificate' depends on axioms: [propext]
+'sq_nonneg' depends on axioms: [propext]
+'schoenberg_identity' depends on axioms: [propext, Quot.sound]
+'schoenberg_negative_type' depends on axioms: [propext, Quot.sound]
+'padding_mod3_blocked' does not depend on any axioms
+'hadamard_order4_mod4' does not depend on any axioms

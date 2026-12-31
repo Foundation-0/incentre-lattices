@@ -11,3 +11,6 @@ research/intmult/
 autoresearch-fold/prior-art-scripts/run_*/
 autoresearch-fold/prior-art-scripts/vcheck/
 .claude/
+
+# Lean build artifacts
+**/.lake/

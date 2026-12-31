@@ -1,0 +1,17 @@
+name = "f0_radon_eisenstein_l1_braid"
+defaultTargets = ["F0_radon_eisenstein_l1_braid", "RadonSpectralGap", "EisensteinPolyiamondBifurcation", "FiniteL1CutObstruction", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "RadonSpectralGap"
+
+[[lean_lib]]
+name = "EisensteinPolyiamondBifurcation"
+
+[[lean_lib]]
+name = "FiniteL1CutObstruction"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "F0_radon_eisenstein_l1_braid"

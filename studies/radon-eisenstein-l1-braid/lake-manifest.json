@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "f0_radon_eisenstein_l1_braid",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
