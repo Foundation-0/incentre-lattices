@@ -1,0 +1,59 @@
+name: verify-nonsimplex-sphere-cover
+
+on:
+  pull_request:
+    paths:
+      - "studies/nonsimplex_sphere_cover/**"
+      - ".github/workflows/verify-nonsimplex-sphere-cover.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/nonsimplex_sphere_cover/**"
+      - ".github/workflows/verify-nonsimplex-sphere-cover.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WEIGHTS: "0"
+  CUDA_VISIBLE_DEVICES: ""
+  HF_HUB_OFFLINE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-nonsimplex-sphere-cover:
+    name: Nonsimplex sphere cover exact + C11 codec & ASan (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run weight-free study checks (exact, search, 768-cone codec, ASan/UBSan)
+        run: |
+          set -euo pipefail
+          make -C studies/nonsimplex_sphere_cover check
+          make -C studies/nonsimplex_sphere_cover clean
+
+      - name: Ensure committed receipts match and no untracked outputs remain
+        run: |
+          set -euo pipefail
+          git diff --exit-code -- studies/nonsimplex_sphere_cover
+          changes=$(git status --porcelain --untracked-files=all -- studies/nonsimplex_sphere_cover)
+          if [ -n "$changes" ]; then
+            echo "Unexpected untracked or modified files in studies/nonsimplex_sphere_cover:"
+            echo "$changes"
+            exit 1
+          fi
