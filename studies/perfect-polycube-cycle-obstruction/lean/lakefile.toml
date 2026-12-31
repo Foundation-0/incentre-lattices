@@ -1,0 +1,6 @@
+name = "perfect-polycube-cycle-obstruction"
+defaultTargets = ["PerfectPolycubeCycleObstruction"]
+
+[[lean_lib]]
+name = "PerfectPolycubeCycleObstruction"
+globs = ["PerfectPolycubeCycleObstruction", "PerfectPolycubeCycleObstruction.+"]
