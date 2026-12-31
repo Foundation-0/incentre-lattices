@@ -1,0 +1,8 @@
+name = "f0_square_packing_qsqrt7_audit"
+defaultTargets = ["QSqrt7PackingCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "QSqrt7PackingCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"
