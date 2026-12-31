@@ -15,7 +15,7 @@ Draw a square and its two diagonals. In each of the four triangles, mark the poi
 
 This repository is an open, agent-assisted research project around that construction. It holds:
 
-- **An interactive site** ([live on GitHub Pages](https://foundation-0.github.io/incentre-lattices/)). Explore the drawing, mirror geometry, chemistry, folding mechanics, perception, and a ledger of claims with evidence labels. The [research update](https://foundation-0.github.io/incentre-lattices/research.html) presents the explicit continuous fcc motion, literature correction, assessment and open review work.
+- **An interactive site** ([live on GitHub Pages](https://incentre-lattices.fdn0.org/)). Explore the drawing, mirror geometry, chemistry, folding mechanics, perception, and a ledger of claims with evidence labels. The [research update](https://incentre-lattices.fdn0.org/research.html) presents the explicit continuous fcc motion, literature correction, assessment and open review work.
 - **Research notes** in `research/`, with the code behind every number.
 - **Open tracks** in `tracks/`: questions with a fixed, trusted checker and a single score, so that people and AI agents can attack them in parallel. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -41,7 +41,7 @@ Most of the geometry is classical. The dot is the Wythoff point of the cube's re
 
 Nothing here has been peer reviewed.
 
-**October 2026 update:** the site now distinguishes the established results on `main` from the proposals in [PR #23](https://github.com/Foundation-0/incentre-lattices/pull/23), [#25](https://github.com/Foundation-0/incentre-lattices/pull/25), [#27](https://github.com/Foundation-0/incentre-lattices/pull/27), [#28](https://github.com/Foundation-0/incentre-lattices/pull/28) and [#29](https://github.com/Foundation-0/incentre-lattices/pull/29). These include an explicit all-parameter fcc motion and a focused paper. Bridged cross-polytopes in arbitrary dimensions are a known framework family; historical priority of the specific formulas and motion remains unresolved. See the [research update](https://foundation-0.github.io/incentre-lattices/research.html) for the evidence and source-access limits.
+**October 2026 update:** the site now distinguishes the established results on `main` from the proposals in [PR #23](https://github.com/Foundation-0/incentre-lattices/pull/23), [#25](https://github.com/Foundation-0/incentre-lattices/pull/25), [#27](https://github.com/Foundation-0/incentre-lattices/pull/27), [#28](https://github.com/Foundation-0/incentre-lattices/pull/28) and [#29](https://github.com/Foundation-0/incentre-lattices/pull/29). These include an explicit all-parameter fcc motion and a focused paper. Bridged cross-polytopes in arbitrary dimensions are a known framework family; historical priority of the specific formulas and motion remains unresolved. See the [research update](https://incentre-lattices.fdn0.org/research.html) for the evidence and source-access limits.
 
 ## Paper
 
