@@ -1,0 +1,11 @@
+name = "f0_incentre_all_n_elastic"
+defaultTargets = ["IncentreElasticAllN", "VerifyAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "IncentreElasticAllN"
+
+[[lean_lib]]
+name = "VerifyAxioms"
