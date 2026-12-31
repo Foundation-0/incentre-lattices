@@ -1,0 +1,8 @@
+name = "odd_polygon_spectral_stability"
+defaultTargets = ["OddPolygon", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "OddPolygon"
+
+[[lean_lib]]
+name = "VerifyAxioms"
