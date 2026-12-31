@@ -1,0 +1,18 @@
+{
+  "all_checks_passed": true,
+  "suites": {
+    "eisenstein_bifurcation": {
+      "checks": 4130,
+      "sha256": "08c71c59959d44d84a456b0661dec290a5509a884f986d845bcfb9418ecce273"
+    },
+    "finite_l1_braid": {
+      "checks": 211,
+      "sha256": "640a1521c15658eb08733546358e021385bce5e130f00acef79c057f2624886c"
+    },
+    "spectral_gap": {
+      "checks": 6492,
+      "sha256": "9cf3fd35209b7d1b494aae8304769d5d34f3339cb5acc78b0c11707d470b37ad"
+    }
+  },
+  "total_checks": 10833
+}
