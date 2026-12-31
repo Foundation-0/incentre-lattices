@@ -1,0 +1,11 @@
+name = "f0_polytope_tknn_bravais_braid"
+defaultTargets = ["PolytopeTknnBravaisBraid", "VerifyAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "PolytopeTknnBravaisBraid"
+
+[[lean_lib]]
+name = "VerifyAxioms"
