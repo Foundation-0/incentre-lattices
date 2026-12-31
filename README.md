@@ -105,6 +105,8 @@ Every value drawn below is read from the committed certificates and path files, 
 
 The smallest cell (m = 1, one octahedron) also reaches close packing, to hcp and to fcc (`results/fold-m1`). A separate [explicit fcc motion](results/fold-continuous-fcc/PROOF.md) now has an exact all-parameter certificate; the stored numerical paths retain their sampled-continuity labels. The fold is a geometry and rigidity result, not a predicted phase transition of real CaB6 or Prussian-blue materials.
 
+Separately from the table and the certificate index, [`results/quad-simplex-incentre`](results/quad-simplex-incentre/README.md) records exact area, volume and second-moment identities for cutting quadrilaterals and d-simplices, mostly classical. They are proved in axiom-free core Lean 4 in [`formal/IncentreQuadSimplex.lean`](formal/IncentreQuadSimplex.lean).
+
 ## Reproduce
 
 ```
