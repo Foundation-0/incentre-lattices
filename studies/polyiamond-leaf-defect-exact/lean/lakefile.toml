@@ -1,0 +1,6 @@
+name = "polyiamond"
+defaultTargets = ["PolyiamondLeafDefect"]
+
+[[lean_lib]]
+name = "PolyiamondLeafDefect"
+globs = ["PolyiamondLeafDefect", "PolyiamondLeafDefect.+"]
