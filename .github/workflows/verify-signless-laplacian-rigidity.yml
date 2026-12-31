@@ -1,0 +1,75 @@
+name: verify-signless-laplacian-rigidity
+
+on:
+  pull_request:
+    paths:
+      - "studies/signless-laplacian-rigidity/**"
+      - ".github/workflows/verify-signless-laplacian-rigidity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "studies/signless-laplacian-rigidity/**"
+      - ".github/workflows/verify-signless-laplacian-rigidity.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-signless-laplacian-rigidity:
+    name: Lean 4.36.0 & Exact Q(sqrt 2) Replay (signless-laplacian-rigidity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Run Lean 4.36.0 build, [] axiom audit, leanchecker --fresh, and 3-mode Q(sqrt 2) replay
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          LEAN_NUM_THREADS: "1"
+        run: |
+          set -euo pipefail
+          export PATH="$LEAN_DIR/bin:$PATH"
+          lean --version | grep -Fq "version 4.36.0,"
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "$tmp_dir"' EXIT
+          cp -R studies/signless-laplacian-rigidity/. "$tmp_dir/"
+          cd "$tmp_dir"
+          ./reproduce.sh
+          lake env lean VerifyAxioms.lean > live_axioms.txt
+          diff -u axioms_manifest.txt live_axioms.txt
