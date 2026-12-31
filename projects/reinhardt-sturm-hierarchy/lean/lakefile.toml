@@ -1,0 +1,5 @@
+name = "reinhardt"
+defaultTargets = ["ReinhardtSturmHierarchy"]
+
+[[lean_lib]]
+name = "ReinhardtSturmHierarchy"
