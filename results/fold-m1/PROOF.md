@@ -22,10 +22,10 @@ state written down in advance (below). The end state was the target; the path to
 Both paths are accepted by the locked checker `autoresearch-fold/verify.py` and by the independent checker
 `results/fold-close-packing/chk_independent.py`, with 10 interpolated sub-states per step:
 
-| Path | States | Max step (dots / lattice) | Min interpolated distance / 2R | Max interpolated bar error / 2R |
+| Path | States | Max step (dots / lattice, Frobenius) | Min interpolated distance / 2R | Max interpolated bar error / 2R |
 |---|---|---|---|---|
-| hcp | 333 | 0.00421 / 0.00482 | 0.999996 | 1.9e-5 |
-| fcc | 268 | 0.00421 / 0.00367 | 1.00011 | 1.6e-5 |
+| hcp | 333 | 0.00421 / 0.006042 | 0.999996 | 1.9e-5 |
+| fcc | 268 | 0.00421 / 0.006033 | 1.00011 | 1.6e-5 |
 
 **End states (PROVEN, integer arithmetic).** In the cube frame of the octahedron, with the origin at its centre and units
 K = 2 − √2, the dots sit at ±e_i, so the octahedron ends unrotated in the octahedron's own frame. In the lab frame it does rotate (by about 0.44 rad on the hcp path and 0.61 rad on the fcc path, from a best-fit rotation of the 6 dots, start to end). The lattice rows are:
